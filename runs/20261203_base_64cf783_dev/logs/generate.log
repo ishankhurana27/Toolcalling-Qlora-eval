@@ -1,0 +1,659 @@
+$ /tmp/venv/bin/python -m bfcl_eval generate --model Qwen/Qwen3-4B-Instruct-2507-FC --test-category simple_python,multiple,parallel,parallel_multiple,irrelevance,live_simple,live_multiple,live_parallel,live_parallel_multiple,live_irrelevance,live_relevance,multi_turn_base --result-dir runs/20261203_base_64cf783_dev/result --backend vllm --num-gpus 1 --gpu-memory-utilization 0.9 --skip-server-setup --run-ids --include-input-log
+Generating results for ['Qwen/Qwen3-4B-Instruct-2507-FC']
+Running specific test cases. Ignoring `--test-category` argument.
+Max context length: 262144
+server is ready!
+Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:   0%|          | 0/576 [00:00<?, ?it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:   0%|          | 1/576 [00:12<1:58:51, 12.40s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:   0%|          | 2/576 [00:12<59:05,  6.18s/it]  Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:   1%|          | 4/576 [00:13<27:44,  2.91s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:   1%|          | 6/576 [00:13<18:34,  1.96s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:   1%|▏         | 8/576 [00:14<13:33,  1.43s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:   2%|▏         | 14/576 [00:14<07:00,  1.34it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:   3%|▎         | 16/576 [00:15<06:48,  1.37it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:   3%|▎         | 19/576 [00:16<05:54,  1.57it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:   4%|▍         | 22/576 [00:17<05:07,  1.80it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:   5%|▌         | 31/576 [00:18<03:44,  2.43it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:   6%|▋         | 36/576 [00:19<03:18,  2.73it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:   7%|▋         | 39/576 [00:20<03:00,  2.98it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:   7%|▋         | 42/576 [00:21<03:00,  2.95it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:   8%|▊         | 45/576 [00:21<02:45,  3.21it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:   8%|▊         | 47/576 [00:22<02:54,  3.03it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:   9%|▊         | 49/576 [00:22<02:46,  3.16it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:   9%|▉         | 52/576 [00:23<02:48,  3.11it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:   9%|▉         | 54/576 [00:25<02:59,  2.91it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  10%|▉         | 56/576 [00:26<03:02,  2.85it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  10%|█         | 59/576 [00:27<03:05,  2.79it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  10%|█         | 60/576 [00:27<03:09,  2.73it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  11%|█         | 62/576 [00:28<03:11,  2.68it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  11%|█         | 64/576 [00:29<03:16,  2.61it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  11%|█▏        | 66/576 [00:30<03:16,  2.59it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  12%|█▏        | 67/576 [00:31<03:20,  2.54it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  12%|█▏        | 68/576 [00:31<03:19,  2.54it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  12%|█▏        | 69/576 [00:32<03:27,  2.44it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  12%|█▏        | 71/576 [00:32<03:23,  2.48it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  13%|█▎        | 74/576 [00:34<03:24,  2.45it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  13%|█▎        | 75/576 [00:34<03:27,  2.41it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  13%|█▎        | 76/576 [00:34<03:21,  2.48it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  13%|█▎        | 77/576 [00:36<03:54,  2.13it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  14%|█▍        | 81/576 [00:37<03:37,  2.27it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  14%|█▍        | 82/576 [00:37<03:31,  2.34it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  15%|█▍        | 85/576 [00:39<03:29,  2.34it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  15%|█▌        | 88/576 [00:39<03:05,  2.63it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  15%|█▌        | 89/576 [00:40<03:28,  2.34it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  16%|█▌        | 93/576 [00:41<02:55,  2.76it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  16%|█▋        | 95/576 [00:42<03:09,  2.54it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  17%|█▋        | 97/576 [00:43<03:18,  2.42it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  17%|█▋        | 98/576 [00:44<03:17,  2.42it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  17%|█▋        | 99/576 [00:44<03:21,  2.37it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  18%|█▊        | 102/576 [00:45<03:14,  2.44it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  18%|█▊        | 103/576 [00:46<03:15,  2.42it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  18%|█▊        | 104/576 [00:47<03:26,  2.28it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  18%|█▊        | 106/576 [00:47<03:19,  2.35it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  19%|█▉        | 108/576 [00:48<03:20,  2.33it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  19%|█▉        | 109/576 [00:49<03:19,  2.34it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  19%|█▉        | 111/576 [00:49<03:20,  2.32it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  20%|█▉        | 113/576 [00:51<03:32,  2.18it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  20%|█▉        | 115/576 [00:53<04:01,  1.91it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  21%|██        | 119/576 [00:55<03:59,  1.91it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  21%|██        | 121/576 [00:57<04:11,  1.81it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  21%|██▏       | 123/576 [00:58<04:08,  1.83it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  22%|██▏       | 125/576 [00:59<04:03,  1.85it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  22%|██▏       | 126/576 [00:59<03:59,  1.88it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  23%|██▎       | 130/576 [01:01<03:58,  1.87it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  23%|██▎       | 133/576 [01:02<03:41,  2.00it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  23%|██▎       | 135/576 [01:04<03:58,  1.85it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  24%|██▎       | 136/576 [01:05<04:00,  1.83it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  24%|██▍       | 138/576 [01:05<03:53,  1.88it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  24%|██▍       | 140/576 [01:06<03:35,  2.02it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  24%|██▍       | 141/576 [01:07<03:47,  1.91it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  25%|██▍       | 142/576 [01:07<03:46,  1.92it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  25%|██▌       | 144/576 [01:08<03:28,  2.07it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  25%|██▌       | 146/576 [01:09<03:48,  1.88it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  26%|██▌       | 147/576 [01:10<03:49,  1.87it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  26%|██▌       | 148/576 [01:11<03:53,  1.83it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  26%|██▌       | 150/576 [01:12<03:53,  1.83it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  26%|██▋       | 152/576 [01:13<03:47,  1.86it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  27%|██▋       | 153/576 [01:14<03:59,  1.77it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  27%|██▋       | 154/576 [01:15<04:17,  1.64it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  27%|██▋       | 155/576 [01:15<04:08,  1.70it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  27%|██▋       | 156/576 [01:16<04:04,  1.72it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  27%|██▋       | 158/576 [01:17<04:05,  1.70it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  28%|██▊       | 160/576 [01:19<04:29,  1.55it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  28%|██▊       | 161/576 [01:20<04:30,  1.53it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  28%|██▊       | 164/576 [01:22<04:30,  1.52it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  29%|██▊       | 165/576 [01:23<04:35,  1.49it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  29%|██▉       | 168/576 [01:24<04:10,  1.63it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  30%|██▉       | 170/576 [01:26<04:24,  1.53it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  30%|██▉       | 171/576 [01:26<04:17,  1.57it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  30%|██▉       | 172/576 [01:26<04:05,  1.64it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  31%|███       | 176/576 [01:28<03:55,  1.70it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  31%|███       | 177/576 [01:30<04:12,  1.58it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  31%|███       | 178/576 [01:30<04:03,  1.63it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  31%|███▏      | 180/576 [01:32<04:12,  1.57it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  31%|███▏      | 181/576 [01:33<04:28,  1.47it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  32%|███▏      | 184/576 [01:34<04:11,  1.56it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  32%|███▏      | 185/576 [01:35<04:15,  1.53it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  32%|███▏      | 186/576 [01:36<04:14,  1.53it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  33%|███▎      | 188/576 [01:36<03:54,  1.65it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  33%|███▎      | 190/576 [01:38<04:09,  1.55it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  33%|███▎      | 192/576 [01:39<03:50,  1.67it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  34%|███▎      | 193/576 [01:40<04:01,  1.58it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  34%|███▎      | 194/576 [01:41<04:19,  1.47it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  34%|███▍      | 197/576 [01:43<04:08,  1.53it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  35%|███▍      | 199/576 [01:44<04:04,  1.54it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  35%|███▍      | 200/576 [01:46<04:34,  1.37it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  35%|███▌      | 202/576 [01:47<04:22,  1.43it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  35%|███▌      | 203/576 [01:48<04:31,  1.37it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  36%|███▌      | 205/576 [01:49<04:24,  1.40it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  36%|███▌      | 207/576 [01:51<04:25,  1.39it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  36%|███▋      | 209/576 [01:51<04:00,  1.53it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  37%|███▋      | 211/576 [01:55<04:46,  1.27it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  37%|███▋      | 212/576 [01:55<04:35,  1.32it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  37%|███▋      | 213/576 [01:56<04:40,  1.29it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  37%|███▋      | 215/576 [01:58<04:33,  1.32it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  38%|███▊      | 217/576 [01:59<04:27,  1.34it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  38%|███▊      | 220/576 [01:59<03:49,  1.55it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  38%|███▊      | 221/576 [02:01<04:12,  1.41it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  39%|███▊      | 223/576 [02:03<04:12,  1.40it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  39%|███▉      | 224/576 [02:03<04:04,  1.44it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  39%|███▉      | 227/576 [02:07<04:31,  1.28it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  40%|███▉      | 229/576 [02:08<04:36,  1.25it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  40%|████      | 231/576 [02:10<04:30,  1.28it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  40%|████      | 233/576 [02:13<04:54,  1.16it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  41%|████      | 234/576 [02:14<04:53,  1.17it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  41%|████      | 235/576 [02:15<04:55,  1.15it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  41%|████      | 237/576 [02:17<04:58,  1.14it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  41%|████▏     | 239/576 [02:19<05:09,  1.09it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  42%|████▏     | 240/576 [02:21<05:27,  1.02it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  42%|████▏     | 242/576 [02:22<05:16,  1.06it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  43%|████▎     | 245/576 [02:24<04:58,  1.11it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  43%|████▎     | 246/576 [02:25<04:59,  1.10it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  43%|████▎     | 247/576 [02:27<05:03,  1.09it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  43%|████▎     | 248/576 [02:28<05:06,  1.07it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  43%|████▎     | 249/576 [02:28<04:58,  1.10it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  44%|████▍     | 252/576 [02:30<04:33,  1.19it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  44%|████▍     | 255/576 [02:33<04:35,  1.16it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  44%|████▍     | 256/576 [02:34<04:39,  1.14it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  45%|████▌     | 261/576 [02:37<04:16,  1.23it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  46%|████▌     | 263/576 [02:38<04:11,  1.24it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  46%|████▌     | 266/576 [02:39<03:38,  1.42it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  46%|████▋     | 267/576 [02:40<03:55,  1.31it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  47%|████▋     | 268/576 [02:41<03:57,  1.30it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  47%|████▋     | 269/576 [02:42<03:59,  1.28it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  47%|████▋     | 270/576 [02:43<04:01,  1.27it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  47%|████▋     | 273/576 [02:46<04:03,  1.24it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  48%|████▊     | 275/576 [02:47<04:00,  1.25it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  48%|████▊     | 277/576 [02:48<03:43,  1.34it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  48%|████▊     | 278/576 [02:49<03:50,  1.29it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  48%|████▊     | 279/576 [02:51<04:11,  1.18it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  49%|████▉     | 281/576 [02:53<04:10,  1.18it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  49%|████▉     | 283/576 [02:55<04:08,  1.18it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  49%|████▉     | 284/576 [02:56<04:09,  1.17it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  49%|████▉     | 285/576 [02:57<04:11,  1.16it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  50%|████▉     | 286/576 [02:58<04:16,  1.13it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  50%|████▉     | 287/576 [02:59<04:18,  1.12it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  50%|█████     | 290/576 [03:01<04:02,  1.18it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  51%|█████     | 291/576 [03:02<04:03,  1.17it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  51%|█████     | 292/576 [03:02<03:54,  1.21it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  51%|█████     | 294/576 [03:04<03:49,  1.23it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  51%|█████     | 295/576 [03:04<03:49,  1.23it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  51%|█████▏    | 296/576 [03:05<03:48,  1.23it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  52%|█████▏    | 297/576 [03:06<03:51,  1.21it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  52%|█████▏    | 302/576 [03:09<03:29,  1.31it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  53%|█████▎    | 304/576 [03:11<03:24,  1.33it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  53%|█████▎    | 305/576 [03:11<03:15,  1.39it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  53%|█████▎    | 306/576 [03:12<03:17,  1.36it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  53%|█████▎    | 307/576 [03:12<03:10,  1.42it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  54%|█████▍    | 310/576 [03:14<03:08,  1.41it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  54%|█████▍    | 312/576 [03:16<03:11,  1.38it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  55%|█████▍    | 315/576 [03:18<03:04,  1.41it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  55%|█████▌    | 317/576 [03:19<03:01,  1.43it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  55%|█████▌    | 319/576 [03:20<02:50,  1.51it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  56%|█████▌    | 320/576 [03:21<02:52,  1.48it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  56%|█████▌    | 321/576 [03:22<03:03,  1.39it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  56%|█████▌    | 323/576 [03:24<03:02,  1.39it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  56%|█████▋    | 324/576 [03:25<03:07,  1.34it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  56%|█████▋    | 325/576 [03:25<03:07,  1.34it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  57%|█████▋    | 327/576 [03:27<03:02,  1.36it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  57%|█████▋    | 328/576 [03:27<03:01,  1.37it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  58%|█████▊    | 334/576 [03:29<02:24,  1.67it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  58%|█████▊    | 335/576 [03:30<02:22,  1.69it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  59%|█████▊    | 337/576 [03:31<02:19,  1.72it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  59%|█████▉    | 341/576 [03:32<02:02,  1.92it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  60%|█████▉    | 344/576 [03:33<01:57,  1.97it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  61%|██████    | 349/576 [03:34<01:42,  2.21it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  61%|██████    | 350/576 [03:35<01:45,  2.15it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  61%|██████▏   | 353/576 [03:36<01:42,  2.17it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  62%|██████▏   | 355/576 [03:37<01:39,  2.22it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  62%|██████▏   | 357/576 [03:38<01:38,  2.22it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  62%|██████▏   | 358/576 [03:38<01:37,  2.24it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  63%|██████▎   | 363/576 [03:39<01:27,  2.44it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  63%|██████▎   | 365/576 [03:40<01:24,  2.50it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  64%|██████▎   | 367/576 [03:41<01:26,  2.42it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  64%|██████▍   | 368/576 [03:41<01:24,  2.47it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  64%|██████▍   | 371/576 [03:42<01:19,  2.57it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  65%|██████▍   | 374/576 [03:42<01:11,  2.84it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  65%|██████▌   | 375/576 [03:43<01:13,  2.75it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  66%|██████▌   | 378/576 [03:44<01:12,  2.72it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  66%|██████▋   | 382/576 [03:45<01:07,  2.87it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  67%|██████▋   | 387/576 [03:47<01:06,  2.83it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  68%|██████▊   | 394/576 [03:49<01:01,  2.98it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  69%|██████▉   | 398/576 [03:51<01:02,  2.87it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  69%|██████▉   | 400/576 [03:52<01:05,  2.67it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  70%|██████▉   | 403/576 [03:53<01:04,  2.68it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  70%|███████   | 404/576 [03:54<01:04,  2.68it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  70%|███████   | 406/576 [03:54<01:03,  2.66it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  71%|███████   | 407/576 [03:55<01:05,  2.58it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  71%|███████   | 409/576 [03:56<01:06,  2.53it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  71%|███████   | 410/576 [03:56<01:04,  2.58it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  71%|███████▏  | 411/576 [03:57<01:05,  2.54it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  72%|███████▏  | 415/576 [03:58<01:01,  2.60it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  72%|███████▏  | 416/576 [03:59<01:02,  2.58it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  72%|███████▏  | 417/576 [04:00<01:06,  2.38it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  73%|███████▎  | 419/576 [04:00<01:05,  2.42it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  73%|███████▎  | 421/576 [04:02<01:06,  2.32it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  73%|███████▎  | 422/576 [04:02<01:09,  2.22it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  73%|███████▎  | 423/576 [04:03<01:08,  2.24it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  74%|███████▎  | 424/576 [04:04<01:13,  2.06it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  74%|███████▍  | 426/576 [04:04<01:06,  2.26it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  74%|███████▍  | 427/576 [04:05<01:06,  2.25it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  75%|███████▍  | 430/576 [04:05<00:57,  2.56it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  75%|███████▍  | 431/576 [04:06<01:03,  2.29it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  75%|███████▌  | 432/576 [04:07<01:02,  2.29it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  75%|███████▌  | 434/576 [04:07<00:58,  2.41it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  76%|███████▌  | 435/576 [04:08<00:58,  2.39it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  76%|███████▌  | 437/576 [04:09<01:01,  2.25it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  76%|███████▋  | 440/576 [04:10<00:57,  2.37it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  77%|███████▋  | 441/576 [04:10<00:57,  2.34it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  77%|███████▋  | 444/576 [04:11<00:51,  2.55it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  77%|███████▋  | 445/576 [04:11<00:51,  2.52it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  77%|███████▋  | 446/576 [04:12<00:54,  2.38it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  78%|███████▊  | 448/576 [04:13<00:52,  2.45it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  78%|███████▊  | 452/576 [04:14<00:47,  2.61it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  79%|███████▉  | 455/576 [04:15<00:43,  2.80it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  80%|███████▉  | 458/576 [04:15<00:40,  2.92it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  80%|███████▉  | 460/576 [04:16<00:40,  2.86it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  80%|████████  | 462/576 [04:16<00:37,  3.07it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  80%|████████  | 463/576 [04:17<00:38,  2.95it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  81%|████████  | 465/576 [04:17<00:35,  3.10it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  81%|████████▏ | 468/576 [04:19<00:36,  2.96it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  82%|████████▏ | 470/576 [04:19<00:33,  3.17it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  82%|████████▏ | 471/576 [04:19<00:33,  3.12it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  82%|████████▏ | 473/576 [04:19<00:30,  3.34it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  82%|████████▏ | 474/576 [04:20<00:33,  3.04it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  83%|████████▎ | 476/576 [04:21<00:30,  3.28it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  83%|████████▎ | 477/576 [04:21<00:30,  3.28it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  83%|████████▎ | 480/576 [04:21<00:25,  3.70it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  84%|████████▎ | 482/576 [04:21<00:24,  3.82it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  84%|████████▍ | 484/576 [04:22<00:23,  3.85it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  85%|████████▍ | 487/576 [04:22<00:20,  4.29it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  85%|████████▌ | 490/576 [04:24<00:25,  3.32it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  86%|████████▌ | 495/576 [04:25<00:20,  4.02it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  87%|████████▋ | 500/576 [04:25<00:16,  4.75it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  88%|████████▊ | 506/576 [04:25<00:12,  5.69it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  88%|████████▊ | 509/576 [04:29<00:19,  3.42it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  89%|████████▉ | 513/576 [04:29<00:16,  3.82it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  90%|████████▉ | 518/576 [04:29<00:13,  4.37it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  91%|█████████ | 523/576 [04:30<00:10,  4.89it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  91%|█████████▏| 526/576 [04:30<00:10,  4.99it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  92%|█████████▏| 530/576 [04:34<00:13,  3.34it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  93%|█████████▎| 533/576 [04:39<00:17,  2.40it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  93%|█████████▎| 536/576 [04:40<00:15,  2.58it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  93%|█████████▎| 538/576 [04:41<00:15,  2.49it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  94%|█████████▍| 540/576 [04:47<00:20,  1.76it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  94%|█████████▍| 543/576 [04:51<00:21,  1.53it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  95%|█████████▍| 545/576 [04:59<00:26,  1.15it/s]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  95%|█████████▍| 546/576 [05:10<00:26,  1.15it/s]----------------------------------------------------------------------------------------------------
+ID: base_6, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_7, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_22, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_23, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_26, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_28, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_35, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_50, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_55, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_56, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_57, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_59, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_70, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_62, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_107, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_108, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_114, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_129, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_139, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_143, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_151, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_154, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_163, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_166, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_173, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_189, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_191, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_197, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_7, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_6, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_22, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_26, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_35, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_23, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_28, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_50, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_56, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_55, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_70, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_59, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_57, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_107, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_108, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_114, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_129, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_62, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_143, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_139, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_151, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_154, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_163, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_166, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_191, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_173, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_7, Turn: 0, Step: 2
+----------------------------------------------------------------------------------------------------
+ID: base_6, Turn: 0, Step: 2
+----------------------------------------------------------------------------------------------------
+ID: base_189, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_35, Turn: 0, Step: 2
+Empty response from the model. Proceed to next turn.Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  95%|█████████▍| 547/576 [09:17<04:41,  9.71s/it]
+----------------------------------------------------------------------------------------------------
+ID: base_26, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_22, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_197, Turn: 0, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_50, Turn: 0, Step: 2
+----------------------------------------------------------------------------------------------------
+ID: base_56, Turn: 0, Step: 2
+----------------------------------------------------------------------------------------------------
+ID: base_55, Turn: 0, Step: 2
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_28, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_70, Turn: 0, Step: 2
+----------------------------------------------------------------------------------------------------
+ID: base_107, Turn: 0, Step: 2
+----------------------------------------------------------------------------------------------------
+ID: base_59, Turn: 0, Step: 2
+----------------------------------------------------------------------------------------------------
+ID: base_57, Turn: 0, Step: 2
+----------------------------------------------------------------------------------------------------
+ID: base_129, Turn: 0, Step: 2
+----------------------------------------------------------------------------------------------------
+ID: base_23, Turn: 0, Step: 2
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_114, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_143, Turn: 0, Step: 2
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_108, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_62, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_139, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_163, Turn: 0, Step: 2
+----------------------------------------------------------------------------------------------------
+ID: base_151, Turn: 0, Step: 2
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_154, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_166, Turn: 0, Step: 2
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_191, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_6, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_7, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 0, Step: 2
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_173, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_22, Turn: 1, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_35, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_26, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_189, Turn: 0, Step: 2
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 1, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_55, Turn: 0, Step: 3
+----------------------------------------------------------------------------------------------------
+ID: base_28, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_56, Turn: 0, Step: 3
+----------------------------------------------------------------------------------------------------
+ID: base_70, Turn: 0, Step: 3
+----------------------------------------------------------------------------------------------------
+ID: base_197, Turn: 0, Step: 2
+----------------------------------------------------------------------------------------------------
+ID: base_59, Turn: 0, Step: 3
+----------------------------------------------------------------------------------------------------
+ID: base_57, Turn: 0, Step: 3
+----------------------------------------------------------------------------------------------------
+ID: base_23, Turn: 0, Step: 3
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_143, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_114, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_108, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_62, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_139, Turn: 1, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_107, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_154, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_163, Turn: 0, Step: 3
+----------------------------------------------------------------------------------------------------
+ID: base_191, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_166, Turn: 0, Step: 3
+----------------------------------------------------------------------------------------------------
+ID: base_129, Turn: 0, Step: 3
+----------------------------------------------------------------------------------------------------
+ID: base_151, Turn: 0, Step: 3
+----------------------------------------------------------------------------------------------------
+ID: base_6, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_7, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  95%|█████████▌| 548/576 [11:17<06:24, 13.74s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  95%|█████████▌| 549/576 [12:18<07:01, 15.62s/it]
+ID: base_173, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_35, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_22, Turn: 1, Step: 2
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_55, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_28, Turn: 1, Step: 2
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_56, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_70, Turn: 0, Step: 4
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_189, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 2, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_59, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_57, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_23, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_143, Turn: 2, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_197, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_114, Turn: 3, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_163, Turn: 0, Step: 4
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_62, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_107, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_154, Turn: 1, Step: 2
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_108, Turn: 2, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_191, Turn: 2, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_166, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_6, Turn: 2, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_129, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_173, Turn: 1, Step: 2
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_7, Turn: 2, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_35, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_55, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 1, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_22, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_56, Turn: 1, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_28, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_70, Turn: 0, Step: 5
+----------------------------------------------------------------------------------------------------
+ID: base_189, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_59, Turn: 1, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_151, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_23, Turn: 1, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_143, Turn: 3, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_57, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_114, Turn: 3, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_197, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_62, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_108, Turn: 2, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_154, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_191, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_6, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_166, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_129, Turn: 1, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_107, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_7, Turn: 2, Step: 1
+Empty response from the model. Proceed to next turn.Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  95%|█████████▌| 550/576 [16:09<10:40, 24.65s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  96%|█████████▌| 551/576 [17:07<10:52, 26.11s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  96%|█████████▌| 552/576 [18:14<11:13, 28.07s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  96%|█████████▌| 553/576 [18:57<11:01, 28.77s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  96%|█████████▌| 554/576 [19:10<10:15, 27.99s/it]
+----------------------------------------------------------------------------------------------------
+ID: base_163, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_35, Turn: 2, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_173, Turn: 2, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_22, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_28, Turn: 2, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_55, Turn: 2, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_56, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_189, Turn: 1, Step: 2
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_70, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_23, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_151, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_143, Turn: 3, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 2, Step: 2
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_114, Turn: 4, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_59, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_154, Turn: 2, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_62, Turn: 3, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_197, Turn: 2, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_166, Turn: 2, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_6, Turn: 3, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_191, Turn: 3, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_107, Turn: 2, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_108, Turn: 3, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_7, Turn: 2, Step: 2
+----------------------------------------------------------------------------------------------------
+ID: base_163, Turn: 1, Step: 1
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_129, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_173, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 2, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_22, Turn: 3, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_28, Turn: 2, Step: 2
+----------------------------------------------------------------------------------------------------
+ID: base_55, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_56, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_70, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_23, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_143, Turn: 3, Step: 2
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_189, Turn: 2, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_151, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_59, Turn: 2, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_62, Turn: 3, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_154, Turn: 3, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 3, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_197, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_6, Turn: 3, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_108, Turn: 3, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_166, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_129, Turn: 2, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_191, Turn: 3, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_107, Turn: 3, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_22, Turn: 3, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_173, Turn: 3, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  96%|█████████▋| 555/576 [19:42<09:51, 28.19s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  97%|█████████▋| 556/576 [19:59<09:11, 27.56s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  97%|█████████▋| 557/576 [20:17<08:31, 26.94s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  97%|█████████▋| 558/576 [20:32<07:52, 26.23s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  97%|█████████▋| 559/576 [21:40<08:12, 28.96s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  97%|█████████▋| 560/576 [21:52<07:24, 27.76s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  97%|█████████▋| 561/576 [22:13<06:49, 27.31s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  98%|█████████▊| 562/576 [22:28<06:10, 26.47s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  98%|█████████▊| 563/576 [22:35<05:25, 25.02s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  98%|█████████▊| 564/576 [22:50<05:00, 25.02s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  98%|█████████▊| 565/576 [23:04<04:18, 23.53s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  98%|█████████▊| 566/576 [23:29<03:56, 23.63s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  98%|█████████▊| 567/576 [23:35<03:20, 22.31s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  99%|█████████▊| 568/576 [23:50<02:58, 22.31s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  99%|█████████▉| 569/576 [24:15<02:33, 21.99s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  99%|█████████▉| 571/576 [24:51<01:47, 21.43s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  99%|█████████▉| 572/576 [24:59<01:21, 20.46s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC:  99%|█████████▉| 573/576 [24:59<00:57, 19.01s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC: 100%|█████████▉| 574/576 [25:04<00:35, 17.91s/it]
+ID: base_188, Turn: 3, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_28, Turn: 2, Step: 3
+----------------------------------------------------------------------------------------------------
+ID: base_55, Turn: 2, Step: 2
+----------------------------------------------------------------------------------------------------
+ID: base_56, Turn: 2, Step: 2
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_189, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_151, Turn: 2, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_143, Turn: 3, Step: 3
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 3, Step: 1
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_59, Turn: 3, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_154, Turn: 3, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_6, Turn: 4, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_107, Turn: 3, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_108, Turn: 4, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_129, Turn: 3, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_173, Turn: 3, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_166, Turn: 3, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_22, Turn: 3, Step: 2
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 3, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_191, Turn: 4, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_28, Turn: 2, Step: 4
+----------------------------------------------------------------------------------------------------
+ID: base_56, Turn: 2, Step: 3
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_55, Turn: 3, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_151, Turn: 2, Step: 2
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_59, Turn: 3, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_6, Turn: 4, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_108, Turn: 4, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_107, Turn: 4, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_154, Turn: 4, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_129, Turn: 3, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_166, Turn: 3, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_191, Turn: 4, Step: 1
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_55, Turn: 3, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_56, Turn: 2, Step: 4
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 4, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_107, Turn: 4, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_154, Turn: 4, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_59, Turn: 4, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_6, Turn: 4, Step: 2
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_56, Turn: 2, Step: 5
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 4, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_166, Turn: 4, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_55, Turn: 4, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_59, Turn: 4, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_6, Turn: 4, Step: 3
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_56, Turn: 2, Step: 6
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_55, Turn: 4, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_166, Turn: 4, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 4, Step: 2
+----------------------------------------------------------------------------------------------------
+ID: base_56, Turn: 2, Step: 7
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------Generating results for Qwen/Qwen3-4B-Instruct-2507-FC: 100%|█████████▉| 575/576 [25:19<00:17, 17.76s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC: 100%|██████████| 576/576 [25:20<00:00, 16.39s/it]Generating results for Qwen/Qwen3-4B-Instruct-2507-FC: 100%|██████████| 576/576 [25:20<00:00,  2.64s/it]
+
+ID: base_188, Turn: 5, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 5, Step: 1
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.

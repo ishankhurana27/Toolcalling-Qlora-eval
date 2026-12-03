@@ -25,7 +25,9 @@ def vllm_serve_cmd(
     model: str, *, dtype: str, max_model_len: int, port: int, gpu_memory_utilization: float,
     num_gpus: int,
 ) -> list[str]:
-    # Same flags as BFCL's base_oss_handler.spin_up_local_server, plus --max-model-len.
+    # Same flags as BFCL's base_oss_handler.spin_up_local_server, plus --max-model-len, plus
+    # --disable-log-requests (logging only: per-request prompt logs made vllm.log 20 MB on the
+    # 576-case dev run, which a full run would push past GitHub's 100 MB file limit).
     # The served model name defaults to `model`, which is exactly what BFCL's handler sends.
     return [
         "vllm", "serve", model,
@@ -35,6 +37,7 @@ def vllm_serve_cmd(
         "--tensor-parallel-size", str(num_gpus),
         "--gpu-memory-utilization", str(gpu_memory_utilization),
         "--trust-remote-code",
+        "--disable-log-requests",
     ]
 
 

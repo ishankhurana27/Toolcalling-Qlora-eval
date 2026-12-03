@@ -29,6 +29,36 @@ Newest first. Each entry: date, what, why.
     engine) instead of moving to a newer vLLM whose T4 support is unverified. The venv lives in
     /tmp, so it is not saved as notebook output.
 
+18. **The headroom rule is applied after training, not before.** The developer confirmed the order
+    base → tuned → api. The rule compares `base` with `api`, so it can only be checked once the
+    `api` run exists. If `base` single-turn accuracy then lands within 5 points of `api`, that is
+    reported as a finding. Switching to Qwen3-1.7B at that point would mean retraining, and that
+    needs a separate decision. The `base` dev run is strong: 81.4% overall on 576 cases and 83.7%
+    single-turn call accuracy. So the risk is real, and the developer accepted it.
+
+19. **Effective sampling for local models (observed on the first T4 run).** vLLM 0.8.5 raises
+    BFCL's temperature 0.001 to its floor of 0.01 and logs a warning. Parameters BFCL does not
+    send are taken from the model's `generation_config.json` (top_p 0.8, top_k 20). BFCL's own
+    launcher passes no `--generation-config` flag either, so this matches standard BFCL behaviour,
+    and it is identical for `base` and `tuned`. We do not override it. At temperature 0.01,
+    decoding is near-greedy. The merged `tuned` folder must carry the same
+    `generation_config.json`; check this at merge time.
+
+20. **T4 memory fit confirmed (entry 2).** At fp16 with max_model_len 16384, weights take
+    7.61 GiB, the KV cache 3.99 GiB, and max concurrency at 16K is 1.77×. The 576-case dev run
+    had 0 inference errors and took 27.3 min wall time, including 102 s of vLLM startup.
+
+21. **vLLM runs with `--disable-log-requests`.** This affects logging only. Per-request prompt
+    logs made the dev run's vllm.log 20 MB. A full run would push it past GitHub's 100 MB file
+    limit. The dev run's log is committed gzipped.
+
+22. **`requirements/train.txt` pins `typer==0.28.0`.** unsloth 2026.11.13 requires typer<0.29.
+    The CLI was tested on 0.28.0. The base env keeps 0.29.3.
+
+23. **Failure map checked against the `base` dev run.** 107 failures, 16 distinct error types,
+    all mapped, 0 labelled `other`. It stays `provisional` until the `api` and full `base`
+    scores are checked as well.
+
 ## 2026-12-02: Week 1 scaffolding
 
 1. **Local models: we start vLLM ourselves; BFCL runs with `--skip-server-setup`.**

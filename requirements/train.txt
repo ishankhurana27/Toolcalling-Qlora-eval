@@ -16,5 +16,5 @@ datasets==4.8.5
 bitsandbytes==0.50.2
 accelerate==1.16.0
 pyyaml==6.0.4
-typer==0.29.3
+typer==0.28.0            # unsloth 2026.11.13 requires typer<0.29; CLI tested on 0.28.0
 python-dotenv==1.2.4

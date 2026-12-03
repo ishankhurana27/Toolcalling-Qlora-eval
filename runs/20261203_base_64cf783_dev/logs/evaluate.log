@@ -1,0 +1,31 @@
+$ /tmp/venv/bin/python -m bfcl_eval evaluate --model Qwen/Qwen3-4B-Instruct-2507-FC --test-category simple_python,multiple,parallel,parallel_multiple,irrelevance,live_simple,live_multiple,live_parallel,live_parallel_multiple,live_irrelevance,live_relevance,multi_turn_base --result-dir runs/20261203_base_64cf783_dev/result --score-dir runs/20261203_base_64cf783_dev/score --partial-eval
+Number of models evaluated:   0%|          | 0/1 [00:00<?, ?it/s]Number of models evaluated: 100%|██████████| 1/1 [00:00<00:00,  1.36it/s]Number of models evaluated: 100%|██████████| 1/1 [00:00<00:00,  1.36it/s]
+🦍 Model: Qwen_Qwen3-4B-Instruct-2507-FC
+🔍 Running test: multi_turn_base
+✅ Test completed: multi_turn_base. 🎯 Accuracy: 33.33%
+🔍 Running test: live_parallel
+✅ Test completed: live_parallel. 🎯 Accuracy: 70.00%
+🔍 Running test: live_parallel_multiple
+✅ Test completed: live_parallel_multiple. 🎯 Accuracy: 70.00%
+🔍 Running test: live_irrelevance
+✅ Test completed: live_irrelevance. 🎯 Accuracy: 81.95%
+🔍 Running test: live_relevance
+✅ Test completed: live_relevance. 🎯 Accuracy: 90.00%
+🔍 Running test: live_multiple
+✅ Test completed: live_multiple. 🎯 Accuracy: 75.95%
+🔍 Running test: live_simple
+✅ Test completed: live_simple. 🎯 Accuracy: 79.49%
+🔍 Running test: simple_python
+✅ Test completed: simple_python. 🎯 Accuracy: 96.67%
+🔍 Running test: multiple
+✅ Test completed: multiple. 🎯 Accuracy: 96.67%
+🔍 Running test: irrelevance
+✅ Test completed: irrelevance. 🎯 Accuracy: 94.44%
+🔍 Running test: parallel_multiple
+✅ Test completed: parallel_multiple. 🎯 Accuracy: 93.33%
+🔍 Running test: parallel
+✅ Test completed: parallel. 🎯 Accuracy: 90.00%
+📈 Aggregating data to generate leaderboard score table...
+🏁 Evaluation completed. See /kaggle/working/toolcall-lora-eval/runs/20261203_base_64cf783_dev/score/data_overall.csv for overall evaluation results on BFCL V4.
+⚠️  Partial evaluation for a single category is enabled (--partial-run flag is set). Accuracy scores are computed only on the subset of entries present in the model result files, which may differ from a full evaluation and from the official leaderboard score.
+See /kaggle/working/toolcall-lora-eval/runs/20261203_base_64cf783_dev/score/data_live.csv, /kaggle/working/toolcall-lora-eval/runs/20261203_base_64cf783_dev/score/data_non_live.csv, /kaggle/working/toolcall-lora-eval/runs/20261203_base_64cf783_dev/score/data_multi_turn.csv, /kaggle/working/toolcall-lora-eval/runs/20261203_base_64cf783_dev/score/data_agentic.csv and /kaggle/working/toolcall-lora-eval/runs/20261203_base_64cf783_dev/score/data_format_sensitivity.csv for detailed evaluation results on each sub-section categories respectively.

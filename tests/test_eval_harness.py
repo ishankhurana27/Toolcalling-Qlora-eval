@@ -62,6 +62,7 @@ def test_vllm_cmd_has_fp16_and_max_len():
                          gpu_memory_utilization=0.9, num_gpus=1)
     assert cmd[:3] == ["vllm", "serve", "Qwen/Qwen3-4B-Instruct-2507"]
     assert cmd[cmd.index("--dtype") + 1] == "float16" and cmd[cmd.index("--max-model-len") + 1] == "16384"
+    assert "--disable-log-requests" in cmd
 
 
 def test_latency_selection():
