@@ -27,3 +27,4 @@ artifacts/
 
 # notebooks scratch
 .ipynb_checkpoints/
+build/
