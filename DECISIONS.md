@@ -78,6 +78,17 @@ Newest first. Each entry: date, what, why.
       vLLM floors temperature at 0.01 (entry 19). This is the same for `base` and `tuned`.
     - **Pin.** `Qwen/Qwen3-1.7B@70d244cc` (HF main, 2026-12-03), Apache-2.0.
 
+25. **Kaggle runs are pushed from the CLI.** `scripts/kaggle_job.py` builds a one-cell notebook
+    that clones the repo at a pinned commit, builds the venv and runs `python -m tle ...`.
+    It is pushed with `kaggle kernels push --accelerator NvidiaTeslaT4`. `runs.zip` is
+    always written, even when a command fails. Training data is the private Kaggle dataset
+    `tle-data`, a byte copy of `data/processed/*.jsonl` and `data/manifest.json`; the
+    train.jsonl sha256 is checked in the job. No secrets are attached.
+    - First Qwen3-1.7B (no thinking) dev run, `runs/20261203_base_5c91773_dev`: 75.9% overall
+      on 576 cases (4B: 81.4%), multi_turn_base 3/30, wall time 10.9 min, 0 inference errors.
+    - Thinking is confirmed off. Every prompt ends with the empty think block, and none of
+      the 786 model outputs contains a think tag.
+
 23. **Failure map checked against the `base` dev run.** 107 failures, 16 distinct error types,
     all mapped, 0 labelled `other`. It stays `provisional` until the `api` and full `base`
     scores are checked as well.

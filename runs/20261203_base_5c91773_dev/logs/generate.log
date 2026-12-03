@@ -1,0 +1,786 @@
+$ /tmp/venv/bin/python -m tle.bfcl_entry generate --model Qwen/Qwen3-1.7B-FC-nothink --test-category simple_python,multiple,parallel,parallel_multiple,irrelevance,live_simple,live_multiple,live_parallel,live_parallel_multiple,live_irrelevance,live_relevance,multi_turn_base --result-dir runs/20261203_base_5c91773_dev/result --backend vllm --num-gpus 1 --gpu-memory-utilization 0.9 --skip-server-setup --run-ids --include-input-log
+Generating results for ['Qwen/Qwen3-1.7B-FC-nothink']
+Running specific test cases. Ignoring `--test-category` argument.
+Max context length: 40960
+server is ready!
+
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:   0%|          | 0/576 [00:00<?, ?it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:   0%|          | 1/576 [00:09<1:28:17,  9.21s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:   1%|          | 4/576 [00:09<21:50,  2.29s/it]  
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:   1%|          | 6/576 [00:10<14:33,  1.53s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:   1%|          | 7/576 [00:10<12:37,  1.33s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:   2%|▏         | 12/576 [00:11<06:58,  1.35it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:   3%|▎         | 16/576 [00:11<05:18,  1.76it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:   4%|▍         | 22/576 [00:12<03:51,  2.39it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:   5%|▍         | 28/576 [00:14<03:29,  2.61it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:   5%|▌         | 30/576 [00:14<03:22,  2.70it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:   6%|▌         | 35/576 [00:15<02:59,  3.02it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:   7%|▋         | 42/576 [00:17<02:40,  3.33it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:   8%|▊         | 45/576 [00:17<02:31,  3.49it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:   9%|▊         | 49/576 [00:18<02:22,  3.70it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:   9%|▉         | 53/576 [00:18<02:13,  3.91it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  10%|▉         | 57/576 [00:19<02:09,  4.00it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  10%|█         | 60/576 [00:20<02:05,  4.10it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  11%|█▏        | 66/576 [00:20<01:51,  4.59it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  12%|█▎        | 72/576 [00:22<01:52,  4.50it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  13%|█▎        | 74/576 [00:22<01:54,  4.37it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  13%|█▎        | 77/576 [00:23<01:51,  4.46it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  14%|█▍        | 81/576 [00:24<01:50,  4.47it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  15%|█▍        | 86/576 [00:25<01:53,  4.32it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  15%|█▌        | 89/576 [00:26<01:50,  4.40it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  16%|█▋        | 94/576 [00:27<01:49,  4.38it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  17%|█▋        | 96/576 [00:27<01:46,  4.52it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  17%|█▋        | 100/576 [00:27<01:37,  4.88it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  18%|█▊        | 105/576 [00:28<01:27,  5.41it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  19%|█▊        | 107/576 [00:29<01:36,  4.88it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  19%|█▉        | 110/576 [00:29<01:30,  5.13it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  19%|█▉        | 112/576 [00:30<01:34,  4.93it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  20%|██        | 118/576 [00:31<01:35,  4.81it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  21%|██        | 121/576 [00:32<01:33,  4.84it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  21%|██▏       | 123/576 [00:32<01:33,  4.86it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  22%|██▏       | 125/576 [00:33<01:33,  4.80it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  23%|██▎       | 131/576 [00:34<01:30,  4.91it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  23%|██▎       | 135/576 [00:34<01:28,  4.97it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  24%|██▍       | 138/576 [00:35<01:28,  4.93it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  25%|██▌       | 145/576 [00:36<01:25,  5.03it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  26%|██▌       | 147/576 [00:37<01:23,  5.11it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  26%|██▌       | 149/576 [00:37<01:24,  5.05it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  26%|██▋       | 152/576 [00:38<01:23,  5.09it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  27%|██▋       | 154/576 [00:38<01:25,  4.92it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  27%|██▋       | 156/576 [00:39<01:30,  4.64it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  27%|██▋       | 158/576 [00:39<01:27,  4.78it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  28%|██▊       | 160/576 [00:40<01:33,  4.45it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  29%|██▉       | 167/576 [00:42<01:34,  4.32it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  30%|██▉       | 170/576 [00:43<01:35,  4.26it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  30%|██▉       | 172/576 [00:43<01:32,  4.37it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  30%|███       | 175/576 [00:44<01:33,  4.31it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  31%|███       | 178/576 [00:45<01:32,  4.29it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  32%|███▏      | 182/576 [00:46<01:35,  4.11it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  32%|███▏      | 184/576 [00:47<01:38,  3.96it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  33%|███▎      | 188/576 [00:47<01:32,  4.18it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  33%|███▎      | 191/576 [00:48<01:29,  4.30it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  34%|███▍      | 195/576 [00:49<01:33,  4.07it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  34%|███▍      | 197/576 [00:49<01:32,  4.08it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  35%|███▍      | 201/576 [00:51<01:37,  3.83it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  35%|███▌      | 203/576 [00:52<01:41,  3.66it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  36%|███▌      | 206/576 [00:53<01:45,  3.52it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  36%|███▋      | 209/576 [00:54<01:43,  3.54it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  37%|███▋      | 213/576 [00:55<01:38,  3.69it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  37%|███▋      | 215/576 [00:55<01:34,  3.81it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  38%|███▊      | 220/576 [00:56<01:34,  3.76it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  39%|███▊      | 222/576 [00:57<01:30,  3.89it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  39%|███▉      | 225/576 [00:58<01:35,  3.66it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  39%|███▉      | 226/576 [00:58<01:37,  3.58it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  40%|███▉      | 229/576 [00:59<01:33,  3.73it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  40%|████      | 233/576 [01:00<01:29,  3.84it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  41%|████▏     | 238/576 [01:01<01:26,  3.91it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  42%|████▏     | 241/576 [01:02<01:26,  3.87it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  42%|████▏     | 244/576 [01:02<01:24,  3.91it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  43%|████▎     | 246/576 [01:03<01:25,  3.85it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  43%|████▎     | 249/576 [01:04<01:27,  3.72it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  44%|████▍     | 252/576 [01:05<01:29,  3.61it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  44%|████▍     | 254/576 [01:06<01:30,  3.57it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  45%|████▍     | 258/576 [01:07<01:30,  3.51it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  45%|████▌     | 262/576 [01:08<01:31,  3.45it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  47%|████▋     | 268/576 [01:10<01:27,  3.52it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  47%|████▋     | 270/576 [01:10<01:26,  3.55it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  47%|████▋     | 273/576 [01:11<01:26,  3.52it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  48%|████▊     | 276/576 [01:12<01:24,  3.56it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  48%|████▊     | 278/576 [01:12<01:22,  3.62it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  49%|████▉     | 283/576 [01:13<01:15,  3.86it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  50%|█████     | 288/576 [01:14<01:07,  4.24it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  51%|█████     | 291/576 [01:14<01:05,  4.37it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  52%|█████▏    | 298/576 [01:15<00:57,  4.87it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  52%|█████▏    | 300/576 [01:15<00:58,  4.74it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  53%|█████▎    | 305/576 [01:16<00:54,  4.97it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  54%|█████▎    | 309/576 [01:17<00:52,  5.11it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  54%|█████▍    | 312/576 [01:17<00:49,  5.33it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  55%|█████▌    | 317/576 [01:18<00:48,  5.30it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  55%|█████▌    | 319/576 [01:18<00:48,  5.32it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  57%|█████▋    | 329/576 [01:20<00:43,  5.73it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  58%|█████▊    | 333/576 [01:20<00:40,  5.95it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  59%|█████▊    | 337/576 [01:21<00:38,  6.16it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  59%|█████▉    | 342/576 [01:21<00:36,  6.42it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  60%|█████▉    | 344/576 [01:22<00:36,  6.31it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  61%|██████    | 349/576 [01:22<00:35,  6.42it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  62%|██████▏   | 355/576 [01:23<00:32,  6.75it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  62%|██████▏   | 359/576 [01:23<00:31,  6.86it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  64%|██████▎   | 366/576 [01:24<00:29,  7.13it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  64%|██████▍   | 370/576 [01:25<00:28,  7.11it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  65%|██████▍   | 372/576 [01:25<00:28,  7.06it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  65%|██████▌   | 375/576 [01:26<00:29,  6.81it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  66%|██████▌   | 380/576 [01:27<00:29,  6.57it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  68%|██████▊   | 389/576 [01:28<00:27,  6.68it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  68%|██████▊   | 391/576 [01:28<00:27,  6.67it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  68%|██████▊   | 394/576 [01:28<00:26,  6.75it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  69%|██████▉   | 398/576 [01:29<00:25,  6.96it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  69%|██████▉   | 400/576 [01:29<00:25,  6.91it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  70%|██████▉   | 402/576 [01:30<00:25,  6.87it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  70%|███████   | 404/576 [01:30<00:25,  6.73it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  70%|███████   | 406/576 [01:30<00:25,  6.72it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  71%|███████   | 408/576 [01:31<00:25,  6.58it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  71%|███████   | 410/576 [01:31<00:26,  6.29it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  72%|███████▏  | 412/576 [01:32<00:26,  6.10it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  72%|███████▏  | 414/576 [01:33<00:29,  5.45it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  73%|███████▎  | 419/576 [01:33<00:26,  5.92it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  73%|███████▎  | 423/576 [01:33<00:24,  6.22it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  74%|███████▍  | 425/576 [01:34<00:24,  6.24it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  75%|███████▍  | 431/576 [01:34<00:21,  6.77it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  76%|███████▌  | 438/576 [01:35<00:18,  7.41it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  76%|███████▋  | 440/576 [01:35<00:18,  7.20it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  77%|███████▋  | 442/576 [01:36<00:18,  7.15it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  77%|███████▋  | 445/576 [01:36<00:18,  7.24it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  78%|███████▊  | 447/576 [01:36<00:17,  7.20it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  78%|███████▊  | 449/576 [01:39<00:26,  4.71it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  78%|███████▊  | 451/576 [01:43<00:41,  3.02it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  79%|███████▉  | 454/576 [01:45<00:46,  2.65it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  80%|███████▉  | 459/576 [01:45<00:38,  3.07it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  80%|████████  | 462/576 [01:46<00:34,  3.31it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  81%|████████▏ | 469/576 [01:47<00:31,  3.44it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  82%|████████▏ | 473/576 [01:48<00:27,  3.78it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  82%|████████▏ | 475/576 [01:48<00:25,  3.92it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  84%|████████▍ | 484/576 [01:50<00:22,  4.09it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  85%|████████▌ | 490/576 [01:51<00:20,  4.16it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  86%|████████▌ | 495/576 [01:52<00:19,  4.13it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  87%|████████▋ | 501/576 [01:52<00:16,  4.65it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  87%|████████▋ | 503/576 [01:54<00:17,  4.07it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  88%|████████▊ | 505/576 [01:56<00:20,  3.54it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  88%|████████▊ | 509/576 [01:56<00:17,  3.80it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  89%|████████▉ | 513/576 [01:59<00:18,  3.46it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  89%|████████▉ | 515/576 [02:02<00:22,  2.66it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  90%|████████▉ | 517/576 [02:03<00:21,  2.74it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  90%|█████████ | 519/576 [02:04<00:21,  2.60it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  90%|█████████ | 521/576 [02:06<00:22,  2.45it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  91%|█████████ | 523/576 [02:06<00:20,  2.56it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  91%|█████████ | 525/576 [02:06<00:19,  2.67it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  91%|█████████▏| 527/576 [02:10<00:23,  2.07it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  92%|█████████▏| 529/576 [02:12<00:24,  1.90it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  92%|█████████▏| 531/576 [02:18<00:31,  1.42it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  93%|█████████▎| 533/576 [02:22<00:34,  1.26it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  93%|█████████▎| 534/576 [02:23<00:32,  1.29it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  93%|█████████▎| 536/576 [02:23<00:29,  1.38it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  93%|█████████▎| 537/576 [02:25<00:29,  1.30it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  93%|█████████▎| 538/576 [02:26<00:30,  1.25it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  94%|█████████▍| 540/576 [02:28<00:29,  1.23it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  94%|█████████▍| 541/576 [02:28<00:27,  1.26it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  94%|█████████▍| 542/576 [02:31<00:30,  1.10it/s]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  94%|█████████▍| 543/576 [02:38<00:40,  1.24s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  94%|█████████▍| 544/576 [02:42<00:43,  1.37s/it]----------------------------------------------------------------------------------------------------
+ID: base_6, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_7, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_22, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_26, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_23, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_28, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_35, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_50, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_56, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_55, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_57, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_59, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_62, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_70, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_107, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_108, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_114, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_129, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_139, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_143, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_151, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_154, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_163, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_166, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_173, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_189, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_191, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_197, Turn: 0, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_22, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_6, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_28, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_7, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_26, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_23, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_56, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_35, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_62, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_59, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_129, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_114, Turn: 0, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_55, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_50, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_143, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_139, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_107, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_151, Turn: 0, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_108, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_154, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_166, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_173, Turn: 0, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_57, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_22, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_163, Turn: 0, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_6, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_26, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  95%|█████████▍| 545/576 [03:08<01:27,  2.83s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  95%|█████████▍| 547/576 [03:52<02:27,  5.07s/it]
+ID: base_28, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_7, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_191, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_35, Turn: 0, Step: 2
+----------------------------------------------------------------------------------------------------
+ID: base_70, Turn: 0, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_56, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_55, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_23, Turn: 0, Step: 2
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_62, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_129, Turn: 0, Step: 2
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_114, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_189, Turn: 0, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_143, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_139, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_108, Turn: 1, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_107, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_59, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 0, Step: 2
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_26, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_22, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_197, Turn: 0, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_7, Turn: 1, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_173, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_154, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_151, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_28, Turn: 1, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_191, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_6, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_56, Turn: 1, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_35, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_166, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_23, Turn: 0, Step: 3
+----------------------------------------------------------------------------------------------------
+ID: base_114, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_62, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_163, Turn: 0, Step: 2
+----------------------------------------------------------------------------------------------------
+ID: base_139, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_143, Turn: 1, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_70, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_129, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_108, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_107, Turn: 1, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_59, Turn: 2, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_22, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_154, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_26, Turn: 2, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_7, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_173, Turn: 1, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_55, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_189, Turn: 0, Step: 2
+----------------------------------------------------------------------------------------------------
+ID: base_191, Turn: 1, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  95%|█████████▌| 548/576 [04:36<03:27,  7.42s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  95%|█████████▌| 550/576 [05:18<03:54,  9.03s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  96%|█████████▌| 551/576 [05:20<03:34,  8.57s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  96%|█████████▌| 552/576 [05:37<03:38,  9.11s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  96%|█████████▌| 553/576 [05:47<03:31,  9.17s/it]
+ID: base_6, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_35, Turn: 1, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_28, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_151, Turn: 1, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_62, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_166, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_23, Turn: 0, Step: 4
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_114, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_70, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_129, Turn: 1, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_56, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_108, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_59, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_22, Turn: 2, Step: 1
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_7, Turn: 2, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_143, Turn: 2, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_154, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_6, Turn: 2, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_191, Turn: 2, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_173, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_55, Turn: 2, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_197, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_107, Turn: 2, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_35, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_62, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_114, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_28, Turn: 2, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_56, Turn: 2, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_189, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_23, Turn: 0, Step: 5
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_166, Turn: 2, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_163, Turn: 1, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_59, Turn: 3, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_22, Turn: 3, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_151, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_143, Turn: 2, Step: 1
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_108, Turn: 3, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_107, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_154, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_62, Turn: 2, Step: 2
+----------------------------------------------------------------------------------------------------
+ID: base_35, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_197, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_191, Turn: 2, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_129, Turn: 2, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_6, Turn: 3, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_173, Turn: 2, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_55, Turn: 3, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_23, Turn: 0, Step: 6
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_59, Turn: 3, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_189, Turn: 1, Step: 1
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  96%|█████████▌| 554/576 [05:59<03:26,  9.39s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  96%|█████████▋| 555/576 [06:37<03:59, 11.38s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  97%|█████████▋| 556/576 [06:42<03:38, 10.93s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  97%|█████████▋| 557/576 [07:05<03:45, 11.88s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  97%|█████████▋| 558/576 [07:09<03:22, 11.28s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  97%|█████████▋| 559/576 [07:28<03:21, 11.88s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  97%|█████████▋| 560/576 [07:36<03:04, 11.51s/it]
+----------------------------------------------------------------------------------------------------
+ID: base_163, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_151, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_108, Turn: 3, Step: 1
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_154, Turn: 3, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_114, Turn: 3, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_166, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_129, Turn: 2, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_62, Turn: 3, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_143, Turn: 3, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_22, Turn: 3, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_6, Turn: 3, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_191, Turn: 3, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_55, Turn: 3, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 2, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_59, Turn: 4, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_189, Turn: 1, Step: 2
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_23, Turn: 1, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_151, Turn: 2, Step: 2
+----------------------------------------------------------------------------------------------------
+ID: base_62, Turn: 3, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_114, Turn: 3, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_107, Turn: 3, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 2, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_108, Turn: 4, Step: 0
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_197, Turn: 2, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_6, Turn: 4, Step: 0
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_173, Turn: 3, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_154, Turn: 3, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_166, Turn: 3, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_129, Turn: 3, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_23, Turn: 1, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_59, Turn: 4, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_189, Turn: 1, Step: 3
+----------------------------------------------------------------------------------------------------
+ID: base_107, Turn: 3, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_108, Turn: 4, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_191, Turn: 3, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_114, Turn: 4, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_143, Turn: 3, Step: 1
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_6, Turn: 4, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_173, Turn: 3, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_55, Turn: 4, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_23, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_166, Turn: 3, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_197, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_114, Turn: 4, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_129, Turn: 3, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_107, Turn: 4, Step: 0
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 3, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_55, Turn: 4, Step: 1
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_189, Turn: 2, Step: 0
+----------------------------------------------------------------------------------------------------
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  97%|█████████▋| 561/576 [07:46<02:51, 11.45s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  98%|█████████▊| 562/576 [07:49<02:29, 10.69s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  98%|█████████▊| 563/576 [07:59<02:18, 10.68s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  98%|█████████▊| 565/576 [08:02<01:40,  9.18s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  98%|█████████▊| 566/576 [08:04<01:25,  8.59s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  99%|█████████▊| 568/576 [08:06<00:59,  7.48s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  99%|█████████▉| 569/576 [08:08<00:49,  7.05s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  99%|█████████▉| 570/576 [08:10<00:39,  6.59s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink:  99%|█████████▉| 573/576 [08:10<00:15,  5.22s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink: 100%|█████████▉| 574/576 [08:32<00:12,  6.47s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink: 100%|█████████▉| 575/576 [08:33<00:06,  6.04s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink: 100%|██████████| 576/576 [09:21<00:00,  9.24s/it]
+Generating results for Qwen/Qwen3-1.7B-FC-nothink: 100%|██████████| 576/576 [09:21<00:00,  1.03it/s]
+
+ID: base_6, Turn: 4, Step: 2
+----------------------------------------------------------------------------------------------------
+ID: base_23, Turn: 2, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_191, Turn: 4, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_107, Turn: 4, Step: 1
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_154, Turn: 4, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_166, Turn: 4, Step: 0
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_189, Turn: 2, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 3, Step: 1
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_154, Turn: 4, Step: 1
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_166, Turn: 4, Step: 1
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_191, Turn: 4, Step: 1
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 4, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 4, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 2, Step: 2
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 5, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_188, Turn: 5, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 2, Step: 3
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 2, Step: 4
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 2, Step: 5
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 2, Step: 6
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 2, Step: 7
+Empty response from the model. Proceed to next turn.
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 3, Step: 0
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 3, Step: 1
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 3, Step: 2
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 3, Step: 3
+----------------------------------------------------------------------------------------------------
+ID: base_8, Turn: 3, Step: 4
+Empty response from the model. Proceed to next turn.
