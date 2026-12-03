@@ -1,0 +1,134 @@
+{
+  "seed": 42,
+  "sources": {
+    "xlam": {
+      "repo_id": "Salesforce/xlam-function-calling-60k",
+      "revision": "26d14ebfe18b1f7b524bd39b404b50af5dc97866",
+      "license": "cc-by-4.0",
+      "file": "xlam_function_calling_60k.json",
+      "enabled": null
+    },
+    "apigen_mt": {
+      "repo_id": "Salesforce/APIGen-MT-5k",
+      "revision": "abc4a517d67c541f85f6470cbd8fd3186b36830e",
+      "license": "cc-by-nc-4.0",
+      "file": "apigen-mt_5k.json",
+      "enabled": false
+    }
+  },
+  "row_counts": {
+    "raw": {
+      "xlam_raw_rows": 60000
+    },
+    "normalize": {
+      "xlam_raw_rows": 60000,
+      "xlam_ok": 59740,
+      "xlam_reject_dup_tool_names": 260,
+      "type_unknown": 98,
+      "type_unknown_generic:callable": 593,
+      "neg_tool_rejected_keyword_overlap": 9081,
+      "neg_query_skipped_no_clean_tools": 95
+    },
+    "pool": {
+      "calls": 24001,
+      "negatives": 3600
+    },
+    "decontamination_removed": {
+      "exact": 4,
+      "near_dup": 8,
+      "same_task": 646
+    },
+    "after_decontamination": {
+      "calls": 23351,
+      "negatives": 3592
+    },
+    "train": {
+      "negatives": 3000,
+      "calls": 20000
+    },
+    "val": {
+      "calls": 870,
+      "negatives": 130
+    }
+  },
+  "negatives_share_train": 0.1304,
+  "shortfalls": {},
+  "files": {
+    "train.jsonl": {
+      "rows": 23000,
+      "sha256": "9cb46d888964d4cb17976e1c5d822cb534fa921587ea3b058d5ea491715b3847"
+    },
+    "val.jsonl": {
+      "rows": 1000,
+      "sha256": "b579a1f8ef8396d467441a451d4f46808327d012d24ce6a530b21b495c40ba57"
+    }
+  },
+  "decontamination": {
+    "rows_in": 27601,
+    "rows_kept": 26943,
+    "removed_by_rule": {
+      "exact": 4,
+      "near_dup": 8,
+      "same_task": 646
+    },
+    "thresholds": {
+      "exact": "normalized string equality",
+      "minhash_num_perm": 128,
+      "shingle_words": 5,
+      "jaccard_threshold": 0.6,
+      "same_task_token_set_ratio": 70.0
+    },
+    "bfcl_questions_indexed": 8732,
+    "bfcl_function_names_indexed": 2032,
+    "bfcl_files_scanned": [
+      "BFCL_v4_format_sensitivity.json",
+      "BFCL_v4_irrelevance.json",
+      "BFCL_v4_live_irrelevance.json",
+      "BFCL_v4_live_multiple.json",
+      "BFCL_v4_live_parallel.json",
+      "BFCL_v4_live_parallel_multiple.json",
+      "BFCL_v4_live_relevance.json",
+      "BFCL_v4_live_simple.json",
+      "BFCL_v4_memory.json",
+      "BFCL_v4_multi_turn_base.json",
+      "BFCL_v4_multi_turn_long_context.json",
+      "BFCL_v4_multi_turn_miss_func.json",
+      "BFCL_v4_multi_turn_miss_param.json",
+      "BFCL_v4_multiple.json",
+      "BFCL_v4_parallel.json",
+      "BFCL_v4_parallel_multiple.json",
+      "BFCL_v4_simple_java.json",
+      "BFCL_v4_simple_javascript.json",
+      "BFCL_v4_simple_python.json",
+      "BFCL_v4_web_search.json",
+      "memory_prereq_conversation/memory_customer.json",
+      "memory_prereq_conversation/memory_finance.json",
+      "memory_prereq_conversation/memory_healthcare.json",
+      "memory_prereq_conversation/memory_notetaker.json",
+      "memory_prereq_conversation/memory_student.json",
+      "multi_turn_func_doc/gorilla_file_system.json",
+      "multi_turn_func_doc/math_api.json",
+      "multi_turn_func_doc/memory_kv.json",
+      "multi_turn_func_doc/memory_rec_sum.json",
+      "multi_turn_func_doc/memory_vector.json",
+      "multi_turn_func_doc/message_api.json",
+      "multi_turn_func_doc/posting_api.json",
+      "multi_turn_func_doc/ticket_api.json",
+      "multi_turn_func_doc/trading_bot.json",
+      "multi_turn_func_doc/travel_booking.json",
+      "multi_turn_func_doc/vehicle_control.json",
+      "multi_turn_func_doc/web_search.json",
+      "unused_datasets/executable_eval_sanity_check/api_status_check_ground_truth_executable.json",
+      "unused_datasets/executable_eval_sanity_check/api_status_check_ground_truth_rest.json",
+      "unused_datasets/question/BFCL_v4_chatable.json",
+      "unused_datasets/question/BFCL_v4_exec_multiple.json",
+      "unused_datasets/question/BFCL_v4_exec_parallel.json",
+      "unused_datasets/question/BFCL_v4_exec_parallel_multiple.json",
+      "unused_datasets/question/BFCL_v4_exec_simple.json",
+      "unused_datasets/question/BFCL_v4_multi_turn_composite.json",
+      "unused_datasets/question/BFCL_v4_rest.json",
+      "unused_datasets/question/BFCL_v4_sql.json"
+    ],
+    "bfcl_eval_version": "2026.3.23"
+  }
+}

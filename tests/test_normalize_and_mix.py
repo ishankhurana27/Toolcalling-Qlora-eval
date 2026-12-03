@@ -83,3 +83,17 @@ def test_apigen_mt_row():
     assert [m["role"] for m in row["messages"]] == ["system", "user", "assistant", "tool", "assistant"]
     assert row["tools"][0]["function"]["parameters"]["type"] == "dict"
     assert row["meta"]["n_calls"] == 1
+
+
+def test_xlam_params_named_type_or_properties():
+    # xLAM-60k has 2,572 tools with a parameter literally named "type" (and 19 named "properties").
+    from tle.data.normalize import convert_tool
+    tool = {"name": "search", "description": "Search.", "parameters": {
+        "type": {"description": "Kind of item.", "type": "str", "default": "all"},
+        "properties": {"description": "Fields.", "type": "List[str]"},
+        "q": {"description": "Query.", "type": "str"}}}
+    p = convert_tool(tool)["function"]["parameters"]
+    assert p["type"] == "dict"
+    assert set(p["properties"]) == {"type", "properties", "q"}
+    assert p["properties"]["properties"] == {"type": "array", "items": {"type": "string"}, "description": "Fields."}
+    assert sorted(p["required"]) == ["properties", "q"]

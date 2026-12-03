@@ -120,7 +120,10 @@ def convert_tool(tool: dict[str, Any], stats: Counter | None = None) -> dict[str
     name = tool["name"]
     desc = (tool.get("description") or "").strip()
     params = tool.get("parameters") or {}
-    if isinstance(params, dict) and params.get("type") in {"object", "dict"} and "properties" in params:
+    # JSON-schema style only when "type" is the string "object"/"dict". In xLAM style the keys are
+    # parameter names, so a parameter literally called "type" maps to a dict here (seen in xLAM-60k).
+    ptype = params.get("type") if isinstance(params, dict) else None
+    if isinstance(ptype, str) and ptype in {"object", "dict"} and isinstance(params.get("properties"), dict):
         bfcl_params = _jsonschema_to_bfcl(params)
         bfcl_params.setdefault("required", [])
     else:

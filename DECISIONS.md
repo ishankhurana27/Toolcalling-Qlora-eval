@@ -15,6 +15,14 @@ Newest first. Each entry: date, what, why.
     The vLLM version bfcl-eval pins (0.8.5) also predates RTX 50-series support. Data building,
     decontamination, the `api` eval and analysis/report run locally on CPU.
 
+16. **The `same_task` rule over-removes, and we keep it that way.** The first real decontamination
+    run removed 646 rows by `same_task`: 4 exact, 8 near-dup, 658 rows in total, 2.4% of the pool.
+    `reports/decontamination.md` shows that some of these are false positives. `token_set_ratio`
+    scores high when a short BFCL question's words are a subset of the training query, as in
+    "Do you know Microsoft?". We accept this: removing a clean row costs little, and missing a
+    contaminated one would invalidate the comparison. The final targets were still met with no
+    shortfall: 20,000 calls, 3,000 negatives and 1,000 val rows.
+
 ## 2026-12-02: Week 1 scaffolding
 
 1. **Local models: we start vLLM ourselves; BFCL runs with `--skip-server-setup`.**
