@@ -23,6 +23,12 @@ Newest first. Each entry: date, what, why.
     contaminated one would invalidate the comparison. The final targets were still met with no
     shortfall: 20,000 calls, 3,000 negatives and 1,000 val rows.
 
+17. **On Kaggle, serving runs in a separate Python 3.11 venv built with `uv`.** Kaggle's current
+    image ships a Python that vllm 0.8.5 does not support (it needs <3.13). pip reported "No
+    matching distribution found for vllm==0.8.5". We keep the pinned, T4-capable vllm 0.8.5 (V0
+    engine) instead of moving to a newer vLLM whose T4 support is unverified. The venv lives in
+    /tmp, so it is not saved as notebook output.
+
 ## 2026-12-02: Week 1 scaffolding
 
 1. **Local models: we start vLLM ourselves; BFCL runs with `--skip-server-setup`.**
