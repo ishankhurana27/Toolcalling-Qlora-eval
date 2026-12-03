@@ -14,6 +14,7 @@ import json
 import logging
 import os
 import subprocess
+import sys
 import time
 from pathlib import Path
 from typing import Any
@@ -86,11 +87,20 @@ def assert_category_counts(categories: list[str]) -> dict[str, int]:
 def _run_logged(cmd: list[str], log_path: Path, env: dict[str, str]) -> int:
     log_path.parent.mkdir(parents=True, exist_ok=True)
     log.info("$ %s", " ".join(cmd))
+    # Tee: the full output goes to the log file and is also echoed, so progress bars are visible
+    # in a notebook while the run is going.
     with log_path.open("w", encoding="utf-8") as f:
         f.write("$ " + " ".join(cmd) + "\n")
         f.flush()
-        proc = subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT, env=env, cwd=REPO_ROOT)
-    return proc.returncode
+        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env, cwd=REPO_ROOT,
+                                text=True, encoding="utf-8", errors="replace", bufsize=1)
+        assert proc.stdout is not None
+        for line in proc.stdout:
+            f.write(line)
+            f.flush()
+            sys.stdout.write(line)
+            sys.stdout.flush()
+        return proc.wait()
 
 
 def count_result_entries(result_dir: Path) -> dict[str, dict[str, int]]:
