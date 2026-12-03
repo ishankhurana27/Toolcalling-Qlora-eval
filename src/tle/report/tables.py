@@ -47,11 +47,12 @@ def headline_text(an: dict[str, Any]) -> str:
     h = an.get("headline", {})
     ms = an["models"]
     api_label = ms.get("api", {}).get("label", "the API model")
+    tuned_label = ms.get("tuned", {}).get("label", "The LoRA-tuned model")
     if not h.get("complete"):
         have = ", ".join(ms) or "none"
         return (f"_Headline pending: needs full `tuned` and `api` runs with costs. Models with results so far: {have}._")
     return (
-        f"A LoRA-tuned 4B model reaches **{pct(h['quality_ratio_single_turn'])}** of {api_label}'s BFCL "
+        f"{tuned_label} reaches **{pct(h['quality_ratio_single_turn'])}** of {api_label}'s BFCL "
         f"single-turn call accuracy at **{pct(h['cost_ratio'])}** of its cost per 1K cases. "
         f"On multi-turn (`multi_turn_base`) it reaches **{pct(h['quality_ratio_multi_turn'])}**, "
         f"failing mainly on `{h['top_multi_turn_failure']}`."

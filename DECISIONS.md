@@ -55,6 +55,29 @@ Newest first. Each entry: date, what, why.
 22. **`requirements/train.txt` pins `typer==0.28.0`.** unsloth 2026.11.13 requires typer<0.29.
     The CLI was tested on 0.28.0. The base env keeps 0.29.3.
 
+24. **`base`/`tuned` switched to Qwen3-1.7B with thinking disabled, before any full run.** This
+    supersedes entry 18. After seeing the 4B dev scores (entry 18), the developer chose to
+    apply the headroom rule's fallback now, without the `api` comparison. The 4B dev run stays
+    in `runs/` as a record; it is a dev run, so it never enters the report. The README states
+    the switch, as SPEC requires.
+    - **Thinking off.** BFCL's `Qwen/Qwen3-1.7B-FC` (QwenFCHandler) ends the prompt with
+      `<|im_start|>assistant\n`, so the hybrid model would think. SPEC requires "thinking
+      disabled". `tle.bfcl_plugin` registers `Qwen/Qwen3-1.7B-FC-nothink`. It is the same
+      ModelConfig, with a QwenFCHandler subclass that appends `<think>\n\n</think>\n\n`, which is
+      what Qwen3's chat template emits for `enable_thinking=False`. Decoding and scoring are
+      unchanged. BFCL is invoked as `python -m tle.bfcl_entry`, which is BFCL's own CLI after
+      registering the key.
+    - **Not comparable to the leaderboard.** Numbers for this key are not comparable to BFCL
+      leaderboard numbers for `Qwen3-1.7B (FC)`, which run with thinking on.
+    - **Training text.** It ends the prompt with the same empty think block. The target is
+      rendered exactly as BFCL renders a trailing assistant turn. Response masking starts
+      after the block. `tests/test_format_parity.py` checks byte equality against the
+      registered handler on 9 categories, on multi-step history, and on training and negative
+      targets.
+    - **Sampling.** Qwen3-1.7B's `generation_config.json` gives top_p 0.95 and top_k 20.
+      vLLM floors temperature at 0.01 (entry 19). This is the same for `base` and `tuned`.
+    - **Pin.** `Qwen/Qwen3-1.7B@70d244cc` (HF main, 2026-12-03), Apache-2.0.
+
 23. **Failure map checked against the `base` dev run.** 107 failures, 16 distinct error types,
     all mapped, 0 labelled `other`. It stays `provisional` until the `api` and full `base`
     scores are checked as well.

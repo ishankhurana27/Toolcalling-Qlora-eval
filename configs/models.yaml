@@ -3,10 +3,14 @@
 # `color` is fixed per model across every figure.
 
 base:
-  label: Qwen3-4B-Instruct-2507 (base)
-  hf_id: Qwen/Qwen3-4B-Instruct-2507
-  hf_revision: cdbee75f17c01a7cc42f958dc650907174af0554   # HF main as of 2026-12-02
-  bfcl_key: Qwen/Qwen3-4B-Instruct-2507-FC                 # handler: QwenFCHandler (local_inference/qwen_fc.py)
+  # Switched from Qwen/Qwen3-4B-Instruct-2507 on 2026-12-03 (headroom rule applied early by the
+  # developer; see DECISIONS.md 24 and the README). The 4B dev run stays in runs/ as a record.
+  label: Qwen3-1.7B (base)
+  hf_id: Qwen/Qwen3-1.7B
+  hf_revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e   # HF main as of 2026-12-03
+  # BFCL's Qwen/Qwen3-1.7B-FC (QwenFCHandler) with thinking disabled; key added by tle.bfcl_plugin.
+  bfcl_key: Qwen/Qwen3-1.7B-FC-nothink
+  no_think: true
   kind: local
   dtype: float16
   # Deviation from SPEC (8192), see DECISIONS.md: BFCL's OSS handler always requests
@@ -16,15 +20,16 @@ base:
   color: "#7f7f7f"
 
 tuned:
-  label: Qwen3-4B + LoRA (tuned)
-  hf_id: Qwen/Qwen3-4B-Instruct-2507
-  bfcl_key: Qwen/Qwen3-4B-Instruct-2507-FC                 # same handler as base
+  label: Qwen3-1.7B + LoRA (tuned)
+  hf_id: Qwen/Qwen3-1.7B
+  bfcl_key: Qwen/Qwen3-1.7B-FC-nothink                     # same handler as base
+  no_think: true
   kind: local
   dtype: float16
   max_model_len: 16384
   # Filled per training run; `--local-model-path` on the CLI overrides it.
   local_model_path: artifacts/merged/REPLACE_WITH_TRAIN_RUN_ID
-  hub_adapter_id: REPLACE_WITH_HF_USER/qwen3-4b-toolcall-lora
+  hub_adapter_id: REPLACE_WITH_HF_USER/qwen3-1.7b-toolcall-lora
   color: "#1f77b4"
 
 api:
@@ -47,7 +52,8 @@ ref:
   color: "#2ca02c"
 
 # Headroom rule fallback (SPEC "Models under test"). Key verified: Qwen/Qwen3-1.7B-FC.
+# APPLIED on 2026-12-03: `base` and `tuned` above now use it (thinking disabled).
 headroom_fallback:
   hf_id: Qwen/Qwen3-1.7B
-  bfcl_key: Qwen/Qwen3-1.7B-FC
+  bfcl_key: Qwen/Qwen3-1.7B-FC-nothink
   threshold_points: 5.0

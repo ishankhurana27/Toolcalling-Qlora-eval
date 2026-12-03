@@ -12,6 +12,10 @@ from tle.runinfo import read_json
 
 def write_model_card(train_run_id: str) -> Path:
     tcfg = load_config("train")
+    tuned = load_config("models")["tuned"]
+    fmt = f"BFCL `{tuned['bfcl_key']}` handler" + (
+        " (BFCL's `Qwen/Qwen3-1.7B-FC` QwenFCHandler with thinking disabled: the prompt ends with an "
+        "empty `<think>` block)" if tuned.get("no_think") else "")
     tr = read_json(repo_path("runs") / train_run_id / "run.json")
     manifest_p = repo_path("data/manifest.json")
     manifest = json.loads(manifest_p.read_text(encoding="utf-8")) if manifest_p.exists() else {}
@@ -30,10 +34,10 @@ def write_model_card(train_run_id: str) -> Path:
         "tags: [function-calling, tool-use, qlora, bfcl]",
         "---",
         "",
-        f"# Qwen3-4B-Instruct-2507 function-calling LoRA (`{train_run_id}`)",
+        f"# {tcfg['base_model'].split('/')[-1]} function-calling LoRA (`{train_run_id}`)",
         "",
         "QLoRA adapter trained for BFCL-style function calling. Built and evaluated with "
-        "toolcall-lora-eval. Prompt format: BFCL `Qwen/Qwen3-4B-Instruct-2507-FC` handler.",
+        f"toolcall-lora-eval. Prompt format: {fmt}.",
         "",
         "## Training data",
         "",

@@ -20,8 +20,8 @@ import time
 from pathlib import Path
 from typing import Any
 
-from tle.config import load_config, repo_path
-from tle.data.chat_format import render_training_text
+from tle.config import load_config, model_cfg, repo_path
+from tle.data.chat_format import EMPTY_THINK, render_training_text
 from tle.runinfo import base_run_record, make_run_id, unique_run_dir, update_run_json, write_json
 
 log = logging.getLogger(__name__)
@@ -54,6 +54,10 @@ def train(*, smoke: bool = False, resume: bool = False, run_id: str | None = Non
     from unsloth.chat_templates import train_on_responses_only
 
     cfg = {**load_config("train"), **(overrides or {})}
+    tuned_cfg, base_cfg = model_cfg("tuned"), model_cfg("base")
+    if cfg["base_model"] != base_cfg["hf_id"] or tuned_cfg["hf_id"] != base_cfg["hf_id"]:
+        raise ValueError("configs/train.yaml base_model must equal models.yaml base.hf_id and tuned.hf_id")
+    no_think = bool(tuned_cfg.get("no_think", False))
     bf16 = torch.cuda.is_bf16_supported()
     dtype = torch.bfloat16 if (cfg["compute_dtype"] == "auto" and bf16) or cfg["compute_dtype"] == "bf16" else torch.float16
 
@@ -74,8 +78,8 @@ def train(*, smoke: bool = False, resume: bool = False, run_id: str | None = Non
     limit = cfg["smoke"]["rows"] if smoke else None
     train_rows = read_rows(repo_path(cfg["paths"]["train"]), limit)
     val_rows = read_rows(repo_path(cfg["paths"]["val"]), 100 if smoke else None)
-    texts = [render_training_text(r) for r in train_rows]
-    vtexts = [render_training_text(r) for r in val_rows]
+    texts = [render_training_text(r, no_think=no_think) for r in train_rows]
+    vtexts = [render_training_text(r, no_think=no_think) for r in val_rows]
     lens = [len(tokenizer(t, add_special_tokens=False)["input_ids"]) for t in texts]
     msl_cfg = cfg["max_seq_len"]
     max_len = pick_max_seq_len(lens, msl_cfg["percentile"], msl_cfg["round_to"], msl_cfg["cap"])
@@ -85,7 +89,7 @@ def train(*, smoke: bool = False, resume: bool = False, run_id: str | None = Non
     update_run_json(run_dir, max_seq_len=max_len, train_rows=len(texts), train_rows_dropped_too_long=len(texts) - len(keep),
                     val_rows=len(vtexts), val_rows_dropped_too_long=len(vtexts) - len(vkeep),
                     token_len_p50=sorted(lens)[len(lens) // 2], token_len_max=max(lens),
-                    compute_dtype=str(dtype).replace("torch.", ""))
+                    compute_dtype=str(dtype).replace("torch.", ""), no_think=no_think)
 
     model = FastLanguageModel.get_peft_model(
         model, r=cfg["lora"]["r"], lora_alpha=cfg["lora"]["alpha"], lora_dropout=cfg["lora"]["dropout"],
@@ -113,7 +117,8 @@ def train(*, smoke: bool = False, resume: bool = False, run_id: str | None = Non
         callbacks=[] if smoke else [EarlyStoppingCallback(early_stopping_patience=cfg["early_stopping_patience"])],
     )
     rm = cfg["response_masking"]
-    trainer = train_on_responses_only(trainer, instruction_part=rm["instruction_part"], response_part=rm["response_part"])
+    response_part = rm["response_part"] + (EMPTY_THINK if no_think else "")
+    trainer = train_on_responses_only(trainer, instruction_part=rm["instruction_part"], response_part=response_part)
 
     torch.cuda.reset_peak_memory_stats()
     t0 = time.monotonic()

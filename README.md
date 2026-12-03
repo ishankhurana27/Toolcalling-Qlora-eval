@@ -1,9 +1,17 @@
 # toolcall-lora-eval
 
-QLoRA fine-tune of `Qwen/Qwen3-4B-Instruct-2507` for function calling, benchmarked on
+QLoRA fine-tune of `Qwen/Qwen3-1.7B` (thinking disabled) for function calling, benchmarked on
 [BFCL](https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard)
 (`bfcl-eval==2026.3.23`) against its own base model and one API model (`gpt-5-mini-2025-08-07`).
 We report tool-call accuracy, task success, steps per task, cost, latency and a failure taxonomy.
+
+**Model switch (2026-12-03).** The project started with `Qwen/Qwen3-4B-Instruct-2507`. On the
+576-case dev subset that base model already scored 81.4% overall and 83.7% on single-turn
+calls (`runs/20261203_base_64cf783_dev`), leaving little room for fine-tuning to show an effect.
+SPEC's headroom rule names `Qwen/Qwen3-1.7B` (FC, thinking disabled) as the fallback. It
+compares against the API model, but the API run comes last in this project, so the developer
+applied the switch before any full run. All reported `base` and `tuned` numbers are Qwen3-1.7B.
+See [DECISIONS.md](DECISIONS.md), entry 24.
 
 ## Headline
 

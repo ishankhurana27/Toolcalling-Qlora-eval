@@ -32,6 +32,9 @@ def bfcl() -> ModuleType:
     ensure_bfcl_env()
     import bfcl_eval
 
+    from tle.bfcl_plugin import register
+
+    register()
     return bfcl_eval
 
 
@@ -49,8 +52,11 @@ def assert_bfcl_version() -> None:
 
 
 def bfcl_cli() -> list[str]:
-    """The BFCL CLI, run through the current interpreter so the same venv is used."""
-    return [sys.executable, "-m", "bfcl_eval"]
+    """The BFCL CLI, run through the current interpreter so the same venv is used.
+
+    `tle.bfcl_entry` is BFCL's own CLI plus this project's extra model keys (tle.bfcl_plugin).
+    """
+    return [sys.executable, "-m", "tle.bfcl_entry"]
 
 
 def bfcl_data_dir() -> Path:

@@ -31,6 +31,9 @@ TOOLS_FOOTER = (
     '"arguments": <args-json-object>}\n</tool_call><|im_end|>\n'
 )
 GEN_PROMPT = "<|im_start|>assistant\n"
+# Qwen3's chat template adds this after GEN_PROMPT when enable_thinking=False. Used for the
+# hybrid Qwen3-1.7B (BFCL key `Qwen/Qwen3-1.7B-FC-nothink`, see tle.bfcl_plugin).
+EMPTY_THINK = "<think>\n\n</think>\n\n"
 
 
 def unwrap_tool(tool: dict[str, Any]) -> dict[str, Any]:
@@ -63,6 +66,7 @@ def render_prompt(
     *,
     add_generation_prompt: bool = True,
     training: bool = False,
+    no_think: bool = False,
 ) -> str:
     """Port of QwenFCHandler._format_prompt.
 
@@ -70,6 +74,7 @@ def render_prompt(
     training=True renders the final assistant message as history (no empty <think> block,
     which BFCL's template would add to a trailing assistant turn); Qwen3-Instruct-2507 never
     emits <think>, and at eval time the model's turn starts right after GEN_PROMPT.
+    no_think=True appends EMPTY_THINK to the generation prompt (QwenFCNoThinkHandler).
     """
     function = [unwrap_tool(t) for t in tools]
     formatted_prompt = ""
@@ -145,17 +150,22 @@ def render_prompt(
                 formatted_prompt += "<|im_end|>\n"
 
     if add_generation_prompt:
-        formatted_prompt += GEN_PROMPT
+        formatted_prompt += GEN_PROMPT + (EMPTY_THINK if no_think else "")
     return formatted_prompt
 
 
-def render_training_text(row: dict[str, Any]) -> str:
+def render_training_text(row: dict[str, Any], *, no_think: bool = False) -> str:
     """Full training string for a normalized row {"messages": [...], "tools": [...]}.
 
     For a row whose last message is the assistant target, this equals
     BFCL_prompt(messages[:-1]) + <assistant body> + "<|im_end|>\\n".
+
+    no_think=True: the eval prompt ends with GEN_PROMPT + EMPTY_THINK. BFCL's own rendering of
+    a trailing assistant turn already emits exactly that block, so the target is rendered
+    with training=False.
     """
-    return render_prompt(row["messages"], row["tools"], add_generation_prompt=False, training=True)
+    return render_prompt(row["messages"], row["tools"], add_generation_prompt=False,
+                         training=not no_think)
 
 
 def assistant_tool_call_message(calls: list[dict[str, Any]]) -> dict[str, Any]:

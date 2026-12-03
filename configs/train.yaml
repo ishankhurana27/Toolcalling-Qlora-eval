@@ -1,6 +1,6 @@
 # QLoRA defaults (SPEC "Fine-tuning"). One setting changes per follow-up run.
-base_model: Qwen/Qwen3-4B-Instruct-2507
-base_revision: cdbee75f17c01a7cc42f958dc650907174af0554
+base_model: Qwen/Qwen3-1.7B               # must equal models.yaml base.hf_id (checked at train time)
+base_revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
 seed: 42
 
 quantization:
@@ -37,7 +37,9 @@ early_stopping_patience: 3
 logging_steps: 10
 
 # Masking: assistant tokens only via Unsloth train_on_responses_only.
-# Markers are the Qwen ChatML headers BFCL's QwenFCHandler emits.
+# Markers are the Qwen ChatML headers BFCL's QwenFCHandler emits. When models.yaml tuned.no_think
+# is true, the code appends the empty think block to response_part, so the loss starts where
+# the model's output starts at eval time.
 response_masking:
   instruction_part: "<|im_start|>user\n"
   response_part: "<|im_start|>assistant\n"

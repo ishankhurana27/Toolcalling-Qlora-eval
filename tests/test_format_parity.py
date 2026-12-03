@@ -18,7 +18,10 @@ from types import SimpleNamespace
 import pytest
 
 from tle import bfcl as B
+from tle.bfcl_plugin import NOTHINK_SUFFIX
+from tle.config import model_cfg
 from tle.data.chat_format import (
+    EMPTY_THINK,
     GEN_PROMPT,
     PY_HINT,
     render_prompt,
@@ -155,3 +158,79 @@ def test_tool_block_structure_matches_bfcl():
     assert ours["parameters"]["type"] == bfcl_tool["parameters"]["type"] == "dict"
     assert set(ours["parameters"]) == set(bfcl_tool["parameters"])
     assert bfcl_tool["description"].endswith(PY_HINT) and ours["description"].endswith(PY_HINT)
+
+
+# --- Qwen3-1.7B with thinking disabled (the `base`/`tuned` key since 2026-12-03) -------------
+
+NOTHINK_KEY = "Qwen/Qwen3-1.7B-FC-nothink"
+CASES = [("simple_python", 0), ("multiple", 3), ("parallel", 5), ("parallel_multiple", 7),
+         ("irrelevance", 2), ("live_simple", 4), ("live_multiple", 11), ("live_irrelevance", 9),
+         ("live_relevance", 1)]
+
+
+@pytest.fixture(scope="module")
+def nothink_handler():
+    return B.build_handler(NOTHINK_KEY)
+
+
+def test_configured_models_use_matching_flags():
+    base, tuned = model_cfg("base"), model_cfg("tuned")
+    assert base["bfcl_key"] == tuned["bfcl_key"] and base["hf_id"] == tuned["hf_id"]
+    for m in (base, tuned):
+        assert bool(m.get("no_think", False)) == m["bfcl_key"].endswith(NOTHINK_SUFFIX)
+        assert m["bfcl_key"] in B.supported_model_keys()
+    assert "_" not in NOTHINK_KEY  # BFCL maps result folders back with "_" -> "/"
+
+
+def test_nothink_key_is_bfcl_17b_fc_plus_empty_think(nothink_handler):
+    std = B.build_handler("Qwen/Qwen3-1.7B-FC")
+    entry = B.load_entries("simple_python")[0]
+    a, _ = bfcl_prompt(std, entry)
+    b, _ = bfcl_prompt(nothink_handler, entry)
+    assert b == a + EMPTY_THINK
+    assert B.model_config(NOTHINK_KEY).model_name == "Qwen/Qwen3-1.7B"
+
+
+@pytest.mark.parametrize("category,index", CASES)
+def test_nothink_prompt_equals_bfcl_on_real_cases(nothink_handler, category, index):
+    entry = B.load_entries(category)[index]
+    expected, data = bfcl_prompt(nothink_handler, entry)
+    assert render_prompt(data["message"], data["function"], no_think=True) == expected
+    assert expected.endswith(GEN_PROMPT + EMPTY_THINK)
+
+
+def test_nothink_multistep_history_matches(nothink_handler):
+    entry = copy.deepcopy(B.load_entries("multi_turn_base")[0])
+    h = nothink_handler
+    data = h._pre_query_processing_prompting(entry)
+    data["function"] = entry["function"]
+    data = h.add_first_turn_message_prompting(data, entry["question"][0])
+    reply = '<tool_call>\n{"name": "cd", "arguments": {"folder": "document"}}\n</tool_call>'
+    parsed = h._parse_query_response_prompting(_fake_completion(reply))
+    data = h._add_assistant_message_prompting(data, parsed)
+    parsed["model_responses_decoded"] = ["cd(folder='document')"]
+    data = h._add_execution_results_prompting(data, ['{"current_working_directory": "document"}'], parsed)
+    data = h._add_next_turn_user_message_prompting(data, entry["question"][1])
+    expected = h._format_prompt(data["message"], data["function"])
+    assert render_prompt(data["message"], data["function"], no_think=True) == expected
+
+
+def test_nothink_training_text_is_bfcl_prompt_plus_target(nothink_handler):
+    row = normalize_xlam_row(XLAM_ROW, Counter())
+    text = render_training_text(row, no_think=True)
+    prompt = nothink_handler._format_prompt(row["messages"][:-1], [unwrap_tool(t) for t in row["tools"]])
+    assert prompt.endswith(GEN_PROMPT + EMPTY_THINK)
+    assert text.startswith(prompt)
+    target = text[len(prompt):-len("<|im_end|>\n")]
+    assert target.startswith("<tool_call>") and "<think>" not in target
+    assert nothink_handler.decode_ast(target, "python", False) == [
+        {"get_weather": {"city": "Paris", "unit": "celsius"}}, {"get_weather": {"city": "Tokyo", "unit": "celsius"}}]
+
+
+def test_nothink_negative_target(nothink_handler):
+    row = {"messages": [{"role": "user", "content": "Write me a poem."},
+                        {"role": "assistant", "content": "None of the available tools can do this."}],
+           "tools": normalize_xlam_row(XLAM_ROW, Counter())["tools"]}
+    text = render_training_text(row, no_think=True)
+    prompt = nothink_handler._format_prompt(row["messages"][:-1], [unwrap_tool(t) for t in row["tools"]])
+    assert text == prompt + "None of the available tools can do this.<|im_end|>\n"

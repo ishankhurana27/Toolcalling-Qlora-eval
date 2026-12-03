@@ -164,7 +164,7 @@ def test_failure_labels_from_real_error_types(e2e):
 
 def test_report_outputs(e2e):
     readme = (e2e / "README.md").read_text(encoding="utf-8")
-    assert "Qwen3-4B + LoRA (tuned)" in readme and "McNemar" in readme
+    assert "Qwen3-1.7B + LoRA (tuned)" in readme and "McNemar" in readme
     assert "_No results yet" not in readme
     for name in ("accuracy_vs_cost", "per_category", "failure_breakdown", "fixed_vs_regressed"):
         assert (e2e / "reports" / "figures" / f"{name}.png").exists()
