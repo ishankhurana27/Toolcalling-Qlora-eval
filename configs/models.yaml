@@ -1,0 +1,53 @@
+# Model registry. BFCL keys verified against `bfcl models` in bfcl-eval==2026.3.23 on 2026-12-02.
+# `base` and `tuned` MUST share bfcl_key, dtype, max_model_len and serving flags: only weights differ.
+# `color` is fixed per model across every figure.
+
+base:
+  label: Qwen3-4B-Instruct-2507 (base)
+  hf_id: Qwen/Qwen3-4B-Instruct-2507
+  hf_revision: cdbee75f17c01a7cc42f958dc650907174af0554   # HF main as of 2026-12-02
+  bfcl_key: Qwen/Qwen3-4B-Instruct-2507-FC                 # handler: QwenFCHandler (local_inference/qwen_fc.py)
+  kind: local
+  dtype: float16
+  # Deviation from SPEC (8192), see DECISIONS.md: BFCL's OSS handler always requests
+  # max_tokens=min(4096, ctx - prompt), so with an 8192 window every prompt over ~4K tokens would
+  # be rejected by vLLM and scored as a failure.
+  max_model_len: 16384
+  color: "#7f7f7f"
+
+tuned:
+  label: Qwen3-4B + LoRA (tuned)
+  hf_id: Qwen/Qwen3-4B-Instruct-2507
+  bfcl_key: Qwen/Qwen3-4B-Instruct-2507-FC                 # same handler as base
+  kind: local
+  dtype: float16
+  max_model_len: 16384
+  # Filled per training run; `--local-model-path` on the CLI overrides it.
+  local_model_path: artifacts/merged/REPLACE_WITH_TRAIN_RUN_ID
+  hub_adapter_id: REPLACE_WITH_HF_USER/qwen3-4b-toolcall-lora
+  color: "#1f77b4"
+
+api:
+  label: GPT-5-mini (API)
+  bfcl_key: gpt-5-mini-2025-08-07-FC                       # handler: OpenAIResponsesHandler
+  kind: api
+  provider: openai
+  env_key: OPENAI_API_KEY
+  num_threads: 4
+  color: "#d62728"
+
+# Optional context model (Week 3, budget permitting)
+ref:
+  label: xLAM-2-3b-fc-r (ref)
+  hf_id: Salesforce/xLAM-2-3b-fc-r
+  bfcl_key: Salesforce/xLAM-2-3b-fc-r                      # handler: SalesforceQwenHandler
+  kind: local
+  dtype: float16
+  max_model_len: 16384
+  color: "#2ca02c"
+
+# Headroom rule fallback (SPEC "Models under test"). Key verified: Qwen/Qwen3-1.7B-FC.
+headroom_fallback:
+  hf_id: Qwen/Qwen3-1.7B
+  bfcl_key: Qwen/Qwen3-1.7B-FC
+  threshold_points: 5.0

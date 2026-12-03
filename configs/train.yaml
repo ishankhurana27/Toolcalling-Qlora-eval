@@ -1,0 +1,54 @@
+# QLoRA defaults (SPEC "Fine-tuning"). One setting changes per follow-up run.
+base_model: Qwen/Qwen3-4B-Instruct-2507
+base_revision: cdbee75f17c01a7cc42f958dc650907174af0554
+seed: 42
+
+quantization:
+  load_in_4bit: true
+  quant_type: nf4
+  double_quant: true
+compute_dtype: auto            # fp16 on T4/V100 (no bf16), bf16 on Ampere+
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.0
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+max_seq_len:
+  percentile: 99
+  round_to: 1024
+  cap: 4096
+
+optim: adamw_8bit
+learning_rate: 2.0e-4
+lr_scheduler: cosine
+warmup_ratio: 0.03
+weight_decay: 0.01
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 4
+num_train_epochs: 1             # 2 only if val loss is still falling at end of epoch 1 (logged, manual)
+packing: false
+gradient_checkpointing: unsloth
+eval_steps: 200
+save_steps: 200
+save_total_limit: 3
+early_stopping_patience: 3
+logging_steps: 10
+
+# Masking: assistant tokens only via Unsloth train_on_responses_only.
+# Markers are the Qwen ChatML headers BFCL's QwenFCHandler emits.
+response_masking:
+  instruction_part: "<|im_start|>user\n"
+  response_part: "<|im_start|>assistant\n"
+
+smoke:
+  rows: 500
+  max_steps: 50
+
+paths:
+  train: data/processed/train.jsonl
+  val: data/processed/val.jsonl
+  checkpoints: artifacts/checkpoints
+  adapters: artifacts/adapters
+  merged: artifacts/merged

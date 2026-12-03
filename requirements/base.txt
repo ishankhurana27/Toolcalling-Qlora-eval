@@ -1,0 +1,17 @@
+# Harness + analysis + API-model eval. Windows-safe, no GPU.
+# Verified installing together on Python 3.11.7 / Windows 11 on 2026-12-02.
+bfcl-eval==2026.3.23
+# bfcl-eval imports qwen_agent, which imports soundfile without declaring it (see DECISIONS.md)
+soundfile==0.14.0
+# bfcl-eval pins numpy==1.26.4; pandas/matplotlib versions below resolve against it
+numpy==1.26.4
+pandas==3.0.6
+matplotlib==3.11.2
+pyyaml==6.0.4
+typer==0.29.3
+python-dotenv==1.2.4
+huggingface-hub==2.5.0
+datasketch==2.0.0
+rapidfuzz==3.14.7
+pytest==9.2.0
+ruff==0.17.6

@@ -1,0 +1,17 @@
+# Linux + CUDA only. BFCL generation for local models (base / tuned / ref) and latency runs.
+# Install in its own environment:  pip install -r requirements/serve.txt && pip install -e .
+#
+# bfcl-eval's `oss_eval_vllm` extra pins vllm==0.8.5. That version supports Qwen3 and
+# still runs on T4 (sm75, V0 engine). vllm 0.8.5 needs transformers 4.5x, so transformers
+# is pinned below. bfcl-eval itself does not pin it, so pip would otherwise pull 5.x.
+bfcl-eval[oss_eval_vllm]==2026.3.23
+vllm==0.8.5
+transformers==4.51.3
+soundfile==0.14.0
+numpy==1.26.4
+pandas==3.0.6
+pyyaml==6.0.4
+typer==0.29.3
+python-dotenv==1.2.4
+# After the first successful GPU install, run `python -m tle env-report --freeze requirements/serve.lock.txt`
+# and commit the lock file (see DECISIONS.md, 2026-12-02).

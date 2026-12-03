@@ -1,0 +1,29 @@
+# Every price carries its source and an as-of date. cost.py refuses to compute a cost
+# from a null price, so fill these before `make analyze` reports cost.
+
+api:
+  gpt-5-mini-2025-08-07-FC:
+    input_usd_per_mtok: 0.25
+    output_usd_per_mtok: 2.00      # BFCL logs usage.output_tokens, which includes reasoning tokens
+    as_of: "2026-12-02"
+    source: "bfcl_eval 2026.3.23 constants/model_config.py (input_price/output_price). Confirm against https://openai.com/api/pricing before reporting."
+
+# Kaggle/Colab GPUs are free, so local cost uses the market on-demand hourly price
+# of the same GPU type. Keys match `nvidia-smi --query-gpu=name` output.
+gpu:
+  "Tesla T4":
+    usd_per_hr: null
+    as_of: null
+    source: null
+  "NVIDIA L4":
+    usd_per_hr: null
+    as_of: null
+    source: null
+  "NVIDIA A10G":
+    usd_per_hr: null
+    as_of: null
+    source: null
+  "NVIDIA A10":
+    usd_per_hr: null
+    as_of: null
+    source: null

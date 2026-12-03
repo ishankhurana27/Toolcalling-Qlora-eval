@@ -1,0 +1,29 @@
+# secrets
+.env
+
+# python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# data: only the manifest is committed
+data/*
+!data/manifest.json
+
+# weights / checkpoints (adapters go to the HF Hub)
+artifacts/
+*.safetensors
+*.bin
+*.gguf
+
+# BFCL creates these under BFCL_PROJECT_ROOT on import; real runs go to runs/<run_id>/
+/result/
+/score/
+.file_locks/
+/test_case_ids_to_generate.json.bak
+
+# notebooks scratch
+.ipynb_checkpoints/

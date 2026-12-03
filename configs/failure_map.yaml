@@ -1,0 +1,72 @@
+# BFCL error_type -> failure label (SPEC "Failure taxonomy").
+#
+# STATUS: provisional. These strings were collected from the bfcl_eval 2026.3.23 eval_checker
+# source (grep for `error_type`). Before any labels are reported, rebuild and confirm the map
+# from real runs:  python -m tle failures dump-error-types
+# It lists every distinct error_type in the base/api score files, flags unmapped ones and
+# writes reports/error_types.md. Then set `status: confirmed` and list the runs below.
+status: provisional
+confirmed_against_runs: []
+
+# Single-turn: the error_type gives the base label. failures.py then applies these refinements:
+#   * decoded output is empty on a call category                     -> no_call
+#   * wrong_function whose called name is not in the provided tools  -> hallucinated_function
+#   * cannot_find_match: names differ -> wrong_function / hallucinated_function; else -> wrong_arg_value
+single_turn:
+  "ast_decoder:decoder_failed": parse_error
+  "ast_decoder:decoder_wrong_output_format": parse_error
+  "irrelevance_error:decoder_success": spurious_call
+  "relevance_error:decoder_failed": no_call
+  "simple_function_checker:wrong_func_name": wrong_function
+  "simple_function_checker:wrong_count": wrong_call_count
+  "multiple_function_checker:wrong_count": wrong_call_count
+  "parallel_function_checker_no_order:wrong_count": wrong_call_count
+  "parallel_function_checker_enforce_order:wrong_count": wrong_call_count
+  "parallel_function_checker_no_order:cannot_find_match": wrong_arg_value   # refined in code
+  "simple_function_checker:missing_required": missing_required_arg
+  # BFCL: a param the ground truth needs (no "" option) was omitted although the schema marks it
+  # optional. The call is missing an argument the task requires.
+  "simple_function_checker:missing_optional": missing_required_arg
+  "simple_function_checker:unexpected_param": hallucinated_arg
+  "type_error:simple": wrong_arg_type
+  "type_error:nested": wrong_arg_type
+  "value_error:string": wrong_arg_value
+  "value_error:list/tuple": wrong_arg_value
+  "value_error:dict_key": wrong_arg_value
+  "value_error:dict_value": wrong_arg_value
+  "value_error:list_dict_count": wrong_arg_value
+  "value_error:others": wrong_arg_value
+  "dict_checker:unclear": wrong_arg_value
+  "list_dict_checker:unclear": wrong_arg_value
+  "simple_function_checker:unclear": other
+
+# Multi-turn labels come from rules over decoded calls (failures.py, table order, first match
+# wins). The error_type is only the fallback when no rule fires.
+multi_turn_fallback:
+  "multi_turn:instance_state_mismatch": state_mismatch
+  "multi_turn:execution_response_mismatch": state_mismatch
+  "multi_turn:method_invoke_order_mismatch": state_mismatch
+  "multi_turn:empty_turn_model_response": premature_stop
+  "multi_turn:irrelevance_error:decoder_success": spurious_call
+  "multi_turn:force_terminated": loop
+  # A failed API call or context overflow counts as a wrong answer (SPEC). It gets a label of
+  # its own in analysis output (`inference_error` sub-reason) and maps to `other`.
+  "multi_turn:inference_error": other
+
+labels:
+  - parse_error
+  - no_call
+  - spurious_call
+  - wrong_function
+  - hallucinated_function
+  - wrong_call_count
+  - missing_required_arg
+  - hallucinated_arg
+  - wrong_arg_type
+  - wrong_arg_value
+  - loop
+  - premature_stop
+  - state_mismatch
+  - other
+
+other_max_share: 0.05

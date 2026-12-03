@@ -1,0 +1,87 @@
+# Decisions and deviations from SPEC.md
+
+Newest first. Each entry: date, what, why.
+
+## 2026-12-03: Run order and GPU
+
+14. **Run order changed: base → data/training → tuned → api.** SPEC's Week 1 gate asks for
+    `base` and `api` rows. The developer chose to run the paid `api` eval last. The Week 1 gate
+    is therefore met with the `base` row alone. The failure map is confirmed against `base` first
+    and re-checked when the `api` scores exist. Running `base` first also settles the headroom
+    rule before any training time is spent.
+
+15. **All GPU work runs on Kaggle (T4), not the developer's machine.** The local GPU is an RTX 5060
+    Laptop with 8 GB. fp16 Qwen3-4B weights alone are ~8 GB, which leaves no room for the KV cache.
+    The vLLM version bfcl-eval pins (0.8.5) also predates RTX 50-series support. Data building,
+    decontamination, the `api` eval and analysis/report run locally on CPU.
+
+## 2026-12-02: Week 1 scaffolding
+
+1. **Local models: we start vLLM ourselves; BFCL runs with `--skip-server-setup`.**
+   bfcl-eval 2026.3.23's launcher (`base_oss_handler.spin_up_local_server`) passes
+   `--dtype <handler default = bfloat16>` with no CLI override, and no `--max-model-len`.
+   bf16 does not run on T4/V100, and without a context cap vLLM tries to reserve Qwen3's
+   262K window and fails to start on 16–24 GB GPUs. `tle.eval.vllm_server` launches vLLM with
+   BFCL's exact flags plus `--dtype float16 --max-model-len`. This is the fallback in SPEC "Risks".
+   `base` and `tuned` get identical flags.
+
+2. **`max_model_len` = 16384, not 8192.** BFCL's OSS handler requests
+   `max_tokens = min(4096, max_position_embeddings - prompt - 2)` = 4096 for Qwen3. vLLM rejects
+   any request with prompt + max_tokens > max_model_len. At 8192, every prompt over ~4.1K tokens
+   (long `live_multiple` tool lists, later multi-turn steps) would fail and count as a wrong
+   answer. At 16384, the fp16 KV cache for one full-length sequence should still fit on a T4 at
+   0.9 memory utilization. This is an estimate, not yet run: 36 layers × 8 KV heads × 128 dims ×
+   2 × 2 B ≈ 147 KB/token ≈ 2.4 GB at 16K, against ~4 GB left after ~8 GB of weights. Confirm it on
+   the first GPU run; vLLM refuses to start if it does not fit. Inference errors are counted per run in `run.json` (`result_counts`) and
+   reported in the README.
+
+3. **Added `soundfile` to every requirements file.** `bfcl_eval` imports `qwen_agent`, which
+   imports `soundfile` without declaring it; the `bfcl` CLI crashes at import without it.
+
+4. **`requirements/serve.txt` pins `transformers==4.51.3`.** The `oss_eval_vllm` extra pins
+   `vllm==0.8.5`, which needs transformers 4.5x. bfcl-eval leaves transformers unpinned, so pip
+   would install 5.x. vLLM 0.8.5 supports Qwen3 and T4 (V0 engine).
+
+5. **`requirements/train.txt`** pins unsloth/unsloth_zoo 2026.11.13 and trl/transformers/peft/
+   datasets/bitsandbytes/accelerate at versions inside Unsloth's declared ranges (read from its
+   wheel metadata: trl ≤ 1.15.0, transformers ≤ 5.17.0, datasets < 5). torch comes from the GPU
+   image. The resolved environment is frozen to `requirements/*.lock.txt` on the first GPU run
+   (`python -m tle env-report --freeze ...`). GPU-side installs have not been verified on a GPU yet.
+
+6. **APIGen-MT-5k multi-turn slice is OFF by default.** Its license is CC-BY-NC-4.0 (HF card,
+   2026-12-02), which would make the published adapter non-commercial. Training mix without it:
+   20,000 call rows + 3,000 negatives (13% negatives). The developer decides; flip
+   `sources.apigen_mt.enabled` in `configs/data.yaml`.
+
+7. **run_id gets an optional suffix**: `<YYYYMMDD>_<model_key>_<sha7>[_<suffix>]` (`dev`, `mt2`,
+   `train`, `smoke`, `latency`, `partN`). Same-day dev/full/repeat runs of one model would otherwise
+   collide. Existing folders are never overwritten (`-2`, `-3` appended).
+
+8. **Training text uses BFCL's prompt builder, not the HF chat template.** BFCL formats
+   `Qwen/Qwen3-4B-Instruct-2507-FC` prompts with its own string code, and that is the format seen
+   at eval. Tools are stored OpenAI-style (`{"type": "function", "function": {...}}`). The schema
+   inside uses BFCL's Python dialect (`"dict"`, `"float"`) plus BFCL's
+   " Note that the provided function is in Python 3 syntax." hint, so the rendered tool block
+   matches eval time. The final assistant turn is rendered as history (no empty `<think>`
+   block); at eval the model's turn starts right after `<|im_start|>assistant\n`.
+
+9. **`configs/failure_map.yaml` is pre-filled from the bfcl_eval checker source** (every
+   `error_type` literal, enforced by `tests/test_failure_map.py`). Its status is `provisional`
+   until `python -m tle failures dump-error-types` confirms it against the real `base` and `api`
+   score files, as SPEC requires.
+   - `no_call` cannot be read from the error type alone: Qwen plain text decodes to `[]`, which
+     BFCL scores as `wrong_count`. The rule is that an empty decode on a call category is `no_call`.
+   - `simple_function_checker:missing_optional` → `missing_required_arg` (the ground truth needs
+     the parameter).
+   - `multi_turn:inference_error` (failed API call / context overflow) → `other`, with the
+     reason kept as `inference_error`.
+
+10. **McNemar is the exact (binomial) test**, two-sided, on discordant pairs.
+
+11. **Dev subset includes optional categories only when `run_optional: true`.**
+
+12. **Model-card link**: the repo URL is filled in when the public repo exists.
+
+13. **Base weights revision**: `vllm serve <hf_id>` and BFCL's tokenizer load `main`, so the eval
+    run records the snapshot sha actually used (`hf_snapshot_sha`) and whether it matches the pin
+    in `configs/models.yaml`. Training pins the revision explicitly.

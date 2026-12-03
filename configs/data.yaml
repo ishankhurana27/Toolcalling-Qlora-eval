@@ -1,0 +1,54 @@
+# Training-data sources, mix and decontamination thresholds (SPEC "Training data").
+seed: 42
+
+sources:
+  xlam:
+    repo_id: Salesforce/xlam-function-calling-60k
+    revision: 26d14ebfe18b1f7b524bd39b404b50af5dc97866   # HF main as of 2026-12-02
+    license: cc-by-4.0
+    gated: true            # accept the terms on the HF dataset page with the account behind HF_TOKEN
+    file: xlam_function_calling_60k.json
+  apigen_mt:
+    repo_id: Salesforce/APIGen-MT-5k
+    revision: abc4a517d67c541f85f6470cbd8fd3186b36830e   # HF main as of 2026-12-02
+    license: cc-by-nc-4.0
+    gated: true            # card has extra_gated_fields
+    file: apigen-mt_5k.json
+    # OFF by default: CC-BY-NC-4.0 would make the adapter non-commercial. See DECISIONS.md.
+    enabled: false
+
+mix:
+  xlam_calls: 20000
+  negatives: 3000
+  multi_turn: 2000          # ignored while apigen_mt.enabled is false
+  val: 1000                 # held out proportionally from the slices above; never BFCL
+  # Stratify xLAM by number of calls in the answer (1, 2, 3+). Shares are targets; if a
+  # stratum runs short, the remainder goes to the other strata in order.
+  call_count_shares: {"1": 0.5, "2": 0.3, "3+": 0.2}
+  # Build a pool larger than the target so the final sizes still hold after decontamination.
+  oversample: 1.15
+
+negatives:
+  tools_per_example: [2, 4]           # inclusive range
+  min_keyword_len: 4                  # tokens shorter than this are ignored in the overlap check
+  reply_templates:
+    - "None of the available tools can do this. The provided functions don't cover this request."
+    - "None of the available tools can do this. I can't complete this request with the functions provided."
+    - "None of the available tools can do this. None of the given functions are relevant to what you asked."
+
+decontamination:
+  exact: true
+  minhash:
+    num_perm: 128
+    shingle_words: 5
+    jaccard_threshold: 0.6
+  same_task:
+    token_set_ratio_threshold: 70
+  report_examples: 10
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  manifest: data/manifest.json
+  report: reports/decontamination.md

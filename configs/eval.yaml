@@ -1,0 +1,74 @@
+# BFCL evaluation protocol. Category names and case counts verified against
+# bfcl_eval.utils.load_dataset_entry in bfcl-eval==2026.3.23 (sum of required = 3691).
+bfcl_eval_version: "2026.3.23"
+
+required_categories:
+  simple_python: 400
+  multiple: 200
+  parallel: 200
+  parallel_multiple: 200
+  irrelevance: 240
+  live_simple: 258
+  live_multiple: 1053
+  live_parallel: 16
+  live_parallel_multiple: 24
+  live_irrelevance: 884
+  live_relevance: 16
+  multi_turn_base: 200
+
+optional_categories:
+  multi_turn_miss_func: 200
+  multi_turn_miss_param: 200
+  multi_turn_long_context: 200
+run_optional: false
+
+# Aggregates (SPEC "Metrics")
+groups:
+  single_turn_call: [simple_python, multiple, parallel, parallel_multiple,
+                     live_simple, live_multiple, live_parallel, live_parallel_multiple]
+  irrelevance_detection: [irrelevance, live_irrelevance]
+  relevance_detection: [live_relevance]
+  task_success: [multi_turn_base]
+
+dev_subset:
+  fraction: 0.15
+  min_per_category: 10
+  seed: 42
+  # BFCL reads this exact path: $BFCL_PROJECT_ROOT/test_case_ids_to_generate.json
+  file: test_case_ids_to_generate.json
+
+# Sampling: BFCL defaults, never overridden. `bfcl generate --temperature` defaults to 0.001;
+# we never pass the flag. Recorded in run.json from the installed package.
+never_override_sampling: true
+
+# multi_turn_base is run this many times per model (SPEC "Serving and inference": variance)
+multi_turn_repeats:
+  base: 1
+  tuned: 2
+  api: 2
+  ref: 1
+
+vllm:
+  port: 1053                 # bfcl_eval.constants.eval_config.LOCAL_SERVER_PORT
+  host: localhost
+  num_gpus: 1
+  gpu_memory_utilization: 0.9
+  startup_timeout_s: 1800
+
+statistics:
+  bootstrap_resamples: 1000
+  seed: 42
+  ci: 0.95
+
+latency:
+  n_cases: 200
+  seed: 42
+  concurrency_single: 1
+  concurrency_throughput: 16
+  # Stratified over the 8 single-turn call categories; the ids are frozen in this file once generated.
+  cases_file: configs/latency_cases.json
+
+# Which runs feed the report. Empty = latest full run per (model label, category).
+# Use `pins: {tuned: [run_id, ...]}` to pin explicitly.
+report:
+  pins: {}
