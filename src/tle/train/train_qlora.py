@@ -44,6 +44,42 @@ def pick_max_seq_len(lengths: list[int], percentile: float, round_to: int, cap: 
     return min(cap, int(math.ceil(s[k] / round_to) * round_to))
 
 
+def dtype_census(model) -> dict[str, int]:
+    """Parameter counts by (trainable|frozen, dtype), for run.json."""
+    out: dict[str, int] = {}
+    for p in model.parameters():
+        k = f"{'trainable' if p.requires_grad else 'frozen'}:{str(p.dtype).replace('torch.', '')}"
+        out[k] = out.get(k, 0) + 1
+    return out
+
+
+def align_fp16_dtypes(model, torch) -> dict[str, int]:
+    """On GPUs without bfloat16 (T4), make the model match fp16 mixed precision.
+
+    The 2026-12-04 smoke run on a T4 found 392 LoRA weights in bfloat16 at train start, although the
+    model was loaded with dtype=float16. fp16 AMP's GradScaler cannot unscale bfloat16 gradients
+    ("_amp_foreach_non_finite_check_and_unscale_cuda" not implemented for 'BFloat16'). Trainable
+    weights become float32 master weights (what Unsloth's prepare_model_for_training does for fp16),
+    frozen bfloat16 weights and 4-bit compute dtypes become float16. Returns what was changed.
+    """
+    changed = {"trainable_to_float32": 0, "frozen_bf16_to_float16": 0, "bnb_compute_bf16_to_float16": 0}
+    for p in model.parameters():
+        if p.requires_grad and p.dtype != torch.float32:
+            p.data = p.data.float()
+            changed["trainable_to_float32"] += 1
+        elif not p.requires_grad and p.dtype == torch.bfloat16:
+            p.data = p.data.to(torch.float16)
+            changed["frozen_bf16_to_float16"] += 1
+    for m in model.modules():
+        if getattr(m, "compute_dtype", None) == torch.bfloat16:
+            m.compute_dtype = torch.float16
+            changed["bnb_compute_bf16_to_float16"] += 1
+        qs = getattr(getattr(m, "weight", None), "quant_state", None)
+        if qs is not None and getattr(qs, "dtype", None) == torch.bfloat16:
+            qs.dtype = torch.float16
+    return changed
+
+
 def train(*, smoke: bool = False, resume: bool = False, run_id: str | None = None,
           overrides: dict[str, Any] | None = None) -> Path:
     import torch
@@ -120,6 +156,11 @@ def train(*, smoke: bool = False, resume: bool = False, run_id: str | None = Non
     rm = cfg["response_masking"]
     response_part = rm["response_part"] + (EMPTY_THINK if no_think else "")
     trainer = train_on_responses_only(trainer, instruction_part=rm["instruction_part"], response_part=response_part)
+    census_before = dtype_census(model)
+    fixed = align_fp16_dtypes(model, torch) if dtype == torch.float16 else {}
+    update_run_json(run_dir, param_dtypes_before_train=census_before, fp16_dtype_fixes=fixed,
+                    param_dtypes_at_train=dtype_census(model))
+    log.info("param dtypes before train: %s; fp16 fixes: %s", census_before, fixed)
 
     torch.cuda.reset_peak_memory_stats()
     t0 = time.monotonic()

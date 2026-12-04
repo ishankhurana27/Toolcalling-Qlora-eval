@@ -44,6 +44,8 @@ try:
     os.chdir(REPO)
     os.environ["BFCL_PROJECT_ROOT"] = REPO
     if ENV == "train":
+        # Kaggle's T4 accelerator has two GPUs; train on one (DECISIONS.md 27).
+        os.environ["CUDA_VISIBLE_DEVICES"] = "0"
         # Checkpoints, adapters and merged weights must land in /kaggle/working to be kept as output.
         os.makedirs(f"{{OUT}}/artifacts", exist_ok=True)
         os.symlink(f"{{OUT}}/artifacts", f"{{REPO}}/artifacts")

@@ -97,6 +97,20 @@ Newest first. Each entry: date, what, why.
     The Kaggle train env resolved torch 2.14.1, xformers 0.0.36 and triton 3.8.0
     (`requirements/train.lock.txt`).
 
+27. **fp16 dtype guard before training, and training on one GPU.** The second smoke run
+    (2026-12-04, commit 2616e35) failed at the first optimizer step:
+    `"_amp_foreach_non_finite_check_and_unscale_cuda" not implemented for 'BFloat16'`. The model
+    was loaded with `dtype=float16` (T4 has no bfloat16), but Unsloth reported 392 trainable
+    bfloat16 weights at train start (28 layers × 7 modules × LoRA A/B). fp16 AMP cannot unscale
+    bfloat16 gradients. Kaggle's T4 accelerator also exposes two GPUs, and Unsloth's
+    multi-GPU checks ran.
+    - Before `trainer.train()`, when compute dtype is float16, `align_fp16_dtypes` makes trainable
+      weights float32 (fp32 master weights, as Unsloth's own fp16 path does) and frozen bfloat16
+      weights / 4-bit compute dtypes float16. The parameter dtype census before and after, plus
+      the counts changed, go into run.json (`param_dtypes_before_train`, `fp16_dtype_fixes`).
+    - Kaggle training jobs set `CUDA_VISIBLE_DEVICES=0`. The eval jobs already use one GPU.
+    - The hyperparameters do not change.
+
 23. **Failure map checked against the `base` dev run.** 107 failures, 16 distinct error types,
     all mapped, 0 labelled `other`. It stays `provisional` until the `api` and full `base`
     scores are checked as well.
