@@ -1,0 +1,227 @@
+{
+  "models": {
+    "base": {
+      "label": "Qwen3-1.7B (base)",
+      "color": "#7f7f7f",
+      "kind": "local",
+      "bfcl_key": "Qwen/Qwen3-1.7B-FC-nothink",
+      "runs": [
+        "20261203_base_9daf83f"
+      ],
+      "per_category": {
+        "simple_python": {
+          "acc": 0.9225,
+          "n": 400,
+          "ci": [
+            0.895,
+            0.95
+          ],
+          "missing": []
+        },
+        "multiple": {
+          "acc": 0.93,
+          "n": 200,
+          "ci": [
+            0.89,
+            0.96
+          ],
+          "missing": []
+        },
+        "parallel": {
+          "acc": 0.825,
+          "n": 200,
+          "ci": [
+            0.77,
+            0.875
+          ],
+          "missing": []
+        },
+        "parallel_multiple": {
+          "acc": 0.775,
+          "n": 200,
+          "ci": [
+            0.715,
+            0.835
+          ],
+          "missing": []
+        },
+        "irrelevance": {
+          "acc": 0.8583333333333333,
+          "n": 240,
+          "ci": [
+            0.8125,
+            0.8958333333333334
+          ],
+          "missing": []
+        },
+        "live_simple": {
+          "acc": 0.689922480620155,
+          "n": 258,
+          "ci": [
+            0.6317829457364341,
+            0.7441860465116279
+          ],
+          "missing": []
+        },
+        "live_multiple": {
+          "acc": 0.6571699905033238,
+          "n": 1053,
+          "ci": [
+            0.6277065527065527,
+            0.6856600189933523
+          ],
+          "missing": []
+        },
+        "live_parallel": {
+          "acc": 0.625,
+          "n": 16,
+          "ci": [
+            0.375,
+            0.875
+          ],
+          "missing": []
+        },
+        "live_parallel_multiple": {
+          "acc": 0.625,
+          "n": 24,
+          "ci": [
+            0.4166666666666667,
+            0.7916666666666666
+          ],
+          "missing": []
+        },
+        "live_irrelevance": {
+          "acc": 0.7952488687782805,
+          "n": 884,
+          "ci": [
+            0.7692024886877828,
+            0.8223981900452488
+          ],
+          "missing": []
+        },
+        "live_relevance": {
+          "acc": 0.8125,
+          "n": 16,
+          "ci": [
+            0.625,
+            1.0
+          ],
+          "missing": []
+        },
+        "multi_turn_base": {
+          "acc": 0.075,
+          "n": 200,
+          "ci": [
+            0.04,
+            0.115
+          ],
+          "missing": []
+        }
+      },
+      "aggregates": {
+        "single_turn_call": {
+          "acc": 0.7528711186729051,
+          "n": 2351,
+          "ci": [
+            0.7333049766056997,
+            0.7707358570820927
+          ],
+          "missing": []
+        },
+        "irrelevance_detection": {
+          "acc": 0.8087188612099644,
+          "n": 1124,
+          "ci": [
+            0.785564946619217,
+            0.8309608540925267
+          ],
+          "missing": []
+        },
+        "relevance_detection": {
+          "acc": 0.8125,
+          "n": 16,
+          "ci": [
+            0.625,
+            1.0
+          ],
+          "missing": []
+        },
+        "task_success": {
+          "acc": 0.075,
+          "n": 200,
+          "ci": [
+            0.04,
+            0.115
+          ],
+          "missing": []
+        }
+      },
+      "fn_arg": {
+        "function_selection": 0.9196086771586559,
+        "argument": 0.818686401480111,
+        "n": 2351,
+        "n_function_correct": 2162
+      },
+      "steps": {
+        "all": {
+          "n": 199,
+          "mean_steps": 8.020100502512562,
+          "mean_gt_calls": 5.703517587939698,
+          "ratio_to_gt": 1.4838139108239612
+        },
+        "passed": {
+          "n": 15,
+          "mean_steps": 7.866666666666666,
+          "mean_gt_calls": 4.133333333333334,
+          "ratio_to_gt": 1.9068253968253968
+        },
+        "failed": {
+          "n": 184,
+          "mean_steps": 8.032608695652174,
+          "mean_gt_calls": 5.831521739130435,
+          "ratio_to_gt": 1.4493292788129744
+        }
+      },
+      "failures": {
+        "n": 984,
+        "labels": {
+          "wrong_arg_value": 427,
+          "spurious_call": 215,
+          "wrong_function": 115,
+          "no_call": 82,
+          "wrong_call_count": 60,
+          "missing_required_arg": 52,
+          "premature_stop": 14,
+          "hallucinated_arg": 8,
+          "wrong_arg_type": 5,
+          "hallucinated_function": 3,
+          "state_mismatch": 2,
+          "other": 1
+        },
+        "other_share": 0.0010162601626016261
+      },
+      "inference_errors": 1,
+      "cost": null,
+      "latency": {
+        "run_id": "20261203_base_9daf83f_latency",
+        "n": 200,
+        "p50_s": 1.027782100999957,
+        "p95_s": 3.0895969174998523,
+        "mean_s": 1.286523647760025,
+        "throughput_concurrency": 16,
+        "throughput_rps": 3.64409335845972,
+        "throughput_wall_s": 54.88333594300002
+      }
+    }
+  },
+  "paired": {},
+  "repeats": {},
+  "warnings": [
+    "base: cost not computed: No $/hr for GPU 'Tesla T4' in configs/pricing.yaml (set usd_per_hr, as_of, source)"
+  ],
+  "bfcl_eval_version": "2026.3.23",
+  "headline": {
+    "complete": false
+  },
+  "training": null
+}
