@@ -89,6 +89,14 @@ Newest first. Each entry: date, what, why.
     - Thinking is confirmed off. Every prompt ends with the empty think block, and none of
       the 786 model outputs contains a think tag.
 
+26. **Warmup is passed as `warmup_steps=0.03`.** The first training smoke run on Kaggle failed:
+    transformers 5.17 removed `TrainingArguments.warmup_ratio`. In that version `warmup_steps`
+    takes a float in [0, 1) as a ratio of total steps
+    (`TrainingArguments.get_warmup_steps`), so the schedule is unchanged. Every other
+    SFTConfig keyword was checked against the transformers 5.17.0 and trl 1.15.0 wheels.
+    The Kaggle train env resolved torch 2.14.1, xformers 0.0.36 and triton 3.8.0
+    (`requirements/train.lock.txt`).
+
 23. **Failure map checked against the `base` dev run.** 107 failures, 16 distinct error types,
     all mapped, 0 labelled `other`. It stays `provisional` until the `api` and full `base`
     scores are checked as well.

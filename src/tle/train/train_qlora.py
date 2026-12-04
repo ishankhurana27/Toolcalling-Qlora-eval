@@ -103,7 +103,8 @@ def train(*, smoke: bool = False, resume: bool = False, run_id: str | None = Non
         per_device_eval_batch_size=cfg["per_device_train_batch_size"],
         gradient_accumulation_steps=cfg["gradient_accumulation_steps"],
         learning_rate=float(cfg["learning_rate"]), lr_scheduler_type=cfg["lr_scheduler"],
-        warmup_ratio=cfg["warmup_ratio"], weight_decay=cfg["weight_decay"], optim=cfg["optim"],
+        # transformers 5.x removed `warmup_ratio`; `warmup_steps` < 1 is read as a ratio of total steps.
+        warmup_steps=float(cfg["warmup_ratio"]), weight_decay=cfg["weight_decay"], optim=cfg["optim"],
         num_train_epochs=cfg["num_train_epochs"], max_steps=cfg["smoke"]["max_steps"] if smoke else -1,
         fp16=dtype == torch.float16, bf16=dtype == torch.bfloat16,
         logging_steps=cfg["logging_steps"], eval_strategy="steps", eval_steps=cfg["eval_steps"],
