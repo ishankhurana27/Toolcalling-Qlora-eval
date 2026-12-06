@@ -111,6 +111,22 @@ Newest first. Each entry: date, what, why.
     - Kaggle training jobs set `CUDA_VISIBLE_DEVICES=0`. The eval jobs already use one GPU.
     - The hyperparameters do not change.
 
+28. **Training ran on Kaggle (2026-12-06, commit 0fe47e2): smoke, full run and merge in one job.**
+    - The smoke run passed: 5.81 s/step and 10.09 GB peak VRAM on one T4. The dtype guard
+      changed exactly the 392 LoRA weights from bfloat16 to float32, and nothing else.
+    - Full run `20261206_tuned_0fe47e2_train`: 1 epoch, 1,438 steps, 2 h 21 min, 10.17 GB peak.
+      6 of 23,000 rows were longer than max_seq_len 2048 and were dropped. Val loss went from
+      0.0382 at step 200 to 0.0302 at step 1400 and was flat at the end. The best checkpoint
+      (step 1400) was loaded at the end. Training was not extended (SPEC: one epoch).
+    - **The merge took its 16-bit base weights from `unsloth/Qwen3-1.7B`** (revision 6262b50),
+      Unsloth's mirror, not from `Qwen/Qwen3-1.7B` at the pinned revision. Before the tuned
+      eval, `scripts/check_merged.py` compares the mirror with the pinned base tensor by tensor,
+      checks that only LoRA-target tensors changed in the merged model, and diffs config.json.
+      The result goes in `runs/20261206_tuned_0fe47e2_train/merge_check.json`. If the mirror
+      differs, the comparison is not weights-only, and that is reported.
+    - The merged folder takes generation_config.json and the tokenizer files from the pinned
+      base, so vLLM uses the same default sampling for `tuned` as for `base`.
+
 23. **Failure map checked against the `base` dev run.** 107 failures, 16 distinct error types,
     all mapped, 0 labelled `other`. It stays `provisional` until the `api` and full `base`
     scores are checked as well.

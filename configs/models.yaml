@@ -28,7 +28,7 @@ tuned:
   dtype: float16
   max_model_len: 16384
   # Filled per training run; `--local-model-path` on the CLI overrides it.
-  local_model_path: artifacts/merged/REPLACE_WITH_TRAIN_RUN_ID
+  local_model_path: artifacts/merged/20261206_tuned_0fe47e2_train
   hub_adapter_id: REPLACE_WITH_HF_USER/qwen3-1.7b-toolcall-lora
   color: "#1f77b4"
 
