@@ -127,6 +127,27 @@ Newest first. Each entry: date, what, why.
     - The merged folder takes generation_config.json and the tokenizer files from the pinned
       base, so vLLM uses the same default sampling for `tuned` as for `base`.
 
+29. **The first tuned eval was invalid and was discarded: the merged config.json had the wrong
+    RoPE base for vLLM.** (2026-12-07/08)
+    - Kaggle `tle-eval` v4 hung for 7 h in `check_merged.py` (a Hub download stuck at 0%, with no
+      timeout). It was cancelled. v5 ran the eval first, with timeouts, and the merge check last.
+    - In v5, single-turn generation finished in 27 min (3,491 cases). multi_turn_base did not:
+      most cases hit the 16,384-token context limit, the model's outputs were 4,096 tokens of
+      repeated `" "`, and generation stopped at 76/200 results until the 5 h timeout.
+    - **Cause:** the training stack (transformers 5.17) saved the merged config.json with
+      `rope_parameters: {rope_theta: 1000000}` and no top-level `rope_theta`. vLLM 0.8.5 reads
+      it with transformers 4.51.3, whose `Qwen3Config` defaults `rope_theta` to 10000. The tuned
+      model was served with a RoPE base 100× smaller than in training, which breaks long
+      contexts. The config also differed in `bos_token_id`, `pad_token_id`, `layer_types` and
+      `unsloth_fixed`.
+    - Every v5 output was produced under the wrong RoPE base, so none of it is used, including
+      the single-turn results. They are not in `runs/`.
+    - **Fix:** `config.json` is now in `COPY_FROM_BASE`, because LoRA does not change the
+      architecture. `python -m tle sync-merged <id> [--src <dir>]` applies the copy to existing
+      merged weights (on Kaggle, via symlinks to the read-only input). Base files the merged
+      folder should not have (`chat_template.jinja`) are removed. Test: `tests/test_merge_sync.py`.
+    - Each tuned-eval step runs under `timeout`, so one stuck step cannot use up the 12 h session.
+
 23. **Failure map checked against the `base` dev run.** 107 failures, 16 distinct error types,
     all mapped, 0 labelled `other`. It stays `provisional` until the `api` and full `base`
     scores are checked as well.

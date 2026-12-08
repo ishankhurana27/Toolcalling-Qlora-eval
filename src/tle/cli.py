@@ -84,6 +84,17 @@ def merge(train_run_id: str) -> None:
     typer.echo(str(_merge(train_run_id)))
 
 
+@app.command("sync-merged")
+def sync_merged(train_run_id: str,
+                src: str | None = typer.Option(None, help="Existing merged folder to link from (e.g. a Kaggle input)")) -> None:
+    """Copy the base config/tokenizer/generation files into existing merged weights."""
+    from pathlib import Path
+
+    from tle.train.merge_adapter import sync_merged as _sync
+
+    typer.echo(str(_sync(train_run_id, Path(src) if src else None)))
+
+
 @app.command("model-card")
 def model_card(train_run_id: str) -> None:
     """Write the Hub model card into the adapter folder."""
