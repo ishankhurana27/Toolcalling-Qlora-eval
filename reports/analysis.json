@@ -212,16 +212,367 @@
         "throughput_rps": 3.64409335845972,
         "throughput_wall_s": 54.88333594300002
       }
+    },
+    "tuned": {
+      "label": "Qwen3-1.7B + LoRA (tuned)",
+      "color": "#1f77b4",
+      "kind": "local",
+      "bfcl_key": "Qwen/Qwen3-1.7B-FC-nothink",
+      "runs": [
+        "20261209_tuned_3c19e5e"
+      ],
+      "per_category": {
+        "simple_python": {
+          "acc": 0.9,
+          "n": 400,
+          "ci": [
+            0.87,
+            0.9275
+          ],
+          "missing": []
+        },
+        "multiple": {
+          "acc": 0.925,
+          "n": 200,
+          "ci": [
+            0.89,
+            0.96
+          ],
+          "missing": []
+        },
+        "parallel": {
+          "acc": 0.895,
+          "n": 200,
+          "ci": [
+            0.85,
+            0.935
+          ],
+          "missing": []
+        },
+        "parallel_multiple": {
+          "acc": 0.845,
+          "n": 200,
+          "ci": [
+            0.79,
+            0.895
+          ],
+          "missing": []
+        },
+        "irrelevance": {
+          "acc": 0.5875,
+          "n": 240,
+          "ci": [
+            0.525,
+            0.6459374999999999
+          ],
+          "missing": []
+        },
+        "live_simple": {
+          "acc": 0.748062015503876,
+          "n": 258,
+          "ci": [
+            0.697577519379845,
+            0.7984496124031008
+          ],
+          "missing": []
+        },
+        "live_multiple": {
+          "acc": 0.6562203228869895,
+          "n": 1053,
+          "ci": [
+            0.627730294396961,
+            0.6856600189933523
+          ],
+          "missing": []
+        },
+        "live_parallel": {
+          "acc": 0.5,
+          "n": 16,
+          "ci": [
+            0.25,
+            0.75
+          ],
+          "missing": []
+        },
+        "live_parallel_multiple": {
+          "acc": 0.5833333333333334,
+          "n": 24,
+          "ci": [
+            0.375,
+            0.75
+          ],
+          "missing": []
+        },
+        "live_irrelevance": {
+          "acc": 0.47850678733031676,
+          "n": 884,
+          "ci": [
+            0.449066742081448,
+            0.5102092760180995
+          ],
+          "missing": []
+        },
+        "live_relevance": {
+          "acc": 1.0,
+          "n": 16,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "missing": []
+        },
+        "multi_turn_base": {
+          "acc": 0.005,
+          "n": 200,
+          "ci": [
+            0.0,
+            0.015
+          ],
+          "missing": []
+        }
+      },
+      "aggregates": {
+        "single_turn_call": {
+          "acc": 0.7652062951935347,
+          "n": 2351,
+          "ci": [
+            0.7481816248404934,
+            0.7826456826882178
+          ],
+          "missing": []
+        },
+        "irrelevance_detection": {
+          "acc": 0.501779359430605,
+          "n": 1124,
+          "ci": [
+            0.4741770462633452,
+            0.5311387900355872
+          ],
+          "missing": []
+        },
+        "relevance_detection": {
+          "acc": 1.0,
+          "n": 16,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "missing": []
+        },
+        "task_success": {
+          "acc": 0.005,
+          "n": 200,
+          "ci": [
+            0.0,
+            0.015
+          ],
+          "missing": []
+        }
+      },
+      "fn_arg": {
+        "function_selection": 0.9595916631220757,
+        "argument": 0.7974290780141844,
+        "n": 2351,
+        "n_function_correct": 2256
+      },
+      "steps": {
+        "all": {
+          "n": 198,
+          "mean_steps": 20.944444444444443,
+          "mean_gt_calls": 5.712121212121212,
+          "ratio_to_gt": 4.195917508417509
+        },
+        "passed": {
+          "n": 1,
+          "mean_steps": 10.0,
+          "mean_gt_calls": 5.0,
+          "ratio_to_gt": 2.0
+        },
+        "failed": {
+          "n": 197,
+          "mean_steps": 21.0,
+          "mean_gt_calls": 5.715736040609137,
+          "ratio_to_gt": 4.207064297800339
+        }
+      },
+      "failures": {
+        "n": 1311,
+        "labels": {
+          "spurious_call": 560,
+          "wrong_arg_value": 398,
+          "loop": 190,
+          "missing_required_arg": 49,
+          "wrong_function": 44,
+          "wrong_call_count": 41,
+          "no_call": 12,
+          "wrong_arg_type": 7,
+          "hallucinated_arg": 5,
+          "other": 2,
+          "premature_stop": 1,
+          "hallucinated_function": 1,
+          "state_mismatch": 1
+        },
+        "other_share": 0.0015255530129672007
+      },
+      "inference_errors": 2,
+      "cost": null,
+      "latency": {
+        "run_id": "20261209_tuned_3c19e5e_latency",
+        "n": 200,
+        "p50_s": 1.340375102498001,
+        "p95_s": 3.575924103150098,
+        "mean_s": 1.6361513858550096,
+        "throughput_concurrency": 16,
+        "throughput_rps": 3.2244540182397796,
+        "throughput_wall_s": 62.02600467200318
+      }
     }
   },
-  "paired": {},
-  "repeats": {},
+  "paired": {
+    "tuned": {
+      "per_category": {
+        "simple_python": {
+          "n_pairs": 400,
+          "fixed": 12,
+          "regressed": 21,
+          "delta": -0.022499999999999964,
+          "p": 0.16275565745308995
+        },
+        "multiple": {
+          "n_pairs": 200,
+          "fixed": 8,
+          "regressed": 9,
+          "delta": -0.0050000000000000044,
+          "p": 1.0
+        },
+        "parallel": {
+          "n_pairs": 200,
+          "fixed": 20,
+          "regressed": 6,
+          "delta": 0.07000000000000006,
+          "p": 0.009355306625366211
+        },
+        "parallel_multiple": {
+          "n_pairs": 200,
+          "fixed": 25,
+          "regressed": 11,
+          "delta": 0.06999999999999995,
+          "p": 0.028816719655878842
+        },
+        "irrelevance": {
+          "n_pairs": 240,
+          "fixed": 3,
+          "regressed": 68,
+          "delta": -0.27083333333333326,
+          "p": 5.057803134644878e-17
+        },
+        "live_simple": {
+          "n_pairs": 258,
+          "fixed": 24,
+          "regressed": 9,
+          "delta": 0.05813953488372092,
+          "p": 0.013530986849218607
+        },
+        "live_multiple": {
+          "n_pairs": 1053,
+          "fixed": 93,
+          "regressed": 94,
+          "delta": -0.0009496676163343043,
+          "p": 1.0
+        },
+        "live_parallel": {
+          "n_pairs": 16,
+          "fixed": 1,
+          "regressed": 3,
+          "delta": -0.125,
+          "p": 0.625
+        },
+        "live_parallel_multiple": {
+          "n_pairs": 24,
+          "fixed": 2,
+          "regressed": 3,
+          "delta": -0.04166666666666663,
+          "p": 1.0
+        },
+        "live_irrelevance": {
+          "n_pairs": 884,
+          "fixed": 8,
+          "regressed": 288,
+          "delta": -0.31674208144796373,
+          "p": 2.146238188924986e-74
+        },
+        "live_relevance": {
+          "n_pairs": 16,
+          "fixed": 3,
+          "regressed": 0,
+          "delta": 0.1875,
+          "p": 0.25
+        },
+        "multi_turn_base": {
+          "n_pairs": 200,
+          "fixed": 0,
+          "regressed": 14,
+          "delta": -0.06999999999999999,
+          "p": 0.0001220703125
+        }
+      },
+      "aggregates": {
+        "single_turn_call": {
+          "n_pairs": 2351,
+          "fixed": 185,
+          "regressed": 156,
+          "delta": 0.012335176520629543,
+          "p": 0.1293256930890153
+        },
+        "irrelevance_detection": {
+          "n_pairs": 1124,
+          "fixed": 11,
+          "regressed": 356,
+          "delta": -0.30693950177935936,
+          "p": 2.404524528373832e-90
+        },
+        "relevance_detection": {
+          "n_pairs": 16,
+          "fixed": 3,
+          "regressed": 0,
+          "delta": 0.1875,
+          "p": 0.25
+        },
+        "task_success": {
+          "n_pairs": 200,
+          "fixed": 0,
+          "regressed": 14,
+          "delta": -0.06999999999999999,
+          "p": 0.0001220703125
+        }
+      }
+    }
+  },
+  "repeats": {
+    "tuned": {
+      "primary": 0.005,
+      "repeats": [
+        {
+          "run_id": "20261209_tuned_3c19e5e_mt2",
+          "repeat": 2,
+          "acc": 0.005,
+          "n": 200
+        }
+      ]
+    }
+  },
   "warnings": [
-    "base: cost not computed: No $/hr for GPU 'Tesla T4' in configs/pricing.yaml (set usd_per_hr, as_of, source)"
+    "base: cost not computed: No $/hr for GPU 'Tesla T4' in configs/pricing.yaml (set usd_per_hr, as_of, source)",
+    "tuned: cost not computed: No $/hr for GPU 'Tesla T4' in configs/pricing.yaml (set usd_per_hr, as_of, source)",
+    "training cost not computed: No $/hr for GPU 'Tesla T4' in configs/pricing.yaml (set usd_per_hr, as_of, source)"
   ],
   "bfcl_eval_version": "2026.3.23",
   "headline": {
     "complete": false
   },
-  "training": null
+  "training": {
+    "run_id": "20261206_tuned_0fe47e2_train",
+    "wall_time_s": 8435.6,
+    "gpu": "Tesla T4"
+  }
 }

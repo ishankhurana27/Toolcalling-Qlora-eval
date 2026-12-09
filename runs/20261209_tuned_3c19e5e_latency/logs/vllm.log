@@ -1,0 +1,938 @@
+INFO 12-09 15:42:39 [__init__.py:239] Automatically detected platform cuda.
+INFO 12-09 15:42:45 [api_server.py:1043] vLLM API server version 0.8.5
+INFO 12-09 15:42:45 [api_server.py:1044] args: Namespace(subparser='serve', model_tag='artifacts/merged/20261206_tuned_0fe47e2_train', config='', host=None, port=1053, uvicorn_log_level='info', disable_uvicorn_access_log=False, allow_credentials=False, allowed_origins=['*'], allowed_methods=['*'], allowed_headers=['*'], api_key=None, lora_modules=None, prompt_adapters=None, chat_template=None, chat_template_content_format='auto', response_role='assistant', ssl_keyfile=None, ssl_certfile=None, ssl_ca_certs=None, enable_ssl_refresh=False, ssl_cert_reqs=0, root_path=None, middleware=[], return_tokens_as_token_ids=False, disable_frontend_multiprocessing=False, enable_request_id_headers=False, enable_auto_tool_choice=False, tool_call_parser=None, tool_parser_plugin='', model='artifacts/merged/20261206_tuned_0fe47e2_train', task='auto', tokenizer=None, hf_config_path=None, skip_tokenizer_init=False, revision=None, code_revision=None, tokenizer_revision=None, tokenizer_mode='auto', trust_remote_code=True, allowed_local_media_path=None, load_format='auto', download_dir=None, model_loader_extra_config={}, use_tqdm_on_load=True, config_format=<ConfigFormat.AUTO: 'auto'>, dtype='float16', max_model_len=16384, guided_decoding_backend='auto', reasoning_parser=None, logits_processor_pattern=None, model_impl='auto', distributed_executor_backend=None, pipeline_parallel_size=1, tensor_parallel_size=1, data_parallel_size=1, enable_expert_parallel=False, max_parallel_loading_workers=None, ray_workers_use_nsight=False, disable_custom_all_reduce=False, block_size=None, gpu_memory_utilization=0.9, swap_space=4, kv_cache_dtype='auto', num_gpu_blocks_override=None, enable_prefix_caching=None, prefix_caching_hash_algo='builtin', cpu_offload_gb=0, calculate_kv_scales=False, disable_sliding_window=False, use_v2_block_manager=True, seed=None, max_logprobs=20, disable_log_stats=False, quantization=None, rope_scaling=None, rope_theta=None, hf_token=None, hf_overrides=None, enforce_eager=False, max_seq_len_to_capture=8192, tokenizer_pool_size=0, tokenizer_pool_type='ray', tokenizer_pool_extra_config={}, limit_mm_per_prompt={}, mm_processor_kwargs=None, disable_mm_preprocessor_cache=False, enable_lora=None, enable_lora_bias=False, max_loras=1, max_lora_rank=16, lora_extra_vocab_size=256, lora_dtype='auto', long_lora_scaling_factors=None, max_cpu_loras=None, fully_sharded_loras=False, enable_prompt_adapter=None, max_prompt_adapters=1, max_prompt_adapter_token=0, device='auto', speculative_config=None, ignore_patterns=[], served_model_name=None, qlora_adapter_name_or_path=None, show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, disable_async_output_proc=False, max_num_batched_tokens=None, max_num_seqs=None, max_num_partial_prefills=1, max_long_partial_prefills=1, long_prefill_token_threshold=0, num_lookahead_slots=0, scheduler_delay_factor=0.0, preemption_mode=None, num_scheduler_steps=1, multi_step_stream_outputs=True, scheduling_policy='fcfs', enable_chunked_prefill=None, disable_chunked_mm_input=False, scheduler_cls='vllm.core.scheduler.Scheduler', override_neuron_config=None, override_pooler_config=None, compilation_config=None, kv_transfer_config=None, worker_cls='auto', worker_extension_cls='', generation_config='auto', override_generation_config=None, enable_sleep_mode=False, additional_config=None, enable_reasoning=False, disable_cascade_attn=False, disable_log_requests=True, max_log_len=None, disable_fastapi_docs=False, enable_prompt_tokens_details=False, enable_server_load_tracking=False, dispatch_function=<function ServeSubcommand.cmd at 0x7a86489fb380>)
+WARNING 12-09 15:42:45 [config.py:2972] Casting torch.bfloat16 to torch.float16.
+INFO 12-09 15:42:55 [config.py:717] This model supports multiple tasks: {'reward', 'classify', 'score', 'generate', 'embed'}. Defaulting to 'generate'.
+WARNING 12-09 15:42:55 [arg_utils.py:1658] Compute Capability < 8.0 is not supported by the V1 Engine. Falling back to V0. 
+INFO 12-09 15:42:55 [api_server.py:246] Started engine process with PID 681
+INFO 12-09 15:43:00 [__init__.py:239] Automatically detected platform cuda.
+INFO 12-09 15:43:04 [llm_engine.py:240] Initializing a V0 LLM engine (v0.8.5) with config: model='artifacts/merged/20261206_tuned_0fe47e2_train', speculative_config=None, tokenizer='artifacts/merged/20261206_tuned_0fe47e2_train', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.float16, max_seq_len=16384, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='auto', reasoning_backend=None), observability_config=ObservabilityConfig(show_hidden_metrics=False, otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=None, served_model_name=artifacts/merged/20261206_tuned_0fe47e2_train, num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=None, chunked_prefill_enabled=False, use_async_output_proc=True, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"splitting_ops":[],"compile_sizes":[],"cudagraph_capture_sizes":[256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"max_capture_size":256}, use_cached_outputs=True, 
+INFO 12-09 15:43:04 [cuda.py:240] Cannot use FlashAttention-2 backend for Volta and Turing GPUs.
+INFO 12-09 15:43:04 [cuda.py:289] Using XFormers backend.
+INFO 12-09 15:43:05 [parallel_state.py:1004] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0
+INFO 12-09 15:43:05 [model_runner.py:1108] Starting to load model artifacts/merged/20261206_tuned_0fe47e2_train...
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:02<00:00,  2.01s/it]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:02<00:00,  2.01s/it]
+
+INFO 12-09 15:43:07 [loader.py:458] Loading weights took 2.10 seconds
+INFO 12-09 15:43:08 [model_runner.py:1140] Model loading took 3.2152 GiB and 2.252749 seconds
+INFO 12-09 15:43:11 [worker.py:287] Memory profiling takes 3.35 seconds
+INFO 12-09 15:43:11 [worker.py:287] the current vLLM instance can use total_gpu_memory (14.56GiB) x gpu_memory_utilization (0.90) = 13.11GiB
+INFO 12-09 15:43:11 [worker.py:287] model weights take 3.22GiB; non_torch_memory takes 0.05GiB; PyTorch activation peak memory takes 1.45GiB; the rest of the memory reserved for KV Cache is 8.40GiB.
+INFO 12-09 15:43:11 [executor_base.py:112] # cuda blocks: 4912, # CPU blocks: 2340
+INFO 12-09 15:43:11 [executor_base.py:117] Maximum concurrency for 16384 tokens per request: 4.80x
+INFO 12-09 15:43:16 [model_runner.py:1450] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI. If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.
+Capturing CUDA graph shapes:   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graph shapes:   3%|▎         | 1/35 [00:00<00:25,  1.33it/s]Capturing CUDA graph shapes:   6%|▌         | 2/35 [00:01<00:22,  1.46it/s]Capturing CUDA graph shapes:   9%|▊         | 3/35 [00:02<00:21,  1.52it/s]Capturing CUDA graph shapes:  11%|█▏        | 4/35 [00:02<00:19,  1.57it/s]Capturing CUDA graph shapes:  14%|█▍        | 5/35 [00:03<00:18,  1.59it/s]Capturing CUDA graph shapes:  17%|█▋        | 6/35 [00:03<00:18,  1.60it/s]Capturing CUDA graph shapes:  20%|██        | 7/35 [00:04<00:17,  1.60it/s]Capturing CUDA graph shapes:  23%|██▎       | 8/35 [00:05<00:16,  1.61it/s]Capturing CUDA graph shapes:  26%|██▌       | 9/35 [00:05<00:16,  1.61it/s]Capturing CUDA graph shapes:  29%|██▊       | 10/35 [00:06<00:15,  1.61it/s]Capturing CUDA graph shapes:  31%|███▏      | 11/35 [00:06<00:14,  1.63it/s]Capturing CUDA graph shapes:  34%|███▍      | 12/35 [00:07<00:14,  1.63it/s]Capturing CUDA graph shapes:  37%|███▋      | 13/35 [00:08<00:13,  1.65it/s]Capturing CUDA graph shapes:  40%|████      | 14/35 [00:08<00:12,  1.66it/s]Capturing CUDA graph shapes:  43%|████▎     | 15/35 [00:09<00:11,  1.67it/s]Capturing CUDA graph shapes:  46%|████▌     | 16/35 [00:09<00:11,  1.67it/s]Capturing CUDA graph shapes:  49%|████▊     | 17/35 [00:10<00:10,  1.68it/s]Capturing CUDA graph shapes:  51%|█████▏    | 18/35 [00:11<00:10,  1.70it/s]Capturing CUDA graph shapes:  54%|█████▍    | 19/35 [00:11<00:09,  1.70it/s]Capturing CUDA graph shapes:  57%|█████▋    | 20/35 [00:12<00:08,  1.69it/s]Capturing CUDA graph shapes:  60%|██████    | 21/35 [00:12<00:08,  1.69it/s]Capturing CUDA graph shapes:  63%|██████▎   | 22/35 [00:13<00:07,  1.69it/s]Capturing CUDA graph shapes:  66%|██████▌   | 23/35 [00:14<00:07,  1.69it/s]Capturing CUDA graph shapes:  69%|██████▊   | 24/35 [00:14<00:06,  1.70it/s]Capturing CUDA graph shapes:  71%|███████▏  | 25/35 [00:15<00:05,  1.71it/s]Capturing CUDA graph shapes:  74%|███████▍  | 26/35 [00:15<00:05,  1.72it/s]Capturing CUDA graph shapes:  77%|███████▋  | 27/35 [00:16<00:04,  1.70it/s]Capturing CUDA graph shapes:  80%|████████  | 28/35 [00:16<00:04,  1.70it/s]Capturing CUDA graph shapes:  83%|████████▎ | 29/35 [00:17<00:03,  1.62it/s]Capturing CUDA graph shapes:  86%|████████▌ | 30/35 [00:18<00:03,  1.64it/s]Capturing CUDA graph shapes:  89%|████████▊ | 31/35 [00:18<00:02,  1.68it/s]Capturing CUDA graph shapes:  91%|█████████▏| 32/35 [00:19<00:01,  1.70it/s]Capturing CUDA graph shapes:  94%|█████████▍| 33/35 [00:19<00:01,  1.70it/s]Capturing CUDA graph shapes:  97%|█████████▋| 34/35 [00:20<00:00,  1.71it/s]Capturing CUDA graph shapes: 100%|██████████| 35/35 [00:21<00:00,  1.71it/s]Capturing CUDA graph shapes: 100%|██████████| 35/35 [00:21<00:00,  1.66it/s]
+INFO 12-09 15:43:37 [model_runner.py:1592] Graph capturing finished in 21 secs, took 0.26 GiB
+INFO 12-09 15:43:37 [llm_engine.py:437] init engine (profile, create kv cache, warmup model) took 29.17 seconds
+WARNING 12-09 15:43:37 [config.py:1239] Default sampling parameters have been overridden by the model's Hugging Face generation config recommended from the model creator. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+INFO 12-09 15:43:37 [serving_chat.py:118] Using default chat sampling params from model: {'temperature': 0.6, 'top_k': 20, 'top_p': 0.95}
+INFO 12-09 15:43:37 [serving_completion.py:61] Using default completion sampling params from model: {'temperature': 0.6, 'top_k': 20, 'top_p': 0.95}
+INFO 12-09 15:43:37 [api_server.py:1090] Starting vLLM API server on http://0.0.0.0:1053
+INFO 12-09 15:43:37 [launcher.py:28] Available routes are:
+INFO 12-09 15:43:37 [launcher.py:36] Route: /openapi.json, Methods: GET, HEAD
+INFO 12-09 15:43:37 [launcher.py:36] Route: /docs, Methods: GET, HEAD
+INFO 12-09 15:43:37 [launcher.py:36] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+INFO 12-09 15:43:37 [launcher.py:36] Route: /redoc, Methods: GET, HEAD
+INFO 12-09 15:43:37 [launcher.py:36] Route: /metrics, Methods: GET
+INFO:     Started server process [658]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:57136 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57148 - "GET /v1/models HTTP/1.1" 200 OK
+WARNING 12-09 15:43:42 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:43:42 [metrics.py:486] Avg prompt throughput: 43.9 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:43:43 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:43:44 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:43:44 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:43:45 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:43:46 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:43:46 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:43:47 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:43:47 [metrics.py:486] Avg prompt throughput: 325.6 tokens/s, Avg generation throughput: 44.9 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:43:48 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:43:49 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:43:50 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:43:51 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:43:52 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:43:52 [metrics.py:486] Avg prompt throughput: 267.4 tokens/s, Avg generation throughput: 36.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:43:54 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:43:55 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:43:56 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:43:57 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:43:58 [metrics.py:486] Avg prompt throughput: 197.4 tokens/s, Avg generation throughput: 32.2 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:43:58 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:00 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:01 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:44:03 [metrics.py:486] Avg prompt throughput: 164.3 tokens/s, Avg generation throughput: 24.2 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:03 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:04 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:07 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:44:08 [metrics.py:486] Avg prompt throughput: 144.7 tokens/s, Avg generation throughput: 20.9 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:08 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:10 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:12 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:44:13 [metrics.py:486] Avg prompt throughput: 178.2 tokens/s, Avg generation throughput: 19.0 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:14 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:16 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:17 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:44:18 [metrics.py:486] Avg prompt throughput: 148.7 tokens/s, Avg generation throughput: 24.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:19 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:20 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:21 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:23 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:44:23 [metrics.py:486] Avg prompt throughput: 208.5 tokens/s, Avg generation throughput: 30.8 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:24 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:25 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:26 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:44:28 [metrics.py:486] Avg prompt throughput: 170.9 tokens/s, Avg generation throughput: 32.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:28 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:29 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:31 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:32 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:44:33 [metrics.py:486] Avg prompt throughput: 306.8 tokens/s, Avg generation throughput: 33.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.0%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:34 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:36 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:37 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:44:38 [metrics.py:486] Avg prompt throughput: 286.8 tokens/s, Avg generation throughput: 36.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:38 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:39 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:40 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:41 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:42 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:44:43 [metrics.py:486] Avg prompt throughput: 582.8 tokens/s, Avg generation throughput: 36.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.7%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:43 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:44 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:45 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:46 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:47 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:47 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:44:48 [metrics.py:486] Avg prompt throughput: 661.5 tokens/s, Avg generation throughput: 36.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.7%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:49 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:50 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:51 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:52 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:44:53 [metrics.py:486] Avg prompt throughput: 306.9 tokens/s, Avg generation throughput: 42.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:56 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:44:58 [metrics.py:486] Avg prompt throughput: 59.2 tokens/s, Avg generation throughput: 44.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:44:58 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:45:00 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:45:02 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:45:03 [metrics.py:486] Avg prompt throughput: 191.3 tokens/s, Avg generation throughput: 43.2 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:45:05 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:45:08 [metrics.py:486] Avg prompt throughput: 73.2 tokens/s, Avg generation throughput: 44.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.6%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:45:08 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:45:11 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:45:13 [metrics.py:486] Avg prompt throughput: 110.2 tokens/s, Avg generation throughput: 41.0 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:45:15 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:45:17 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:45:18 [metrics.py:486] Avg prompt throughput: 99.4 tokens/s, Avg generation throughput: 39.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:45:19 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:45:23 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:45:23 [metrics.py:486] Avg prompt throughput: 90.9 tokens/s, Avg generation throughput: 37.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:45:24 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:45:27 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:45:28 [metrics.py:486] Avg prompt throughput: 125.4 tokens/s, Avg generation throughput: 38.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:45:28 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:45:32 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:45:33 [metrics.py:486] Avg prompt throughput: 144.0 tokens/s, Avg generation throughput: 37.2 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:45:34 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:45:37 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:45:38 [metrics.py:486] Avg prompt throughput: 197.9 tokens/s, Avg generation throughput: 36.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:45:39 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:45:41 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:45:43 [metrics.py:486] Avg prompt throughput: 234.0 tokens/s, Avg generation throughput: 36.0 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.0%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:45:46 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:45:48 [metrics.py:486] Avg prompt throughput: 142.1 tokens/s, Avg generation throughput: 34.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.0%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:45:50 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:45:53 [metrics.py:486] Avg prompt throughput: 154.7 tokens/s, Avg generation throughput: 37.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.1%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:45:54 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:45:58 [metrics.py:486] Avg prompt throughput: 191.1 tokens/s, Avg generation throughput: 35.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.4%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:45:59 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:46:03 [metrics.py:486] Avg prompt throughput: 145.3 tokens/s, Avg generation throughput: 36.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.1%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:03 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:07 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:46:08 [metrics.py:486] Avg prompt throughput: 203.9 tokens/s, Avg generation throughput: 38.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:09 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:11 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:46:13 [metrics.py:486] Avg prompt throughput: 256.0 tokens/s, Avg generation throughput: 37.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.9%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:16 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:46:18 [metrics.py:486] Avg prompt throughput: 119.6 tokens/s, Avg generation throughput: 38.1 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.9%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:19 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:21 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:46:23 [metrics.py:486] Avg prompt throughput: 191.2 tokens/s, Avg generation throughput: 36.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.8%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:25 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:28 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:46:28 [metrics.py:486] Avg prompt throughput: 242.6 tokens/s, Avg generation throughput: 37.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.9%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:32 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:32 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:46:33 [metrics.py:486] Avg prompt throughput: 177.4 tokens/s, Avg generation throughput: 38.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.6%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:35 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:36 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:36 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:37 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:46:38 [metrics.py:486] Avg prompt throughput: 227.7 tokens/s, Avg generation throughput: 36.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:38 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:39 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:40 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:40 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:43 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:46:43 [metrics.py:486] Avg prompt throughput: 261.7 tokens/s, Avg generation throughput: 37.7 tokens/s, Running: 0 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.0%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:44 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:45 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:46 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:48 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:46:48 [metrics.py:486] Avg prompt throughput: 332.9 tokens/s, Avg generation throughput: 36.2 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:49 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:50 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:51 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:52 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:46:53 [metrics.py:486] Avg prompt throughput: 314.3 tokens/s, Avg generation throughput: 37.2 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.7%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:54 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:55 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:56 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:57 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:46:58 [metrics.py:486] Avg prompt throughput: 299.7 tokens/s, Avg generation throughput: 36.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.0%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:58 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:46:59 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:00 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:02 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:02 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:47:03 [metrics.py:486] Avg prompt throughput: 796.5 tokens/s, Avg generation throughput: 31.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.7%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:03 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:04 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:05 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:06 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:07 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:47:08 [metrics.py:486] Avg prompt throughput: 817.0 tokens/s, Avg generation throughput: 32.0 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.3%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:08 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:10 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:11 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:12 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:47:13 [metrics.py:486] Avg prompt throughput: 1305.3 tokens/s, Avg generation throughput: 25.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 3.8%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:14 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:15 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:16 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:47:18 [metrics.py:486] Avg prompt throughput: 704.3 tokens/s, Avg generation throughput: 30.2 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 2.5%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:19 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:20 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:20 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:22 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:23 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:47:23 [metrics.py:486] Avg prompt throughput: 688.1 tokens/s, Avg generation throughput: 34.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.4%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:24 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:25 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:27 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:28 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:47:28 [metrics.py:486] Avg prompt throughput: 1034.8 tokens/s, Avg generation throughput: 28.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 2.4%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:30 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:32 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:47:33 [metrics.py:486] Avg prompt throughput: 572.4 tokens/s, Avg generation throughput: 33.0 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.4%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:34 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:35 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:36 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:37 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:47:38 [metrics.py:486] Avg prompt throughput: 753.7 tokens/s, Avg generation throughput: 32.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.2%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:38 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:40 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:40 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:41 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:47:43 [metrics.py:486] Avg prompt throughput: 684.0 tokens/s, Avg generation throughput: 32.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.4%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:44 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:48 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:47:48 [metrics.py:486] Avg prompt throughput: 724.4 tokens/s, Avg generation throughput: 29.9 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.9%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:49 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:50 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:52 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:53 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:47:54 [metrics.py:486] Avg prompt throughput: 1281.0 tokens/s, Avg generation throughput: 26.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 2.2%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:55 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:57 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:58 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:47:59 [metrics.py:486] Avg prompt throughput: 661.1 tokens/s, Avg generation throughput: 32.0 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.2%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:47:59 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:01 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:03 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:48:04 [metrics.py:486] Avg prompt throughput: 797.6 tokens/s, Avg generation throughput: 30.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 2.0%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:06 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:07 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:08 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:48:09 [metrics.py:486] Avg prompt throughput: 530.1 tokens/s, Avg generation throughput: 32.8 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.7%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:09 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:11 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:13 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:48:14 [metrics.py:486] Avg prompt throughput: 521.0 tokens/s, Avg generation throughput: 33.9 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.1%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:15 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:16 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:18 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:48:19 [metrics.py:486] Avg prompt throughput: 456.9 tokens/s, Avg generation throughput: 34.1 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.3%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:19 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:21 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:22 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:23 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:48:24 [metrics.py:486] Avg prompt throughput: 726.7 tokens/s, Avg generation throughput: 32.2 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.7%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:25 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:26 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:27 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:48:29 [metrics.py:486] Avg prompt throughput: 844.5 tokens/s, Avg generation throughput: 29.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.3%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:30 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:32 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:33 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:48:34 [metrics.py:486] Avg prompt throughput: 549.1 tokens/s, Avg generation throughput: 32.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.0%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:34 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:35 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:37 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:38 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:48:39 [metrics.py:486] Avg prompt throughput: 797.1 tokens/s, Avg generation throughput: 30.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.9%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:39 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:41 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:42 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:43 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:48:44 [metrics.py:486] Avg prompt throughput: 634.6 tokens/s, Avg generation throughput: 33.1 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.1%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:45 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:47 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:48:49 [metrics.py:486] Avg prompt throughput: 409.9 tokens/s, Avg generation throughput: 34.0 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.1%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:49 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:51 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:53 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:48:54 [metrics.py:486] Avg prompt throughput: 885.5 tokens/s, Avg generation throughput: 29.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.5%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:54 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:56 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:57 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:58 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:48:59 [metrics.py:486] Avg prompt throughput: 807.7 tokens/s, Avg generation throughput: 31.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.0%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:48:59 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:00 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:01 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:03 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:49:04 [metrics.py:486] Avg prompt throughput: 726.5 tokens/s, Avg generation throughput: 32.5 tokens/s, Running: 0 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.0%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:04 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:05 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:09 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:49:09 [metrics.py:486] Avg prompt throughput: 334.8 tokens/s, Avg generation throughput: 37.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.9%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:10 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:13 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:13 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:13 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:13 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:13 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:13 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:13 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:13 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:13 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:13 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:13 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:13 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:13 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:13 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:13 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:13 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:49:14 [metrics.py:486] Avg prompt throughput: 1111.5 tokens/s, Avg generation throughput: 32.1 tokens/s, Running: 16 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 5.4%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:15 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54062 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54072 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54164 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:15 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:15 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:15 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54154 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54146 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:15 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:15 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54170 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:15 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54176 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:16 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54060 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54086 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:16 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:16 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54132 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54174 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:16 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:16 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54110 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:16 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54102 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54124 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:16 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:16 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54076 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:17 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:17 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54062 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54072 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:17 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:17 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54164 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54154 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54170 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:17 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:17 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:17 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54176 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:18 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54146 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54110 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:18 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:18 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54132 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:19 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54174 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:19 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:49:19 [metrics.py:486] Avg prompt throughput: 1979.4 tokens/s, Avg generation throughput: 265.5 tokens/s, Running: 14 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 8.8%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:54086 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54060 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:19 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:19 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54076 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:19 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54102 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:20 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54164 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:20 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54124 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:20 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54176 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:21 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54110 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:21 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54062 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54170 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:21 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:21 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54060 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:21 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:21 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54174 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:22 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54132 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:22 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54146 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:22 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54086 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:22 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54102 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:22 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54076 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:22 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54164 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:22 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54072 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:23 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54110 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:23 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54176 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:23 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54154 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:23 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54124 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:24 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:49:24 [metrics.py:486] Avg prompt throughput: 1797.1 tokens/s, Avg generation throughput: 263.2 tokens/s, Running: 16 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 7.0%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:54062 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:24 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54164 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:25 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:25 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54110 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:26 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54076 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:26 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54060 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:26 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54154 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:27 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54174 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:27 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54132 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:28 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54176 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:28 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54062 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:28 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54072 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:29 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54146 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:29 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:49:29 [metrics.py:486] Avg prompt throughput: 1592.0 tokens/s, Avg generation throughput: 294.1 tokens/s, Running: 16 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 12.8%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:54170 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:29 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54086 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:30 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54102 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:30 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54164 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:30 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54124 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:30 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54110 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:31 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54110 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:32 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:32 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54062 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:32 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54060 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:33 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54062 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:33 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:33 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54086 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:34 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54060 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:34 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54072 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:34 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:49:34 [metrics.py:486] Avg prompt throughput: 1105.4 tokens/s, Avg generation throughput: 327.3 tokens/s, Running: 16 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 13.2%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:54154 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:34 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54086 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:35 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54060 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:35 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54176 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54062 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:35 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:35 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:35 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54164 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:35 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54076 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:36 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54132 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54170 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:36 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:36 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54110 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:37 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54086 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:37 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54154 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:37 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54170 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:37 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54146 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:37 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54060 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54164 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:38 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:38 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:38 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54176 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:38 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54174 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54124 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:39 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:39 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54062 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:39 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:49:39 [metrics.py:486] Avg prompt throughput: 2368.5 tokens/s, Avg generation throughput: 197.9 tokens/s, Running: 16 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 14.0%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:54086 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:39 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54076 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:40 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54110 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:40 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54102 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:40 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54060 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:41 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54170 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:42 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54146 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54176 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:42 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:42 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54062 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:43 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54124 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:43 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:43 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54164 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:44 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54110 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:44 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:49:44 [metrics.py:486] Avg prompt throughput: 2994.1 tokens/s, Avg generation throughput: 112.1 tokens/s, Running: 16 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 20.6%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:54086 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:44 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54072 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54154 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54170 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:45 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:45 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:45 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54132 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:46 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54062 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:46 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:46 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54174 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:47 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54146 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:47 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54076 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:48 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54102 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:48 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54060 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:48 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54110 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:48 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54164 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:49 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:49:49 [metrics.py:486] Avg prompt throughput: 2851.8 tokens/s, Avg generation throughput: 112.2 tokens/s, Running: 16 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 23.5%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:54086 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:50 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54062 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:50 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54060 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:51 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54154 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54072 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54110 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:51 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:51 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:51 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54174 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:53 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:53 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54146 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:53 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54124 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:54 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54102 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:54 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:49:54 [metrics.py:486] Avg prompt throughput: 3344.3 tokens/s, Avg generation throughput: 70.0 tokens/s, Running: 16 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 30.5%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:54076 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:55 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54170 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:56 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54062 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:56 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54132 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54060 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:56 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:56 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54110 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:57 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54174 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:57 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:57 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54176 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:58 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54072 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:58 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54146 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:59 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54124 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54170 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:59 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:49:59 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:49:59 [metrics.py:486] Avg prompt throughput: 2292.9 tokens/s, Avg generation throughput: 167.1 tokens/s, Running: 15 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 20.9%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:54062 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:49:59 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54164 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:00 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54154 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:01 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:01 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54060 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:01 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54076 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:02 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54102 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:02 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54072 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:03 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54110 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:03 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54062 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:04 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54132 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54124 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54164 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:04 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:50:04 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:50:04 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:50:04 [metrics.py:486] Avg prompt throughput: 2744.0 tokens/s, Avg generation throughput: 121.4 tokens/s, Running: 15 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 19.4%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:54174 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:04 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54170 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:05 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54146 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:05 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54154 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:06 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54102 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:06 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54176 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:06 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54072 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:07 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54110 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:07 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54086 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54062 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:08 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+WARNING 12-09 15:50:08 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54076 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:08 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54164 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:09 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54174 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:09 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO 12-09 15:50:10 [metrics.py:486] Avg prompt throughput: 2730.7 tokens/s, Avg generation throughput: 132.9 tokens/s, Running: 16 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 21.0%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:10 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54060 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:10 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54076 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:10 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54132 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:10 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54170 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:11 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54146 - "POST /v1/completions HTTP/1.1" 200 OK
+WARNING 12-09 15:50:11 [sampling_params.py:347] temperature 0.001 is less than 0.01, which may cause numerical errors nan or inf in tensors. We have maxed it out to 0.01.
+INFO:     127.0.0.1:54124 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54086 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54164 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54072 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54062 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54102 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54060 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54176 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54076 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54110 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54174 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54154 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54170 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57150 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54146 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO 12-09 15:50:15 [metrics.py:486] Avg prompt throughput: 1078.0 tokens/s, Avg generation throughput: 152.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.8%, CPU KV cache usage: 0.0%.
+INFO:     127.0.0.1:54132 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO 12-09 15:50:15 [launcher.py:79] Shutting down FastAPI HTTP server.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

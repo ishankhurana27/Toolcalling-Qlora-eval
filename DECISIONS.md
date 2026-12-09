@@ -148,6 +148,27 @@ Newest first. Each entry: date, what, why.
       folder should not have (`chat_template.jinja`) are removed. Test: `tests/test_merge_sync.py`.
     - Each tuned-eval step runs under `timeout`, so one stuck step cannot use up the 12 h session.
 
+30. **Tuned eval v6 is valid and is the reported `tuned` row (2026-12-09, commit 3c19e5e).**
+    - `sync-merged` ran first; the served config.json has `rope_theta: 1000000`. Every step
+      finished inside its timeout: full eval, multi_turn repeat 2, latency, merge check.
+    - Sanity checks against `base`: no degenerate `" "` outputs; output tokens 349,547 vs 288,205;
+      2 inference errors (multi_turn_base_109/112 exceed the 16,384-token context) vs 1.
+    - `merge_check.json`: the Unsloth mirror's 310 shared tensors equal the pinned base exactly.
+      The mirror and the merged folder also store `lm_head.weight`, which the base omits; the
+      config (copied from base) has `tie_word_embeddings: true`, so it is unused. Merged vs base:
+      196 tensors differ (28 layers × 7 LoRA targets), 0 non-LoRA tensors changed, config equal.
+    - **Outcome (from `reports/results.md`):** single-turn calls are flat overall (McNemar
+      p=0.129) with gains on `parallel`, `parallel_multiple` and `live_simple`. Irrelevance and
+      multi-turn regress significantly (p<0.001). This is reported as is.
+    - **Diagnosis of the multi-turn regression (checked, not assumed):** 194 of 200 tuned
+      multi-turn entries hit BFCL's 20-step limit on their first turn, repeating calls such as
+      `mkdir`. `data/processed/train.jsonl` has only `user`/`assistant` messages (23,000 each):
+      no tool-result turns, so the model never saw an example of answering in text after a tool
+      result. With APIGen-MT off (entry 6), this is a known gap in the training data.
+    - **Likely cause of the irrelevance regression (a hypothesis, not tested):** 87% of training
+      rows end in a call, and the 3,000 negatives pair a query with clearly unrelated tools.
+      BFCL's irrelevance cases offer near-miss tools, which the tuned model now calls.
+
 23. **Failure map checked against the `base` dev run.** 107 failures, 16 distinct error types,
     all mapped, 0 labelled `other`. It stays `provisional` until the `api` and full `base`
     scores are checked as well.

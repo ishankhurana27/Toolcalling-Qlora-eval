@@ -430,11 +430,16 @@
   "best_checkpoint": "/tmp/repo/artifacts/checkpoints/20261206_tuned_0fe47e2_train/checkpoint-1400",
   "merged_dir": "/tmp/repo/artifacts/merged/20261206_tuned_0fe47e2_train",
   "merged_files_copied_from_base": [
+    "config.json",
     "generation_config.json",
     "tokenizer_config.json",
     "tokenizer.json",
     "vocab.json",
     "merges.txt"
   ],
-  "merged_files_identical_to_base": []
+  "merged_files_identical_to_base": [],
+  "merged_files_removed": [
+    "chat_template.jinja"
+  ],
+  "merged_files_synced_after_merge": true
 }

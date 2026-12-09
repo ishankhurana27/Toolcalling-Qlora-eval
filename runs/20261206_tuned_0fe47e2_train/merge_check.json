@@ -1,0 +1,32 @@
+{
+  "base": {
+    "hf_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+  },
+  "mirror": {
+    "hf_id": "unsloth/Qwen3-1.7B",
+    "revision": "6262b50d6c1f8ee5e4ac750d710c33603bfc2a0c"
+  },
+  "mirror_weights_identical_to_base": false,
+  "mirror_vs_base": {
+    "only_in_first": [],
+    "only_in_second": [
+      "lm_head.weight"
+    ],
+    "common": 310,
+    "equal": 310,
+    "different": 0,
+    "different_keys": []
+  },
+  "merged_vs_base": {
+    "only_in_first": [],
+    "only_in_second": [
+      "lm_head.weight"
+    ],
+    "common": 310,
+    "equal": 114,
+    "different": 196
+  },
+  "merged_non_lora_tensors_changed": [],
+  "config_json_differences": {}
+}
