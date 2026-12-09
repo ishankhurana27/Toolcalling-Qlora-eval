@@ -1,0 +1,439 @@
+{
+  "run_id": "20261209_tuned_013133c_smoke",
+  "kind": "train_smoke",
+  "created_utc": "2026-12-09T16:16:36+00:00",
+  "git_sha": "013133c",
+  "git_dirty": true,
+  "python": "3.11.18",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "packages": {
+    "bfcl-eval": null,
+    "vllm": null,
+    "torch": "2.14.1",
+    "transformers": "5.17.0",
+    "unsloth": "2026.11.13",
+    "unsloth_zoo": "2026.11.13",
+    "trl": "1.15.0",
+    "peft": "0.22.0",
+    "bitsandbytes": "0.50.2",
+    "datasets": "4.8.5",
+    "accelerate": "1.16.0",
+    "openai": null,
+    "datasketch": null,
+    "rapidfuzz": null,
+    "pandas": "3.1.2",
+    "numpy": "2.4.6",
+    "matplotlib": null
+  },
+  "gpu": {
+    "gpus": [
+      {
+        "name": "Tesla T4",
+        "driver": "580.178.04",
+        "memory": "15360 MiB"
+      },
+      {
+        "name": "Tesla T4",
+        "driver": "580.178.04",
+        "memory": "15360 MiB"
+      }
+    ],
+    "name": "Tesla T4",
+    "count": 2,
+    "cuda_driver_api": "13.0"
+  },
+  "config": {
+    "data": {
+      "seed": 42,
+      "sources": {
+        "xlam": {
+          "repo_id": "Salesforce/xlam-function-calling-60k",
+          "revision": "26d14ebfe18b1f7b524bd39b404b50af5dc97866",
+          "license": "cc-by-4.0",
+          "gated": true,
+          "file": "xlam_function_calling_60k.json"
+        },
+        "apigen_mt": {
+          "repo_id": "Salesforce/APIGen-MT-5k",
+          "revision": "abc4a517d67c541f85f6470cbd8fd3186b36830e",
+          "license": "cc-by-nc-4.0",
+          "gated": true,
+          "file": "apigen-mt_5k.json",
+          "enabled": false
+        },
+        "toolace": {
+          "repo_id": "Team-ACE/ToolACE",
+          "revision": "6bda777c88d21e5a204703c1ee45597a8fa4f734",
+          "license": "apache-2.0",
+          "gated": false,
+          "file": "data.json",
+          "enabled": true
+        }
+      },
+      "mix": {
+        "xlam_calls": 14000,
+        "negatives": 1500,
+        "hard_negatives": 2500,
+        "toolace_single": 6000,
+        "toolace_multi": 640,
+        "multi_turn": 2000,
+        "val": 1000,
+        "call_count_shares": {
+          "1": 0.5,
+          "2": 0.3,
+          "3+": 0.2
+        },
+        "oversample": 1.15
+      },
+      "negatives": {
+        "tools_per_example": [
+          2,
+          4
+        ],
+        "min_keyword_len": 4,
+        "reply_templates": [
+          "None of the available tools can do this. The provided functions don't cover this request.",
+          "None of the available tools can do this. I can't complete this request with the functions provided.",
+          "None of the available tools can do this. None of the given functions are relevant to what you asked."
+        ]
+      },
+      "hard_negatives": {
+        "max_name_ratio": 70,
+        "max_desc_token_set_ratio": 80
+      },
+      "decontamination": {
+        "exact": true,
+        "minhash": {
+          "num_perm": 128,
+          "shingle_words": 5,
+          "jaccard_threshold": 0.6
+        },
+        "same_task": {
+          "token_set_ratio_threshold": 70
+        },
+        "report_examples": 10
+      },
+      "paths": {
+        "raw": "data/raw",
+        "interim": "data/interim",
+        "processed": "data/processed",
+        "manifest": "data/manifest.json",
+        "report": "reports/decontamination.md"
+      }
+    },
+    "eval": {
+      "bfcl_eval_version": "2026.3.23",
+      "required_categories": {
+        "simple_python": 400,
+        "multiple": 200,
+        "parallel": 200,
+        "parallel_multiple": 200,
+        "irrelevance": 240,
+        "live_simple": 258,
+        "live_multiple": 1053,
+        "live_parallel": 16,
+        "live_parallel_multiple": 24,
+        "live_irrelevance": 884,
+        "live_relevance": 16,
+        "multi_turn_base": 200
+      },
+      "optional_categories": {
+        "multi_turn_miss_func": 200,
+        "multi_turn_miss_param": 200,
+        "multi_turn_long_context": 200
+      },
+      "run_optional": false,
+      "groups": {
+        "single_turn_call": [
+          "simple_python",
+          "multiple",
+          "parallel",
+          "parallel_multiple",
+          "live_simple",
+          "live_multiple",
+          "live_parallel",
+          "live_parallel_multiple"
+        ],
+        "irrelevance_detection": [
+          "irrelevance",
+          "live_irrelevance"
+        ],
+        "relevance_detection": [
+          "live_relevance"
+        ],
+        "task_success": [
+          "multi_turn_base"
+        ]
+      },
+      "dev_subset": {
+        "fraction": 0.15,
+        "min_per_category": 10,
+        "seed": 42,
+        "file": "test_case_ids_to_generate.json"
+      },
+      "never_override_sampling": true,
+      "multi_turn_repeats": {
+        "base": 1,
+        "tuned": 2,
+        "api": 2,
+        "ref": 1
+      },
+      "vllm": {
+        "port": 1053,
+        "host": "localhost",
+        "num_gpus": 1,
+        "gpu_memory_utilization": 0.9,
+        "startup_timeout_s": 1800
+      },
+      "statistics": {
+        "bootstrap_resamples": 1000,
+        "seed": 42,
+        "ci": 0.95
+      },
+      "latency": {
+        "n_cases": 200,
+        "seed": 42,
+        "concurrency_single": 1,
+        "concurrency_throughput": 16,
+        "cases_file": "configs/latency_cases.json"
+      },
+      "report": {
+        "pins": {}
+      }
+    },
+    "failure_map": {
+      "status": "provisional",
+      "confirmed_against_runs": [],
+      "single_turn": {
+        "ast_decoder:decoder_failed": "parse_error",
+        "ast_decoder:decoder_wrong_output_format": "parse_error",
+        "irrelevance_error:decoder_success": "spurious_call",
+        "relevance_error:decoder_failed": "no_call",
+        "simple_function_checker:wrong_func_name": "wrong_function",
+        "simple_function_checker:wrong_count": "wrong_call_count",
+        "multiple_function_checker:wrong_count": "wrong_call_count",
+        "parallel_function_checker_no_order:wrong_count": "wrong_call_count",
+        "parallel_function_checker_enforce_order:wrong_count": "wrong_call_count",
+        "parallel_function_checker_no_order:cannot_find_match": "wrong_arg_value",
+        "simple_function_checker:missing_required": "missing_required_arg",
+        "simple_function_checker:missing_optional": "missing_required_arg",
+        "simple_function_checker:unexpected_param": "hallucinated_arg",
+        "type_error:simple": "wrong_arg_type",
+        "type_error:nested": "wrong_arg_type",
+        "value_error:string": "wrong_arg_value",
+        "value_error:list/tuple": "wrong_arg_value",
+        "value_error:dict_key": "wrong_arg_value",
+        "value_error:dict_value": "wrong_arg_value",
+        "value_error:list_dict_count": "wrong_arg_value",
+        "value_error:others": "wrong_arg_value",
+        "dict_checker:unclear": "wrong_arg_value",
+        "list_dict_checker:unclear": "wrong_arg_value",
+        "simple_function_checker:unclear": "other"
+      },
+      "multi_turn_fallback": {
+        "multi_turn:instance_state_mismatch": "state_mismatch",
+        "multi_turn:execution_response_mismatch": "state_mismatch",
+        "multi_turn:method_invoke_order_mismatch": "state_mismatch",
+        "multi_turn:empty_turn_model_response": "premature_stop",
+        "multi_turn:irrelevance_error:decoder_success": "spurious_call",
+        "multi_turn:force_terminated": "loop",
+        "multi_turn:inference_error": "other"
+      },
+      "labels": [
+        "parse_error",
+        "no_call",
+        "spurious_call",
+        "wrong_function",
+        "hallucinated_function",
+        "wrong_call_count",
+        "missing_required_arg",
+        "hallucinated_arg",
+        "wrong_arg_type",
+        "wrong_arg_value",
+        "loop",
+        "premature_stop",
+        "state_mismatch",
+        "other"
+      ],
+      "other_max_share": 0.05
+    },
+    "models": {
+      "base": {
+        "label": "Qwen3-1.7B (base)",
+        "hf_id": "Qwen/Qwen3-1.7B",
+        "hf_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "bfcl_key": "Qwen/Qwen3-1.7B-FC-nothink",
+        "no_think": true,
+        "kind": "local",
+        "dtype": "float16",
+        "max_model_len": 16384,
+        "color": "#7f7f7f"
+      },
+      "tuned": {
+        "label": "Qwen3-1.7B + LoRA (tuned)",
+        "hf_id": "Qwen/Qwen3-1.7B",
+        "bfcl_key": "Qwen/Qwen3-1.7B-FC-nothink",
+        "no_think": true,
+        "kind": "local",
+        "dtype": "float16",
+        "max_model_len": 16384,
+        "local_model_path": "artifacts/merged/20261206_tuned_0fe47e2_train",
+        "hub_adapter_id": "REPLACE_WITH_HF_USER/qwen3-1.7b-toolcall-lora",
+        "color": "#1f77b4"
+      },
+      "api": {
+        "label": "GPT-5-mini (API)",
+        "bfcl_key": "gpt-5-mini-2025-08-07-FC",
+        "kind": "api",
+        "provider": "openai",
+        "env_key": "OPENAI_API_KEY",
+        "num_threads": 4,
+        "color": "#d62728"
+      },
+      "ref": {
+        "label": "xLAM-2-3b-fc-r (ref)",
+        "hf_id": "Salesforce/xLAM-2-3b-fc-r",
+        "bfcl_key": "Salesforce/xLAM-2-3b-fc-r",
+        "kind": "local",
+        "dtype": "float16",
+        "max_model_len": 16384,
+        "color": "#2ca02c"
+      },
+      "headroom_fallback": {
+        "hf_id": "Qwen/Qwen3-1.7B",
+        "bfcl_key": "Qwen/Qwen3-1.7B-FC-nothink",
+        "threshold_points": 5.0
+      }
+    },
+    "pricing": {
+      "api": {
+        "gpt-5-mini-2025-08-07-FC": {
+          "input_usd_per_mtok": 0.25,
+          "output_usd_per_mtok": 2.0,
+          "as_of": "2026-12-02",
+          "source": "bfcl_eval 2026.3.23 constants/model_config.py (input_price/output_price). Confirm against https://openai.com/api/pricing before reporting."
+        }
+      },
+      "gpu": {
+        "Tesla T4": {
+          "usd_per_hr": null,
+          "as_of": null,
+          "source": null
+        },
+        "NVIDIA L4": {
+          "usd_per_hr": null,
+          "as_of": null,
+          "source": null
+        },
+        "NVIDIA A10G": {
+          "usd_per_hr": null,
+          "as_of": null,
+          "source": null
+        },
+        "NVIDIA A10": {
+          "usd_per_hr": null,
+          "as_of": null,
+          "source": null
+        }
+      }
+    },
+    "train": {
+      "base_model": "Qwen/Qwen3-1.7B",
+      "base_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "seed": 42,
+      "quantization": {
+        "load_in_4bit": true,
+        "quant_type": "nf4",
+        "double_quant": true
+      },
+      "compute_dtype": "auto",
+      "lora": {
+        "r": 16,
+        "alpha": 32,
+        "dropout": 0.0,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ]
+      },
+      "max_seq_len": {
+        "percentile": 99,
+        "round_to": 1024,
+        "cap": 4096
+      },
+      "optim": "adamw_8bit",
+      "learning_rate": 0.0002,
+      "lr_scheduler": "cosine",
+      "warmup_ratio": 0.03,
+      "weight_decay": 0.01,
+      "per_device_train_batch_size": 4,
+      "gradient_accumulation_steps": 4,
+      "num_train_epochs": 1,
+      "packing": false,
+      "gradient_checkpointing": "unsloth",
+      "eval_steps": 200,
+      "save_steps": 200,
+      "save_total_limit": 3,
+      "early_stopping_patience": 3,
+      "logging_steps": 10,
+      "response_masking": {
+        "instruction_part": "<|im_start|>user\n",
+        "response_part": "<|im_start|>assistant\n"
+      },
+      "smoke": {
+        "rows": 500,
+        "max_steps": 50
+      },
+      "paths": {
+        "train": "data/processed/train.jsonl",
+        "val": "data/processed/val.jsonl",
+        "checkpoints": "artifacts/checkpoints",
+        "adapters": "artifacts/adapters",
+        "merged": "artifacts/merged"
+      }
+    }
+  },
+  "model_key": "tuned",
+  "overrides": {},
+  "status": "done",
+  "max_seq_len": 2048,
+  "train_rows": 500,
+  "train_rows_dropped_too_long": 0,
+  "val_rows": 100,
+  "val_rows_dropped_too_long": 0,
+  "token_len_p50": 572,
+  "token_len_max": 1893,
+  "compute_dtype": "float16",
+  "no_think": true,
+  "param_dtypes_before_train": {
+    "frozen:float16": 114,
+    "frozen:uint8": 196,
+    "trainable:bfloat16": 392
+  },
+  "fp16_dtype_fixes": {
+    "trainable_to_float32": 392,
+    "frozen_bf16_to_float16": 0,
+    "bnb_compute_bf16_to_float16": 0
+  },
+  "param_dtypes_at_train": {
+    "frozen:float16": 114,
+    "frozen:uint8": 196,
+    "trainable:float32": 392
+  },
+  "wall_time_s": 367.5,
+  "global_step": 50,
+  "seconds_per_step": 7.349,
+  "peak_vram_gb": 10.99,
+  "train_loss": 0.2000671172142029,
+  "eval_losses": [
+    0.14691823720932007
+  ],
+  "adapter_dir": "/tmp/repo/artifacts/adapters/20261209_tuned_013133c_smoke",
+  "val_loss_still_falling_at_end": false,
+  "best_checkpoint": "/tmp/repo/artifacts/checkpoints/20261209_tuned_013133c_smoke/checkpoint-50"
+}
