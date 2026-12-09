@@ -16,10 +16,22 @@ sources:
     file: apigen-mt_5k.json
     # OFF by default: CC-BY-NC-4.0 would make the adapter non-commercial. See DECISIONS.md.
     enabled: false
+  toolace:                 # added for tuned_v2 (DECISIONS.md 31)
+    repo_id: Team-ACE/ToolACE
+    revision: 6bda777c88d21e5a204703c1ee45597a8fa4f734   # HF main as of 2026-12-09
+    license: apache-2.0
+    gated: false
+    file: data.json
+    enabled: true
 
+# tuned_v2 mix (DECISIONS.md 31). v1 (tuned) used xlam_calls 20000, negatives 3000, no hard
+# negatives and no ToolACE; its manifest is data/manifest.json at commit 6ab6a55.
 mix:
-  xlam_calls: 20000
-  negatives: 3000
+  xlam_calls: 14000
+  negatives: 1500
+  hard_negatives: 2500
+  toolace_single: 6000      # ToolACE rows with one assistant turn (call or text)
+  toolace_multi: 640        # ToolACE conversations; each assistant turn becomes one training row
   multi_turn: 2000          # ignored while apigen_mt.enabled is false
   val: 1000                 # held out proportionally from the slices above; never BFCL
   # Stratify xLAM by number of calls in the answer (1, 2, 3+). Shares are targets; if a
@@ -35,6 +47,12 @@ negatives:
     - "None of the available tools can do this. The provided functions don't cover this request."
     - "None of the available tools can do this. I can't complete this request with the functions provided."
     - "None of the available tools can do this. None of the given functions are relevant to what you asked."
+
+hard_negatives:
+  # Skip the row if a kept tool looks like a variant of a removed one (rapidfuzz, 0-100;
+  # descriptions compared without BFCL's Python hint). Reply templates come from `negatives`.
+  max_name_ratio: 70
+  max_desc_token_set_ratio: 80
 
 decontamination:
   exact: true

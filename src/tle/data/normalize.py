@@ -271,3 +271,149 @@ def user_queries(row: dict[str, Any]) -> list[str]:
 
 def tool_names(row: dict[str, Any]) -> list[str]:
     return [t["function"]["name"] if "function" in t else t["name"] for t in row["tools"]]
+
+
+# ---------------- ToolACE (Team-ACE/ToolACE, Apache-2.0) ----------------
+
+TOOLACE_TOOLS_MARKER = "Here is a list of functions in JSON format that you can invoke:\n"
+_SAFE_NAME = re.compile(r"[^A-Za-z0-9_]")
+
+
+def safe_tool_name(name: str) -> str:
+    """ToolACE names may contain spaces/dots ("Market Trends API"); calls must parse as Python."""
+    out = _SAFE_NAME.sub("_", name.strip())
+    return out if out and not out[0].isdigit() else f"f_{out}"
+
+
+def parse_toolace_calls(text: str, name_map: dict[str, str]) -> list[dict[str, Any]] | None:
+    """'[f(a=1), Market Trends API(x="y")]' -> [{"name", "arguments"}], or None if not a call list.
+
+    Original names are rewritten to their safe form in one regex pass (longest first) so the
+    string parses as a Python list of calls. Only keyword arguments with literal values pass.
+    """
+    import ast
+
+    s = text.strip()
+    if not (s.startswith("[") and s.endswith("]")):
+        return None
+    if name_map:
+        alts = "|".join(re.escape(n) for n in sorted(name_map, key=len, reverse=True))
+        s = re.sub(rf"(?<![\w.])({alts})(?=\s*\()", lambda m: name_map[m.group(1)], s)
+    try:
+        node = ast.parse(s, mode="eval").body
+    except SyntaxError:
+        return None
+    if not isinstance(node, ast.List) or not node.elts:
+        return None
+    calls = []
+    for el in node.elts:
+        if not isinstance(el, ast.Call) or el.args:
+            return None
+        name = ast.unparse(el.func)
+        args = {}
+        for kw in el.keywords:
+            if kw.arg is None:
+                return None
+            try:
+                args[kw.arg] = ast.literal_eval(kw.value)
+            except (ValueError, SyntaxError):
+                return None
+        calls.append({"name": name, "arguments": args})
+    return calls
+
+
+def normalize_toolace_row(raw: dict[str, Any], idx: int, stats: Counter) -> dict[str, Any] | None:
+    """One ToolACE conversation -> normalized row (whole conversation; split into steps later).
+
+    Tools come from the JSON list in the system prompt (rows with ToolACE's other prompt layout
+    are rejected). ToolACE's own system instructions are dropped: BFCL sends none. Assistant
+    turns are either a Python-style call list or plain text.
+    """
+    system = raw.get("system") or ""
+    if TOOLACE_TOOLS_MARKER not in system:
+        stats["toolace_reject_other_prompt_format"] += 1
+        return None
+    try:
+        tools_raw, _ = json.JSONDecoder().raw_decode(system.split(TOOLACE_TOOLS_MARKER, 1)[1].strip())
+    except json.JSONDecodeError:
+        stats["toolace_reject_tools_unparseable"] += 1
+        return None
+    if not isinstance(tools_raw, list) or not tools_raw or not all(
+        isinstance(t, dict) and isinstance(t.get("name"), str) for t in tools_raw
+    ):
+        stats["toolace_reject_no_tools"] += 1
+        return None
+    name_map = {t["name"]: safe_tool_name(t["name"]) for t in tools_raw}
+    if len(set(name_map.values())) != len(tools_raw):
+        stats["toolace_reject_dup_tool_names"] += 1
+        return None
+    tools = [convert_tool({**t, "name": name_map[t["name"]]}, stats) for t in tools_raw]
+    props = {t["function"]["name"]: set(t["function"]["parameters"].get("properties", {})) for t in tools}
+
+    messages: list[dict[str, Any]] = []
+    for turn in raw.get("conversations", []):
+        frm, val = turn.get("from"), turn.get("value")
+        if not isinstance(val, str) or not val.strip():
+            stats["toolace_reject_empty_turn"] += 1
+            return None
+        if frm == "user":
+            messages.append({"role": "user", "content": val.strip()})
+        elif frm == "tool":
+            if not messages or messages[-1]["role"] not in {"assistant", "tool"} or not (
+                messages[-1]["role"] == "tool" or messages[-1].get("tool_calls")
+            ):
+                stats["toolace_reject_tool_without_call"] += 1
+                return None
+            messages.append({"role": "tool", "content": val.strip()})
+        elif frm == "assistant":
+            calls = parse_toolace_calls(val, name_map)
+            if calls is None:
+                if val.strip().startswith("[") and "(" in val:
+                    stats["toolace_reject_call_unparseable"] += 1
+                    return None
+                messages.append(assistant_text_message(val.strip()))
+                continue
+            for c in calls:
+                if c["name"] not in props:
+                    stats["toolace_reject_call_not_in_tools"] += 1
+                    return None
+                if not set(c["arguments"]) <= props[c["name"]]:
+                    stats["toolace_reject_arg_not_in_schema"] += 1
+                    return None
+            messages.append(assistant_tool_call_message(calls))
+        else:
+            stats[f"toolace_reject_role:{frm}"] += 1
+            return None
+    if not messages or messages[0]["role"] != "user" or messages[-1]["role"] != "assistant":
+        stats["toolace_reject_shape"] += 1
+        return None
+    n_asst = sum(m["role"] == "assistant" for m in messages)
+    stats["toolace_ok"] += 1
+    return {
+        "id": f"toolace-{idx}",
+        "source": "toolace",
+        "slice": "toolace_single" if n_asst == 1 else "toolace_multi",
+        "messages": messages,
+        "tools": tools,
+        "meta": {
+            "n_calls": sum(len(m.get("tool_calls", [])) for m in messages),
+            "n_assistant": n_asst,
+            "has_tool_results": any(m["role"] == "tool" for m in messages),
+        },
+    }
+
+
+def expand_steps(row: dict[str, Any]) -> list[dict[str, Any]]:
+    """A conversation with k assistant turns -> k rows, each ending at one assistant turn.
+
+    The training loss covers only the final assistant turn of a row (it alone gets the empty
+    think block that response masking keys on, as in BFCL's prompt at each step), so every
+    assistant turn becomes a target exactly once, with the history BFCL would show.
+    """
+    out = []
+    for i, m in enumerate(row["messages"]):
+        if m["role"] != "assistant":
+            continue
+        out.append({**row, "id": f"{row['id']}-s{len(out)}", "messages": row["messages"][: i + 1],
+                    "meta": {**row["meta"], "step": len(out), "conversation": row["id"]}})
+    return out

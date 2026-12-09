@@ -14,11 +14,19 @@
       "license": "cc-by-nc-4.0",
       "file": "apigen-mt_5k.json",
       "enabled": false
+    },
+    "toolace": {
+      "repo_id": "Team-ACE/ToolACE",
+      "revision": "6bda777c88d21e5a204703c1ee45597a8fa4f734",
+      "license": "apache-2.0",
+      "file": "data.json",
+      "enabled": true
     }
   },
   "row_counts": {
     "raw": {
-      "xlam_raw_rows": 60000
+      "xlam_raw_rows": 60000,
+      "toolace_raw_rows": 11300
     },
     "normalize": {
       "xlam_raw_rows": 60000,
@@ -26,50 +34,77 @@
       "xlam_reject_dup_tool_names": 260,
       "type_unknown": 98,
       "type_unknown_generic:callable": 593,
-      "neg_tool_rejected_keyword_overlap": 9081,
-      "neg_query_skipped_no_clean_tools": 95
+      "neg_tool_rejected_keyword_overlap": 5131,
+      "neg_query_skipped_no_clean_tools": 57,
+      "hardneg_skipped_no_other_tools": 2006,
+      "hardneg_skipped_similar_tool": 139,
+      "toolace_raw_rows": 11300,
+      "toolace_ok": 10329,
+      "toolace_reject_call_unparseable": 200,
+      "toolace_reject_empty_turn": 5,
+      "toolace_reject_other_prompt_format": 518,
+      "toolace_reject_no_tools": 248
     },
     "pool": {
-      "calls": 24001,
-      "negatives": 3600
+      "calls": 16754,
+      "negatives": 1796,
+      "hard_negatives": 2992,
+      "toolace_single": 7181,
+      "toolace_multi": 766
     },
     "decontamination_removed": {
       "exact": 4,
-      "near_dup": 8,
-      "same_task": 646
+      "near_dup": 6,
+      "same_task": 526
     },
     "after_decontamination": {
-      "calls": 23351,
-      "negatives": 3592
+      "calls": 16274,
+      "negatives": 1795,
+      "hard_negatives": 2984,
+      "toolace_single": 7138,
+      "toolace_multi": 762
     },
     "train": {
-      "negatives": 3000,
-      "calls": 20000
+      "calls": 14000,
+      "toolace_single": 6000,
+      "toolace_multi": 2677,
+      "negatives": 1500,
+      "hard_negatives": 2500
     },
     "val": {
-      "calls": 870,
-      "negatives": 130
+      "toolace_single": 244,
+      "calls": 568,
+      "hard_negatives": 101,
+      "toolace_multi": 106,
+      "negatives": 61
+    },
+    "conversations_before_step_split": {
+      "toolace_multi": {
+        "train": 640,
+        "val": 26
+      }
     }
   },
-  "negatives_share_train": 0.1304,
+  "negatives_share_train": 0.0562,
+  "no_call_share_train": 0.2348,
   "shortfalls": {},
   "files": {
     "train.jsonl": {
-      "rows": 23000,
-      "sha256": "9cb46d888964d4cb17976e1c5d822cb534fa921587ea3b058d5ea491715b3847"
+      "rows": 26677,
+      "sha256": "a7ccfaf84653336b9ff6a98d9fa59a652f0b60d0ad0665fe894f19de59b02f9a"
     },
     "val.jsonl": {
-      "rows": 1000,
-      "sha256": "b579a1f8ef8396d467441a451d4f46808327d012d24ce6a530b21b495c40ba57"
+      "rows": 1080,
+      "sha256": "7a90bae3d79bc56a429704aca64f36584cfffc1ab5e72212c43510374c134618"
     }
   },
   "decontamination": {
-    "rows_in": 27601,
-    "rows_kept": 26943,
+    "rows_in": 29489,
+    "rows_kept": 28953,
     "removed_by_rule": {
       "exact": 4,
-      "near_dup": 8,
-      "same_task": 646
+      "near_dup": 6,
+      "same_task": 526
     },
     "thresholds": {
       "exact": "normalized string equality",

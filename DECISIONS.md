@@ -169,6 +169,34 @@ Newest first. Each entry: date, what, why.
       rows end in a call, and the 3,000 negatives pair a query with clearly unrelated tools.
       BFCL's irrelevance cases offer near-miss tools, which the tuned model now calls.
 
+31. **Follow-up run `tuned_v2`: the training data changes, nothing else.** (2026-12-09)
+    - The developer asked for a second fine-tune that targets the two regressions in entry 30.
+      SPEC allows one setting change per follow-up run. Here that setting is the data mix:
+      LoRA settings, learning rate, epochs and seed stay as in `configs/train.yaml`.
+    - **New source: ToolACE** (`Team-ACE/ToolACE`, Apache-2.0, pinned revision in
+      `configs/data.yaml`). Of 11,300 rows, 10,329 parse. 518 use a different prompt layout,
+      248 have no tools and 200 have call strings that do not parse; all are dropped and counted.
+      Names with spaces or dots are made valid identifiers (`Market Trends API` →
+      `Market_Trends_API`) in both tools and calls. ToolACE's own system text is dropped,
+      because BFCL sends none.
+    - **Tool-result turns.** 640 ToolACE conversations become 2,677 training rows, one per
+      assistant turn. Each row ends at that turn, and only that turn is trained: it alone gets
+      the empty think block that response masking keys on, the same prompt BFCL builds at each
+      step. Train/val is split by conversation before this expansion. 1,003 of the 3,217 steps
+      in the full set answer in text after a tool result, which v1 never saw.
+    - **Hard negatives:** 2,500 xLAM queries with the tools their answer calls removed and the
+      row's other tools kept. A row is skipped if a kept tool looks like a variant of a removed
+      one (name `ratio` ≥ 70 or description `token_set_ratio` ≥ 80).
+    - **Mix (train rows):** 14,000 xLAM calls, 1,500 easy negatives, 2,500 hard negatives, 6,000
+      ToolACE single-turn rows and 2,677 ToolACE step rows, 26,677 in total. The no-call share
+      rises from 13% to 23.5%. Decontamination removed 4 exact, 6 near-dup and 526 same-task.
+    - **Selection caveat:** the regressions that motivated this mix were seen on the full test
+      categories (entry 30), at category level. No case-level information was used. v2 is one
+      pre-planned run, not chosen among several, and both `tuned` and `tuned_v2` are reported.
+    - The v1 data stays available: its manifest is `data/manifest.json` at commit 6ab6a55, and the
+      v1 files are in the private Kaggle dataset `tle-data`. v2 goes to a new private dataset,
+      `tle-data-v2`.
+
 23. **Failure map checked against the `base` dev run.** 107 failures, 16 distinct error types,
     all mapped, 0 labelled `other`. It stays `provisional` until the `api` and full `base`
     scores are checked as well.

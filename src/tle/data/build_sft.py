@@ -3,6 +3,10 @@
 Pipeline:
   1. normalize xLAM rows; sample them stratified by call count (1 / 2 / 3+)
   2. build no-call negatives from *other* xLAM queries with unrelated tools swapped in
+  2b. hard negatives: an xLAM query with the tools its answer calls removed, the row's other
+      (same-sample, often same-domain) tools kept
+  2c. ToolACE (Apache-2.0): single-exchange rows and whole conversations with tool results;
+      conversations are split into one row per assistant turn after the val split
   3. optionally add APIGen-MT multi-turn rows (off by default: CC-BY-NC-4.0)
   4. write an oversampled pool to data/interim/pool.jsonl
   5. after decontamination: shuffle (seed 42), split val, trim to target sizes, write
@@ -24,7 +28,13 @@ from typing import Any
 
 from tle.config import load_config, repo_path
 from tle.data.chat_format import assistant_text_message
-from tle.data.normalize import normalize_apigen_mt_row, normalize_xlam_row
+from tle.data.chat_format import PY_HINT
+from tle.data.normalize import (
+    expand_steps,
+    normalize_apigen_mt_row,
+    normalize_toolace_row,
+    normalize_xlam_row,
+)
 
 log = logging.getLogger(__name__)
 
@@ -160,9 +170,66 @@ def build_negatives(
     return out
 
 
+def _tool_text(tool: dict[str, Any]) -> str:
+    fn = tool["function"]
+    return fn["name"].replace("_", " ") + " " + fn["description"].replace(PY_HINT, "")
+
+
+def build_hard_negatives(
+    candidates: list[dict[str, Any]], n: int, cfg: dict[str, Any], rng: random.Random, stats: Counter,
+) -> list[dict[str, Any]]:
+    """xLAM query + the row's own tools minus every tool its answer calls; reply in text.
+
+    A remaining tool that looks like a variant of a removed one (name ratio or description
+    token_set_ratio at or above the thresholds) could still do the task, so the row is skipped.
+    """
+    from rapidfuzz import fuzz
+
+    name_max = float(cfg["max_name_ratio"])
+    desc_max = float(cfg["max_desc_token_set_ratio"])
+    templates = cfg["reply_templates"]
+    out: list[dict[str, Any]] = []
+    for row in candidates:
+        if len(out) >= n:
+            break
+        used = {c["function"]["name"] for c in row["messages"][1].get("tool_calls", [])}
+        rest = [t for t in row["tools"] if t["function"]["name"] not in used]
+        gone = [t for t in row["tools"] if t["function"]["name"] in used]
+        if not rest:
+            stats["hardneg_skipped_no_other_tools"] += 1
+            continue
+        if any(
+            fuzz.ratio(a["function"]["name"].lower(), b["function"]["name"].lower()) >= name_max
+            or fuzz.token_set_ratio(_tool_text(a), _tool_text(b)) >= desc_max
+            for a in rest for b in gone
+        ):
+            stats["hardneg_skipped_similar_tool"] += 1
+            continue
+        out.append(
+            {
+                "id": f"hardneg-{row['id']}",
+                "source": "xlam-hard-negative",
+                "slice": "hard_negatives",
+                "messages": [
+                    {"role": "user", "content": row["messages"][0]["content"]},
+                    assistant_text_message(templates[rng.randrange(len(templates))]),
+                ],
+                "tools": rest,
+                "meta": {"n_calls": 0, "query_from": row["id"], "removed_tools": sorted(used)},
+            }
+        )
+    return out
+
+
 def slice_targets(cfg: dict[str, Any]) -> dict[str, int]:
+    """Train-row targets per slice. toolace_multi counts conversations (expanded to steps later)."""
     mix = cfg["mix"]
     targets = {"calls": int(mix["xlam_calls"]), "negatives": int(mix["negatives"])}
+    if int(mix.get("hard_negatives", 0)):
+        targets["hard_negatives"] = int(mix["hard_negatives"])
+    if cfg["sources"].get("toolace", {}).get("enabled"):
+        targets["toolace_single"] = int(mix["toolace_single"])
+        targets["toolace_multi"] = int(mix["toolace_multi"])
     if cfg["sources"]["apigen_mt"].get("enabled"):
         targets["multi_turn"] = int(mix["multi_turn"])
     return targets
@@ -200,8 +267,23 @@ def build_pool() -> dict[str, Any]:
     rng.shuffle(leftover)
     n_neg = math.ceil((targets["negatives"] + vals["negatives"]) * over)
     negatives = build_negatives(leftover, xrows, n_neg, cfg["negatives"], rng, stats)
-
     pool = calls + negatives
+
+    if "hard_negatives" in targets:
+        used |= {r["meta"]["query_from"] for r in negatives}
+        rest = [r for r in leftover if r["id"] not in used]
+        n_hard = math.ceil((targets["hard_negatives"] + vals["hard_negatives"]) * over)
+        pool += build_hard_negatives(rest, n_hard, {**cfg["negatives"], **cfg["hard_negatives"]}, rng, stats)
+
+    if "toolace_single" in targets:
+        tsrc = cfg["sources"]["toolace"]
+        traw = json.loads((raw_dir / "toolace" / tsrc["file"]).read_text(encoding="utf-8"))
+        stats["toolace_raw_rows"] = len(traw)
+        trows = [r for r in (normalize_toolace_row(x, i, stats) for i, x in enumerate(traw)) if r]
+        for s in ("toolace_single", "toolace_multi"):
+            part = [r for r in trows if r["slice"] == s]
+            rng.shuffle(part)
+            pool += part[: math.ceil((targets[s] + vals[s]) * over)]
     mt_rows: list[dict[str, Any]] = []
     if "multi_turn" in targets:
         msrc = cfg["sources"]["apigen_mt"]
@@ -236,6 +318,7 @@ def finalize(kept: list[dict[str, Any]], decontam_summary: dict[str, Any]) -> di
     train: list[dict[str, Any]] = []
     val: list[dict[str, Any]] = []
     shortfalls = {}
+    conversations: dict[str, dict[str, int]] = {}
     for s in targets:
         rows = sorted((r for r in kept if r["slice"] == s), key=lambda r: r["id"])
         rng.shuffle(rows)
@@ -244,6 +327,10 @@ def finalize(kept: list[dict[str, Any]], decontam_summary: dict[str, Any]) -> di
         if len(t) < targets[s]:
             shortfalls[s] = {"target": targets[s], "got": len(t)}
             log.warning("Slice %s short after decontamination: %d < %d", s, len(t), targets[s])
+        if s == "toolace_multi":  # split by conversation first, so no conversation is in both
+            conversations[s] = {"train": len(t), "val": len(v)}
+            t = [x for r in t for x in expand_steps(r)]
+            v = [x for r in v for x in expand_steps(r)]
         val += v
         train += t
     rng.shuffle(train)
@@ -268,8 +355,11 @@ def finalize(kept: list[dict[str, Any]], decontam_summary: dict[str, Any]) -> di
             "after_decontamination": dict(Counter(r["slice"] for r in kept)),
             "train": dict(Counter(r["slice"] for r in train)),
             "val": dict(Counter(r["slice"] for r in val)),
+            "conversations_before_step_split": conversations,
         },
         "negatives_share_train": round(sum(r["slice"] == "negatives" for r in train) / max(len(train), 1), 4),
+        "no_call_share_train": round(
+            sum(not r["messages"][-1].get("tool_calls") for r in train) / max(len(train), 1), 4),
         "shortfalls": shortfalls,
         "files": {
             "train.jsonl": {"rows": len(train), "sha256": sha256_file(out / "train.jsonl")},
