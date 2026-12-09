@@ -110,10 +110,13 @@ def analyze() -> dict[str, Any]:
                            "bfcl_eval_version": ecfg["bfcl_eval_version"]}
 
     lat = latest_latency()
+    report_labels = load_config("eval").get("report", {}).get("labels", {}) or {}
     for m in models:
         df = cases[cases["model"] == m]
         key = m.split("_")[0] if m.split("_")[0] in models_cfg else m
-        mc = models_cfg.get(key, {})
+        # Follow-up labels (e.g. tuned_v2) share their root's config; eval.yaml report.labels
+        # gives them their own display label and color.
+        mc = {**models_cfg.get(key, {}), **report_labels.get(m, {})}
         per_cat = {}
         for cat in cats:
             a = aggregate(df, [cat], n_resamples=stat["bootstrap_resamples"], seed=stat["seed"], ci=stat["ci"])

@@ -72,3 +72,8 @@ latency:
 # Use `pins: {tuned: [run_id, ...]}` to pin explicitly.
 report:
   pins: {}
+  # Display label/color for follow-up runs recorded with `--label` (DECISIONS.md 31).
+  labels:
+    tuned_v2:
+      label: Qwen3-1.7B + LoRA v2 (tuned_v2)
+      color: "#9467bd"
