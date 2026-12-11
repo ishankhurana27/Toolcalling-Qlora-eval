@@ -33,8 +33,10 @@ tuned:
   color: "#1f77b4"
 
 api:
-  label: GPT-5-mini (API)
-  bfcl_key: gpt-5-mini-2025-08-07-FC                       # handler: OpenAIResponsesHandler
+  # Switched from gpt-5-mini-2025-08-07-FC on 2026-12-11: the developer's key has limited free
+  # credit, so the cheapest FC model without reasoning tokens is used (DECISIONS.md 32).
+  label: GPT-4.1-nano (API)
+  bfcl_key: gpt-4.1-nano-2025-04-14-FC                     # handler: OpenAIResponsesHandler
   kind: api
   provider: openai
   env_key: OPENAI_API_KEY

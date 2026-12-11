@@ -197,6 +197,15 @@ Newest first. Each entry: date, what, why.
       v1 files are in the private Kaggle dataset `tle-data`. v2 goes to a new private dataset,
       `tle-data-v2`.
 
+32. **API model switched to `gpt-4.1-nano-2025-04-14-FC` (was `gpt-5-mini-2025-08-07-FC`).**
+    (2026-12-11) The developer's OpenAI key has limited free credit and they asked for a small,
+    cheap model. gpt-4.1-nano is the cheapest FC model in bfcl-eval 2026.3.23 without
+    reasoning tokens ($0.10 / $0.40 per M input/output tokens, from BFCL's model config).
+    gpt-5-nano lists lower input prices, but its reasoning tokens are billed as output and are
+    hard to predict. The API row is therefore a small, cheap reference, not a frontier model;
+    the headline ratio is read with that in mind. Dev subset first, then the full run after
+    the developer confirms the projection.
+
 23. **Failure map checked against the `base` dev run.** 107 failures, 16 distinct error types,
     all mapped, 0 labelled `other`. It stays `provisional` until the `api` and full `base`
     scores are checked as well.
