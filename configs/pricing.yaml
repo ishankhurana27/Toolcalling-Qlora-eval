@@ -2,9 +2,9 @@
 # from a null price, so fill these before `make analyze` reports cost.
 
 api:
-  gpt-4.1-nano-2025-04-14-FC:
-    input_usd_per_mtok: 0.10
-    output_usd_per_mtok: 0.40
+  gpt-4o-mini-2024-07-18-FC:
+    input_usd_per_mtok: 0.15
+    output_usd_per_mtok: 0.60
     as_of: "2026-12-11"
     source: "bfcl_eval 2026.3.23 constants/model_config.py (input_price/output_price). Confirm against https://openai.com/api/pricing before reporting."
   gpt-5-mini-2025-08-07-FC:

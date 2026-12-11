@@ -34,9 +34,10 @@ tuned:
 
 api:
   # Switched from gpt-5-mini-2025-08-07-FC on 2026-12-11: the developer's key has limited free
-  # credit, so the cheapest FC model without reasoning tokens is used (DECISIONS.md 32).
-  label: GPT-4.1-nano (API)
-  bfcl_key: gpt-4.1-nano-2025-04-14-FC                     # handler: OpenAIResponsesHandler
+  # credit, so the cheapest available FC model without reasoning tokens is used
+  # (gpt-4.1-nano is deprecated by OpenAI; DECISIONS.md 32).
+  label: GPT-4o-mini (API)
+  bfcl_key: gpt-4o-mini-2024-07-18-FC                      # handler: OpenAIResponsesHandler
   kind: api
   provider: openai
   env_key: OPENAI_API_KEY
