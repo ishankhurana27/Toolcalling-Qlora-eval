@@ -1,0 +1,80 @@
+{
+  "per_category": {
+    "irrelevance": {
+      "acc": 0.8291666666666667,
+      "n": 240,
+      "correct": 199
+    },
+    "live_irrelevance": {
+      "acc": 0.7171945701357466,
+      "n": 884,
+      "correct": 634
+    },
+    "live_multiple": {
+      "acc": 0.6761633428300095,
+      "n": 1053,
+      "correct": 712
+    },
+    "live_parallel": {
+      "acc": 0.6875,
+      "n": 16,
+      "correct": 11
+    },
+    "live_parallel_multiple": {
+      "acc": 0.5833333333333334,
+      "n": 24,
+      "correct": 14
+    },
+    "live_relevance": {
+      "acc": 0.8125,
+      "n": 16,
+      "correct": 13
+    },
+    "live_simple": {
+      "acc": 0.7596899224806202,
+      "n": 258,
+      "correct": 196
+    },
+    "multi_turn_base": {
+      "acc": 0.09,
+      "n": 200,
+      "correct": 18
+    },
+    "multiple": {
+      "acc": 0.935,
+      "n": 200,
+      "correct": 187
+    },
+    "parallel": {
+      "acc": 0.88,
+      "n": 200,
+      "correct": 176
+    },
+    "parallel_multiple": {
+      "acc": 0.865,
+      "n": 200,
+      "correct": 173
+    },
+    "simple_python": {
+      "acc": 0.935,
+      "n": 400,
+      "correct": 374
+    }
+  },
+  "failure_labels": {
+    "wrong_arg_value": 418,
+    "spurious_call": 291,
+    "wrong_function": 86,
+    "missing_required_arg": 78,
+    "wrong_call_count": 43,
+    "no_call": 34,
+    "hallucinated_arg": 12,
+    "wrong_arg_type": 9,
+    "premature_stop": 8,
+    "hallucinated_function": 3,
+    "state_mismatch": 2
+  },
+  "inference_errors": 0,
+  "input_tokens": 11229961.0,
+  "output_tokens": 247861.0
+}

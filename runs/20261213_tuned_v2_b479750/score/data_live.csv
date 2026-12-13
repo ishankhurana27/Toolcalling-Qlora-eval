@@ -1,0 +1,2 @@
+Rank,Model,Live Overall Acc,AST Summary,Python Simple AST,Python Multiple AST,Python Parallel AST,Python Parallel Multiple AST,Irrelevance Detection,Relevance Detection
+1,Qwen3-1.7B (FC, no thinking),69.06%,69.06%,75.97%,67.62%,68.75%,58.33%,71.72%,81.25%

@@ -454,7 +454,6 @@
     "merges.txt"
   ],
   "merged_files_identical_to_base": [],
-  "merged_files_removed": [
-    "chat_template.jinja"
-  ]
+  "merged_files_removed": [],
+  "merged_files_synced_after_merge": true
 }

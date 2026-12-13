@@ -34,9 +34,10 @@ def results_block(an: dict[str, Any]) -> str:
         "### Cost", "", T.cost_table(an), "",
         "### Failure breakdown", "", T.failure_table(an), "",
         "Examples for the top labels: [reports/failure_samples.md](reports/failure_samples.md).", "",
-        "### tuned vs base: fixed and regressed cases", "", T.fixed_regressed_table(an), "",
-        "### Multi-turn variance", "", T.repeats_table(an),
     ]
+    for m in [m for m in an.get("paired", {}) if m in an["models"]] or ["tuned"]:
+        parts += [f"### {m} vs base: fixed and regressed cases", "", T.fixed_regressed_table(an, m), ""]
+    parts += ["### Multi-turn variance", "", T.repeats_table(an)]
     if an.get("warnings"):
         parts += ["", "**Analysis warnings**", ""] + [f"- {w}" for w in an["warnings"]]
     return "\n".join(parts)
@@ -69,8 +70,8 @@ def limitations_block(an: dict[str, Any]) -> str:
 
 def appendix_block(an: dict[str, Any]) -> str:
     return "\n".join([
-        "Per-category accuracy. Δ and the exact McNemar p-value compare paired per-case pass/fail of "
-        "`tuned` against `base`.", "", T.per_category_table(an)])
+        "Per-category accuracy. Each Δ and exact McNemar p-value compares paired per-case pass/fail of "
+        "that fine-tuned model against `base`.", "", T.per_category_table(an)])
 
 
 def failure_samples(an: dict[str, Any], n_labels: int = 5, per_label: int = 3) -> str:

@@ -124,8 +124,12 @@ def cost_table(an: dict[str, Any]) -> str:
 
 def per_category_table(an: dict[str, Any]) -> str:
     models = list(an["models"])
+    paired_models = [m for m in an.get("paired", {}) if m in an["models"]] or ["tuned"]
     cats = list(all_eval_categories(include_optional=True))
-    pair = an.get("paired", {}).get("tuned", {}).get("per_category", {})
+
+    def delta_cells(p: dict[str, Any]) -> list[str]:
+        return [(f"{100 * p['delta']:+.1f}" if p.get("delta") is not None else DASH), pval(p.get("p"))]
+
     rows = []
     for c in cats:
         if not any(c in an["models"][m]["per_category"] for m in models):
@@ -133,17 +137,19 @@ def per_category_table(an: dict[str, Any]) -> str:
         n = next((an["models"][m]["per_category"][c]["n"] for m in models if c in an["models"][m]["per_category"]), 0)
         row = [f"`{c}`", str(n)]
         row += [pct((an["models"][m]["per_category"].get(c) or {}).get("acc")) for m in models]
-        p = pair.get(c, {})
-        row += [(f"{100 * p['delta']:+.1f}" if p.get("delta") is not None else DASH), pval(p.get("p"))]
+        for pm in paired_models:
+            row += delta_cells(an.get("paired", {}).get(pm, {}).get("per_category", {}).get(c, {}))
         rows.append(row)
     for g, label in [("single_turn_call", "**Single-turn call**"), ("irrelevance_detection", "**Irrelevance**"),
                      ("relevance_detection", "**Relevance**"), ("task_success", "**Multi-turn task success**")]:
-        p = an.get("paired", {}).get("tuned", {}).get("aggregates", {}).get(g, {})
         row = [label, str(next((an["models"][m]["aggregates"][g]["n"] for m in models), 0))]
         row += [pct(an["models"][m]["aggregates"][g]["acc"]) for m in models]
-        row += [(f"{100 * p['delta']:+.1f}" if p.get("delta") is not None else DASH), pval(p.get("p"))]
+        for pm in paired_models:
+            row += delta_cells(an.get("paired", {}).get(pm, {}).get("aggregates", {}).get(g, {}))
         rows.append(row)
-    header = ["Category", "Cases"] + [an["models"][m]["label"] for m in models] + ["Δ tuned−base (pts)", "McNemar p"]
+    header = ["Category", "Cases"] + [an["models"][m]["label"] for m in models]
+    for pm in paired_models:
+        header += [f"Δ {pm}−base (pts)", f"McNemar p ({pm})"]
     return _table(header, rows)
 
 
@@ -169,9 +175,9 @@ def fixed_regressed_table(an: dict[str, Any], model: str = "tuned") -> str:
     rows = [[f"`{c}`", str(p["regressed"]), str(p["fixed"]), f"{p['fixed'] - p['regressed']:+d}"]
             for c, p in pc.items() if p.get("n_pairs")]
     if not rows:
-        return "_Needs paired `base` and `tuned` runs._"
+        return f"_Needs paired `base` and `{model}` runs._"
     rows.sort(key=lambda r: -int(r[1]))  # regressions first
-    return _table(["Category", "Regressed (base ✓, tuned ✗)", "Fixed (base ✗, tuned ✓)", "Net"], rows)
+    return _table(["Category", f"Regressed (base ✓, {model} ✗)", f"Fixed (base ✗, {model} ✓)", "Net"], rows)
 
 
 def repeats_table(an: dict[str, Any]) -> str:

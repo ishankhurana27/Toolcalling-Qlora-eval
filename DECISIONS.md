@@ -208,6 +208,26 @@ Newest first. Each entry: date, what, why.
     predict. The API row is therefore a small, cheap reference, not a frontier model; the
     headline ratio is read with that in mind. Dev subset first, then the full run after the
     developer confirms the projection.
+    - Update (2026-12-11): the gpt-4o-mini dev run failed on every case with
+      "429 - You have no credits remaining". Nothing was billed, and the run was removed from
+      `runs/`. The API row is blocked until the developer adds credit, picks another provider,
+      or decides to drop it.
+
+33. **`tuned_v2` full eval is valid and is reported as its own row (2026-12-14, eval commit b479750,
+    train run `20261209_tuned_013133c_train`).** This was Kaggle `tle-eval-v2` version 1 on a T4,
+    using the same vLLM flags as `base` and `tuned`.
+    - Checks: merged `config.json` has `rope_theta` 1000000; 0 inference errors; 0 `loop` failures.
+    - `check_merged.py` matches v1: no non-LoRA tensor changed and the config has no differences.
+    - The `multi_turn_base` repeat (`_mt2`) and the latency run are included.
+    - Against `base`: single-turn call accuracy and multi-turn task success go up. Irrelevance
+      detection is still below `base` but far above `tuned`. The v1 multi-turn loops are gone.
+      Numbers, CIs and McNemar p-values are in `reports/results.md`.
+    - Caveat from entry 31: v2's data change was decided after seeing v1's full results. v2 is
+      a follow-up run, not an independent held-out comparison.
+    - Report change: the per-category appendix and the fixed/regressed tables now cover every
+      paired fine-tuned model (`tuned`, `tuned_v2`), not only `tuned`.
+    - The v2 train `run.json` records `git_dirty: true`, as v1's does. The likely cause is the
+      data manifest copied into the checkout on Kaggle. Not investigated further.
 
 23. **Failure map checked against the `base` dev run.** 107 failures, 16 distinct error types,
     all mapped, 0 labelled `other`. It stays `provisional` until the `api` and full `base`
