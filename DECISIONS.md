@@ -51,6 +51,23 @@ Newest first. Each entry: date, what, why.
       it is asked again with no tools in the prompt, and it then answers normally. The decline
       is kept in `AgentResult.declined` and shown in the UI. This is off by default.
 
+36. **Demo Space: Docker, llama-server and Gradio (2026-12-15).** Source is in `space/`;
+    `scripts/build_space.py` bundles it with only the `tle` modules the demo needs.
+    - The image is Ubuntu 24.04 plus the official llama.cpp `b13304` Linux CPU build. It picks
+      CPU kernels at runtime, which avoids the "illegal instruction" problem from entry 35.
+    - There is one `llama-server` per model, and Gradio 6.33 with `mcp==2.3.0`; the two
+      resolve together.
+    - Each browser session gets its own MCP server per model, so notes never leak between
+      visitors or between the two columns.
+    - The page shows no benchmark numbers and links to the repo instead, so there are no
+      hand-copied numbers.
+    - The example prompts were written before looking at either model's answers. They were not
+      picked to favour v2.
+    - Tokens: uploads use `HF_WRITE_TOKEN`. The Space gets the read-only `HF_TOKEN` as a
+      secret, only so it can download the private GGUF repo. `push-adapter` now prefers
+      `HF_WRITE_TOKEN`.
+    - Model and Space repos are created private. Making them public is the developer's call.
+
 ## 2026-12-03: Run order and GPU
 
 14. **Run order changed: base → data/training → tuned → api.** SPEC's Week 1 gate asks for

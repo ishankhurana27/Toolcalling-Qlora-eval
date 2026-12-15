@@ -113,7 +113,7 @@ def push_adapter(train_run_id: str, repo_id: str, private: bool = True) -> str:
     card = adapter_dir / "README.md"
     if not card.exists():
         raise FileNotFoundError(f"write the model card first: python -m tle model-card {train_run_id}")
-    api = HfApi(token=os.environ.get("HF_TOKEN"))
+    api = HfApi(token=os.environ.get("HF_WRITE_TOKEN") or os.environ.get("HF_TOKEN"))
     api.create_repo(repo_id, private=private, exist_ok=True)
     api.upload_folder(folder_path=str(adapter_dir), repo_id=repo_id,
                       commit_message=f"Adapter from training run {train_run_id}")
