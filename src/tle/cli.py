@@ -228,6 +228,50 @@ def handcheck(n: int = 50) -> None:
     typer.echo(str(path))
 
 
+# ---------------- MCP demo ----------------
+
+@app.command("mcp-server")
+def mcp_server() -> None:
+    """Run the demo MCP server (tle-demo-tools) over stdio."""
+    from tle.mcp_demo.server import main
+
+    main()
+
+
+@app.command("mcp-ask")
+def mcp_ask(
+    query: str = typer.Argument(..., help="What to ask the model"),
+    gguf: Path | None = typer.Option(None, help="Local GGUF file (llama-cpp-python backend)"),
+    base_url: str | None = typer.Option(None, help="OpenAI-compatible server, e.g. http://localhost:8000/v1"),
+    model: str = typer.Option("tuned", help="Model name on that server"),
+    server_cmd: str | None = typer.Option(
+        None, help="Launch this MCP server over stdio instead of the built-in one, e.g. 'npx -y some-mcp'"),
+    max_steps: int = typer.Option(6),
+) -> None:
+    """Let the model answer QUERY using an MCP server's tools; prints every tool call and result."""
+    import shlex
+    import sys
+
+    from mcp import StdioServerParameters
+
+    from tle.mcp_demo.agent import ask
+    from tle.mcp_demo.backends import LlamaCppBackend, OpenAICompletionsBackend
+
+    if (gguf is None) == (base_url is None):
+        raise typer.BadParameter("pass exactly one of --gguf or --base-url")
+    backend = LlamaCppBackend(str(gguf)) if gguf else OpenAICompletionsBackend(base_url, model)
+    if server_cmd:
+        cmd = shlex.split(server_cmd)
+        server = StdioServerParameters(command=cmd[0], args=cmd[1:])
+    else:
+        server = StdioServerParameters(command=sys.executable, args=["-m", "tle.mcp_demo.server"])
+    res = ask(server, backend, query, max_steps=max_steps)
+    for s in res.tool_steps:
+        typer.echo(f"→ {s.name}({json.dumps(s.arguments, ensure_ascii=False)})")
+        typer.echo(f"  {'ERROR ' if s.is_error else ''}{s.result}")
+    typer.echo(f"[{res.stop_reason}] {res.answer if res.answer is not None else ''}")
+
+
 # ---------------- environment ----------------
 
 @app.command("check-bfcl")

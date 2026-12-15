@@ -15,3 +15,7 @@ datasketch==2.0.0
 rapidfuzz==3.14.7
 pytest==9.2.0
 ruff==0.17.6
+# MCP demo (src/tle/mcp_demo). mcp 2.x: FastMCP was renamed MCPServer. tzdata gives zoneinfo
+# its time zones on Windows. Added 2026-12-15; installs with no changes to the pins above.
+mcp==2.3.0
+tzdata==2026.6

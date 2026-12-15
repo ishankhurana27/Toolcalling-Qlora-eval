@@ -2,6 +2,27 @@
 
 Newest first. Each entry: date, what, why.
 
+## 2026-12-15: MCP demo
+
+34. **Added our own MCP server and an MCP client loop for the fine-tuned model (`src/tle/mcp_demo`).**
+    This goes beyond SPEC: it is a demo layer, and it does not change any reported number.
+    - Server `tle-demo-tools` has 7 offline, deterministic tools: calculator (AST-based, never
+      `eval`), unit conversion, current time, days between dates, and add/list/search notes.
+      Weather and currency were left out because they need live data or API keys.
+    - `build_server()` returns a fresh server with its own notes, so demo visitors never see
+      each other's notes. Notes and input sizes are capped.
+    - The client loop renders MCP tool schemas through the same `convert_tool` and
+      `render_prompt(..., no_think=True)` as training and eval, so the model sees the BFCL
+      format it was tuned on. Tool results go back as `<tool_response>` turns.
+    - The loop stops when the model answers, repeats the exact same calls (v1's loop failure
+      mode), emits an unparseable `<tool_call>`, or reaches `max_steps`.
+    - Backends: llama-cpp-python (GGUF on CPU, for the Space), any OpenAI-compatible
+      `/v1/completions` server (vLLM, llama-server), and a scripted backend for tests.
+      Decoding is greedy.
+    - `mcp==2.3.0` and `tzdata` were added to `requirements/base.txt`. In mcp 2.x, `FastMCP`
+      is `mcp.server.mcpserver.MCPServer`. Tools raise `ToolError` so the model sees the error
+      message; any other exception reaches the client only as a generic "Error executing tool".
+
 ## 2026-12-03: Run order and GPU
 
 14. **Run order changed: base → data/training → tuned → api.** SPEC's Week 1 gate asks for
