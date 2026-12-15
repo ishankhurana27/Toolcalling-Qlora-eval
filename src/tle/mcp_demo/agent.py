@@ -27,6 +27,10 @@ _THINK = re.compile(r"<think>.*?</think>", re.DOTALL)
 
 StopReason = Literal["answer", "max_steps", "repeated_call", "invalid_tool_call"]
 
+# Every no-call reply in the training data starts with this (configs/data.yaml negatives.reply_templates).
+# Fine-tuning made it the model's reply to *any* request no tool fits, including plain questions.
+DECLINE_PREFIX = "None of the available tools can do this."
+
 
 # ---------------- MCP tool schema -> training/eval tool format ----------------
 
@@ -105,6 +109,7 @@ class AgentResult:
     tool_steps: list[ToolStep] = field(default_factory=list)
     raw_outputs: list[str] = field(default_factory=list)
     messages: list[dict[str, Any]] = field(default_factory=list)  # pass back as `history` to continue
+    declined: str | None = None  # the model's "no tool fits" reply, when direct_fallback replaced it
 
 
 def _result_text(result: Any) -> str:
@@ -125,8 +130,13 @@ async def list_prompt_tools(client: Client) -> tuple[list[dict[str, Any]], set[s
 
 
 async def run_agent(client: Client, backend: Backend, query: str, *, max_steps: int = 6,
-                    history: list[dict[str, Any]] | None = None) -> AgentResult:
-    """Answer `query` using the tools of the connected MCP server. One step = one model turn."""
+                    history: list[dict[str, Any]] | None = None, direct_fallback: bool = False) -> AgentResult:
+    """Answer `query` using the tools of the connected MCP server. One step = one model turn.
+
+    direct_fallback: when the model declines because no tool fits (DECLINE_PREFIX), ask it once
+    more with no tools in the prompt, so a plain question still gets an answer. The decline is
+    kept in `AgentResult.declined`. Off by default, so the loop shows the model's real behaviour.
+    """
     tools, names = await list_prompt_tools(client)
     messages = [*(history or []), {"role": "user", "content": query}]
     res = AgentResult(answer=None, stop_reason="max_steps", messages=messages)
@@ -141,6 +151,12 @@ async def run_agent(client: Client, backend: Backend, query: str, *, max_steps: 
         if not parsed.calls:
             res.answer = parsed.text if not parsed.errors else raw.strip()
             res.stop_reason = "invalid_tool_call" if parsed.errors else "answer"
+            if direct_fallback and not parsed.errors and res.answer.startswith(DECLINE_PREFIX):
+                res.declined = res.answer
+                plain = await anyio.to_thread.run_sync(
+                    backend.generate, render_prompt(messages, [], no_think=True))
+                res.raw_outputs.append(plain)
+                res.answer = parse_model_output(plain).text
             messages.append({"role": "assistant", "content": res.answer})
             return res
         if parsed.calls == prev_calls:  # the v1 failure mode: same call again instead of answering

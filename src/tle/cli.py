@@ -247,6 +247,8 @@ def mcp_ask(
     server_cmd: str | None = typer.Option(
         None, help="Launch this MCP server over stdio instead of the built-in one, e.g. 'npx -y some-mcp'"),
     max_steps: int = typer.Option(6),
+    direct_fallback: bool = typer.Option(
+        False, help="If the model declines because no tool fits, ask it again without tools"),
 ) -> None:
     """Let the model answer QUERY using an MCP server's tools; prints every tool call and result."""
     import shlex
@@ -265,10 +267,12 @@ def mcp_ask(
         server = StdioServerParameters(command=cmd[0], args=cmd[1:])
     else:
         server = StdioServerParameters(command=sys.executable, args=["-m", "tle.mcp_demo.server"])
-    res = ask(server, backend, query, max_steps=max_steps)
+    res = ask(server, backend, query, max_steps=max_steps, direct_fallback=direct_fallback)
     for s in res.tool_steps:
         typer.echo(f"→ {s.name}({json.dumps(s.arguments, ensure_ascii=False)})")
         typer.echo(f"  {'ERROR ' if s.is_error else ''}{s.result}")
+    if res.declined:
+        typer.echo(f"(declined with tools: {res.declined!r}; answered without tools)")
     typer.echo(f"[{res.stop_reason}] {res.answer if res.answer is not None else ''}")
 
 

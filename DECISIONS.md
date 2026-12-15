@@ -23,6 +23,34 @@ Newest first. Each entry: date, what, why.
       is `mcp.server.mcpserver.MCPServer`. Tools raise `ToolError` so the model sees the error
       message; any other exception reaches the client only as a generic "Error executing tool".
 
+35. **GGUF export for the demo, and what the live MCP test showed (2026-12-15).**
+    - Kaggle CPU job `tle-gguf` (private, no GPU quota) ran `scripts/export_gguf.py` with
+      llama.cpp `b13326` (commit 0da2b84). It produced Q4_K_M and Q8_0 files for two models:
+      - tuned_v2: the merged train run `20261209_tuned_013133c_train`, plus the base's
+        config and tokenizer files, as `sync-merged` does (`rope_theta` 1000000 checked).
+      - base: `Qwen/Qwen3-1.7B@70d244c`, the weights the BFCL `base` row used.
+    - The sha256 values are in the manifests in `artifacts/gguf/` (gitignored). The base file
+      is larger because the base checkpoint stores `lm_head.weight` separately and the merged
+      one does not (see check_merged).
+    - These GGUFs are for the demo only. All reported numbers still come from the fp16 BFCL
+      runs.
+    - Local inference: the prebuilt llama-cpp-python 0.3.38 CPU wheel crashes on this laptop's
+      i9-14900HX with "illegal instruction" (0xc000001d). The official llama.cpp Windows build
+      (`b13304`; `b13326` has no release) picks the CPU kernels at runtime and works. Its
+      `llama-server` is used through `OpenAICompletionsBackend`.
+    - Live MCP test, Q4_K_M, 8 prompts: v2 and base both made correct tool calls on all 6 tool
+      prompts. v2 calls straight away, while base sometimes explains at length first. This is
+      an informal check, not a benchmark.
+    - **Finding:** on plain questions (a poem, who wrote a novel), v2 replies with its training
+      decline template ("None of the available tools can do this. ..."). A system prompt does
+      not change this. Base just answers. BFCL irrelevance only checks that no call is made, so
+      this behaviour is invisible in the reported scores.
+    - The cause is the fixed `negatives.reply_templates` text in the training data. A future
+      data version could use natural direct answers instead.
+    - Demo fix (no retraining): `run_agent(..., direct_fallback=True)`. When the model declines,
+      it is asked again with no tools in the prompt, and it then answers normally. The decline
+      is kept in `AgentResult.declined` and shown in the UI. This is off by default.
+
 ## 2026-12-03: Run order and GPU
 
 14. **Run order changed: base → data/training → tuned → api.** SPEC's Week 1 gate asks for

@@ -220,3 +220,18 @@ def _tools():
         async with Client(build_server()) as c:
             return (await list_prompt_tools(c))[0]
     return anyio.run(go)
+
+
+def test_direct_fallback_on_decline():
+    from tle.config import load_config
+    from tle.mcp_demo.agent import DECLINE_PREFIX
+
+    assert all(t.startswith(DECLINE_PREFIX) for t in load_config("data")["negatives"]["reply_templates"])
+    decline = DECLINE_PREFIX + " The provided functions don't cover this request."
+    res = ask(build_server(), ScriptedBackend([decline]), "Capital of Australia?")
+    assert res.answer == decline and res.declined is None  # default: the model's real behaviour
+    be = ScriptedBackend([decline, "Canberra."])
+    res = ask(build_server(), be, "Capital of Australia?", direct_fallback=True)
+    assert res.answer == "Canberra." and res.declined == decline and res.stop_reason == "answer"
+    assert "<tools>" in be.prompts[0] and "<tools>" not in be.prompts[1]
+    assert be.prompts[1].endswith("Capital of Australia?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n")
