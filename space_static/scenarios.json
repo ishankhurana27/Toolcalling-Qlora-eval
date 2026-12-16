@@ -1,0 +1,21 @@
+{
+  "note": "Fixed before recording. Every scenario is recorded and shown, whatever the outcome. Turns in one scenario share one MCP server (so notes persist), like one browser session in the live app.",
+  "scenarios": [
+    {"id": "unit", "kind": "single tool", "turns": ["How many pounds is 5 kg?"]},
+    {"id": "percent", "kind": "single tool", "turns": ["What is 17.5% of 2400?"]},
+    {"id": "parallel3", "kind": "parallel calls", "turns": ["Convert 10 km to miles, 70 kg to pounds and 30 C to fahrenheit."]},
+    {"id": "parallel_mixed", "kind": "parallel calls", "turns": ["Convert 98.6 F to celsius and also tell me 2^16."]},
+    {"id": "time", "kind": "single tool", "turns": ["What time is it in Tokyo right now?"]},
+    {"id": "dates", "kind": "single tool", "turns": ["How many days are there from 2026-12-15 to 2027-03-01?"]},
+    {"id": "chain", "kind": "chained calls", "turns": ["How many days are left from today until 2027-01-01?"]},
+    {"id": "notes", "kind": "stateful, 3 turns", "turns": [
+      "Save a note titled 'Groceries' that says milk, eggs and bread.",
+      "Save a note titled 'Trip' that says book train tickets to Jaipur.",
+      "Which of my notes mention eggs?"]},
+    {"id": "tool_error", "kind": "tool error", "turns": ["What is 5 divided by 0?"]},
+    {"id": "hinglish", "kind": "Hinglish", "turns": ["5 km kitne miles hote hain?"]},
+    {"id": "plain_fact", "kind": "no tool needed", "turns": ["Who wrote the novel Pride and Prejudice?"]},
+    {"id": "no_tool_fits", "kind": "no tool fits", "turns": ["Book me a flight from Delhi to Mumbai tomorrow."]},
+    {"id": "creative", "kind": "no tool needed", "turns": ["Write a two-line poem about rain."]}
+  ]
+}
