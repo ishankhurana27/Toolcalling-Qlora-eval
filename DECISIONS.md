@@ -4,6 +4,24 @@ Newest first. Each entry: date, what, why.
 
 ## 2026-12-15: MCP demo
 
+37. **The public demo is a free static Space with recorded runs (2026-12-16).** Creating the
+    Docker Space failed with `402 Payment Required`: Hugging Face now needs PRO for Docker and
+    Gradio Spaces, even on free CPU. Only static Spaces are free. The developer chose the static
+    option over paying.
+    - `space_static/scenarios.json` (13 scenarios) was committed (2c3791d) before anything was
+      recorded. Every scenario is recorded and shown, failures included.
+    - `scripts/record_demo.py` runs each scenario through both Q4_K_M GGUFs (llama.cpp `b13304`,
+      CPU) with the live app's settings: temperature 0, max_tokens 384, max_steps 5, and the
+      direct-answer fallback for v2 only, keeping the decline it replaces. It writes
+      `traces.json` with the commit, the GGUF sha256s and the raw model outputs. The page only
+      renders that file.
+    - `observations.json` holds short hand-written notes on single traces (for example: both
+      models fail the "days left from today" question because neither calls `current_time`).
+      They contain no benchmark numbers, and the page hides them if `recorded_at` changes.
+    - The Docker Space source (`space/`) stays as the way to run the demo live on a local machine.
+    - The GGUF repo `ishannnnn/qwen3-1.7b-toolcall-gguf` is uploaded and private; the sha256 of both
+      files on the Hub matches the local manifests.
+
 34. **Added our own MCP server and an MCP client loop for the fine-tuned model (`src/tle/mcp_demo`).**
     This goes beyond SPEC: it is a demo layer, and it does not change any reported number.
     - Server `tle-demo-tools` has 7 offline, deterministic tools: calculator (AST-based, never

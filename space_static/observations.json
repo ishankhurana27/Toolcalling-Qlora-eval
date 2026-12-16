@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-12-16T04:38:10+00:00",
+  "note": "Written by hand after reading these traces. Shown only while traces.json has the same recorded_at, so it cannot go stale silently.",
+  "by_scenario": {
+    "parallel_mixed": "Both make the two calls in one turn. v2's answer leaves out the 37 °C result it got back.",
+    "chain": "Both fail: neither calls current_time to find today's date, so both pick a wrong start date.",
+    "tool_error": "Base answers directly without a tool. v2 calls calculate, gets the error back over MCP and explains it.",
+    "hinglish": "Base asks for an unsupported unit ('mph'), gets an error and works it out by hand. v2 makes one correct call.",
+    "plain_fact": "v2 first declines (no tool fits), then answers when asked again without tools.",
+    "no_tool_fits": "Here v2's decline is the right call; the fallback then asks it again without tools.",
+    "creative": "v2 declines first; after the fallback its poem is one line, not two."
+  }
+}

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool-calling LoRA + MCP demo (recorded)</title>
+<style>
+  :root {
+    --bg: #f7f7f9; --card: #ffffff; --ink: #1d1d24; --muted: #62626e; --line: #e2e2e8;
+    --accent: #4f46e5; --ok: #0f7b4f; --err: #b42318; --warn-bg: #fff7e6; --warn-line: #f0c36d;
+    --code-bg: #f1f1f5; --tag-bg: #eef0ff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121218; --card: #1b1b23; --ink: #e8e8ee; --muted: #a0a0ad; --line: #2e2e3a;
+      --accent: #8b85ff; --ok: #4cc38a; --err: #ff7b72; --warn-bg: #2a2416; --warn-line: #7a6223;
+      --code-bg: #24242e; --tag-bg: #26264a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 1.7rem; margin: 0 0 8px; }
+  h2 { font-size: 1.15rem; margin: 36px 0 12px; }
+  p { margin: 0 0 10px; }
+  a { color: var(--accent); }
+  .lead { color: var(--muted); max-width: 820px; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.86em; }
+  code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+  .badge { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px;
+           font-size: 0.82rem; color: var(--muted); }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; }
+  nav a { text-decoration: none; font-size: 0.82rem; border: 1px solid var(--line); background: var(--card);
+          color: var(--ink); padding: 3px 10px; border-radius: 6px; }
+  nav a:hover { border-color: var(--accent); }
+  .scenario { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px;
+              margin: 18px 0; scroll-margin-top: 12px; }
+  .scenario header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .tag { background: var(--tag-bg); color: var(--accent); font-size: 0.75rem; font-weight: 600;
+         padding: 2px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .obs { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 8px; padding: 7px 11px;
+         font-size: 0.88rem; margin: 8px 0 4px; }
+  .turn { margin-top: 14px; }
+  .query { font-weight: 600; margin-bottom: 8px; }
+  .query::before { content: "User: "; color: var(--muted); font-weight: 500; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  .col { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+  .col h3 { font-size: 0.84rem; margin: 0 0 8px; color: var(--muted); font-weight: 600; }
+  .col.v2 { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .label { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase;
+           letter-spacing: 0.04em; margin: 8px 0 4px; }
+  ol.calls { margin: 0; padding-left: 20px; }
+  ol.calls li { margin: 0 0 6px; overflow-wrap: anywhere; }
+  .result { display: block; color: var(--ok); margin-top: 2px; }
+  .result.error { color: var(--err); }
+  .none { color: var(--muted); font-style: italic; font-size: 0.9rem; }
+  .declined { border-left: 3px solid var(--warn-line); padding: 4px 10px; margin: 6px 0; font-size: 0.88rem;
+              color: var(--muted); }
+  .answer { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .foot { margin-top: 8px; font-size: 0.78rem; color: var(--muted); }
+  details { margin-top: 8px; font-size: 0.82rem; }
+  details pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--code-bg); padding: 8px;
+                border-radius: 6px; margin: 6px 0 0; }
+  table { border-collapse: collapse; width: 100%; background: var(--card); border: 1px solid var(--line);
+          border-radius: 10px; overflow: hidden; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 0.8rem; }
+  dl.meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-size: 0.86rem;
+            background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  dl.meta dt { color: var(--muted); }
+  dl.meta dd { margin: 0; overflow-wrap: anywhere; }
+  #error { color: var(--err); }
+</style>
+</head>
+<body>
+<main>
+  <h1>A 1.7B model that drives real MCP tools</h1>
+  <p class="lead">
+    Base <strong>Qwen3-1.7B</strong> and the same model after a <strong>QLoRA fine-tune for function calling</strong>,
+    side by side. Both connect to our own MCP server, read its tools, decide which to call (or none), call them over
+    MCP and answer from the results.
+  </p>
+  <p class="lead">
+    These are <strong>recorded runs</strong>: the questions were fixed before recording and every run is shown,
+    failures included. This page is a demo, not a benchmark. The measured results (BFCL, with confidence intervals
+    and significance tests) and all code are at
+    <a href="https://github.com/ishankhurana27/Toolcalling-Qlora-eval">github.com/ishankhurana27/Toolcalling-Qlora-eval</a>.
+  </p>
+  <div class="badges" id="badges"></div>
+  <nav id="nav"></nav>
+  <p id="error"></p>
+  <div id="scenarios"></div>
+
+  <h2>Tools on our MCP server (tle-demo-tools)</h2>
+  <p class="lead">Offline and deterministic: no network, no API keys, no file access. Each scenario gets a fresh
+    server per model, so notes saved by one model are never seen by the other.</p>
+  <table id="tools"><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody></tbody></table>
+
+  <h2>How this was recorded</h2>
+  <dl class="meta" id="meta"></dl>
+  <p class="foot">Written by <code>scripts/record_demo.py</code> into <code>traces.json</code>; this page only
+    renders that file. Times are from the recording laptop's CPU and are not comparable to the benchmark latency.</p>
+</main>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Minimal, safe formatting for model answers: escape first, then **bold**, *italic*, `code`.
+const fmt = s => esc(s)
+  .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>")
+  .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>")
+  .replace(/`([^`\n]+)`/g, "<code>$1</code>");
+const STOP = {answer: "", max_steps: "stopped: step limit", repeated_call: "stopped: repeated the same call",
+              invalid_tool_call: "stopped: malformed tool call"};
+
+function renderRun(t, modelKey) {
+  const calls = t.tool_steps.length
+    ? `<div class="label">Tool calls over MCP</div><ol class="calls">${t.tool_steps.map(s =>
+        `<li><code>${esc(s.name)}(${esc(JSON.stringify(s.arguments))})</code>` +
+        `<span class="result mono${s.is_error ? " error" : ""}">${s.is_error ? "✗" : "→"} ${esc(s.result)}</span></li>`
+      ).join("")}</ol>`
+    : `<div class="none">No tool called</div>`;
+  const declined = t.declined
+    ? `<div class="declined">First reply: <em>${esc(t.declined)}</em><br>Asked again without tools (direct-answer fallback).</div>`
+    : "";
+  const answer = t.answer == null ? `<span class="none">(no final answer)</span>` : fmt(t.answer);
+  const stop = STOP[t.stop_reason] ?? t.stop_reason;
+  return `${calls}${declined}<div class="label">Answer</div><div class="answer">${answer}</div>
+    <div class="foot">${t.seconds.toFixed(1)} s${stop ? " · " + esc(stop) : ""}</div>
+    <details><summary>Raw model output (${t.raw_outputs.length} turn${t.raw_outputs.length === 1 ? "" : "s"})</summary>
+      ${t.raw_outputs.map(r => `<pre>${esc(r)}</pre>`).join("")}</details>`;
+}
+
+function render(data, obs) {
+  const m = data.meta;
+  const notes = obs && obs.recorded_at === m.recorded_at ? obs.by_scenario : {};
+  document.getElementById("badges").innerHTML = [
+    `Recorded ${m.recorded_at.slice(0, 10)}`, `${m.settings.quant} GGUF · llama.cpp ${m.runtime.llama_cpp} · CPU`,
+    `temperature ${m.settings.temperature}`, `${data.scenarios.length} scenarios, all shown`,
+  ].map(b => `<span class="badge">${esc(b)}</span>`).join("");
+  document.getElementById("nav").innerHTML = data.scenarios.map(s =>
+    `<a href="#${esc(s.id)}">${esc(s.turns[0].length > 38 ? s.turns[0].slice(0, 36) + "…" : s.turns[0])}</a>`).join("");
+  const labels = Object.fromEntries(Object.entries(m.models).map(([k, v]) => [k, v.label]));
+  document.getElementById("scenarios").innerHTML = data.scenarios.map(s => {
+    const turns = s.turns.map((q, i) => `<div class="turn"><div class="query">${esc(q)}</div><div class="cols">
+      ${["base", "v2"].map(k => `<div class="col ${k}"><h3>${esc(labels[k])}</h3>${renderRun(s.runs[k][i], k)}</div>`).join("")}
+      </div></div>`).join("");
+    const note = notes[s.id] ? `<div class="obs">${esc(notes[s.id])}</div>` : "";
+    return `<section class="scenario" id="${esc(s.id)}"><header><span class="tag">${esc(s.kind)}</span></header>${note}${turns}</section>`;
+  }).join("");
+  document.querySelector("#tools tbody").innerHTML = data.tools.map(t =>
+    `<tr><td><code>${esc(t.name)}</code></td><td>${esc(t.description)}</td></tr>`).join("");
+  const rows = [
+    ["Recorded at (UTC)", m.recorded_at],
+    ["Code", `commit ${m.git.commit}${m.git.dirty ? " (with uncommitted changes)" : ""}`],
+    ...Object.entries(m.models).map(([k, v]) => [v.label, `${v.file} · sha256 ${v.sha256}`]),
+    ["Runtime", `llama.cpp ${m.runtime.llama_cpp}, ${m.runtime.threads} threads, ${m.runtime.machine}`],
+    ["Settings", Object.entries(m.settings).map(([k, v]) => `${k}=${v}`).join(", ")],
+  ];
+  document.getElementById("meta").innerHTML = rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+}
+
+Promise.all([
+  fetch("traces.json").then(r => { if (!r.ok) throw new Error(`traces.json: HTTP ${r.status}`); return r.json(); }),
+  fetch("observations.json").then(r => r.ok ? r.json() : null).catch(() => null),
+]).then(([data, obs]) => render(data, obs))
+  .catch(e => { document.getElementById("error").textContent = `Could not load the recorded runs (${e.message}).`; });
+</script>
+</body>
+</html>

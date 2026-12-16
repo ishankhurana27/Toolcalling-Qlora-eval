@@ -1,0 +1,996 @@
+{
+ "meta": {
+  "recorded_at": "2026-12-16T04:38:10+00:00",
+  "git": {
+   "commit": "2c3791d",
+   "dirty": false
+  },
+  "models": {
+   "base": {
+    "label": "Qwen3-1.7B (base)",
+    "file": "qwen3-1.7b-base-Q4_K_M.gguf",
+    "sha256": "bcf919a1d874a4d966396bdc747ccdd9370147d631b11f96b71ce6f32f35f7f7",
+    "source": "Qwen/Qwen3-1.7B@70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+   },
+   "v2": {
+    "label": "Qwen3-1.7B + LoRA v2 (fine-tuned)",
+    "file": "qwen3-1.7b-tle-v2-Q4_K_M.gguf",
+    "sha256": "b65b62b05611d8e67d7ae8c323f44806105da829375d4964d141f8caaed97a59",
+    "source": "merged 20261209_tuned_013133c_train + base files Qwen/Qwen3-1.7B@70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+   }
+  },
+  "runtime": {
+   "llama_cpp": "b13304",
+   "threads": 8,
+   "machine": "laptop CPU (recording machine)"
+  },
+  "settings": {
+   "temperature": 0,
+   "max_tokens": 384,
+   "max_steps": 5,
+   "context": 4096,
+   "direct_fallback": "v2 only",
+   "quant": "Q4_K_M"
+  },
+  "python": "3.11.7"
+ },
+ "tools": [
+  {
+   "name": "calculate",
+   "description": "Evaluate an arithmetic expression and return the exact numeric result.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "expression": {
+      "description": "Arithmetic expression, e.g. '(12.5 * 4) / 3' or 'sqrt(2) ^ 3'. Supports + - * / // % ^, parentheses, pi, e and sqrt, abs, round, min, max, log, log10, exp, sin, cos, tan.",
+      "title": "Expression",
+      "type": "string"
+     }
+    },
+    "required": [
+     "expression"
+    ],
+    "title": "calculateArguments"
+   }
+  },
+  {
+   "name": "convert_units",
+   "description": "Convert a value between units of length, mass, volume, speed or temperature.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "description": "The amount to convert.",
+      "title": "Value",
+      "type": "number"
+     },
+     "from_unit": {
+      "description": "Unit of the value, e.g. 'km', 'lb', 'F', 'cup', 'mph'.",
+      "title": "From Unit",
+      "type": "string"
+     },
+     "to_unit": {
+      "description": "Unit to convert to, of the same kind (length, mass, volume, speed or temperature).",
+      "title": "To Unit",
+      "type": "string"
+     }
+    },
+    "required": [
+     "value",
+     "from_unit",
+     "to_unit"
+    ],
+    "title": "convert_unitsArguments"
+   }
+  },
+  {
+   "name": "current_time",
+   "description": "Get the current date and time in a time zone.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "timezone": {
+      "description": "IANA time zone name, e.g. 'Asia/Kolkata', 'Europe/London' or 'America/New_York'.",
+      "title": "Timezone",
+      "type": "string"
+     }
+    },
+    "required": [
+     "timezone"
+    ],
+    "title": "current_timeArguments"
+   }
+  },
+  {
+   "name": "days_between",
+   "description": "Count the days from start_date to end_date (negative if end_date is earlier).",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "start_date": {
+      "description": "Start date in YYYY-MM-DD format.",
+      "title": "Start Date",
+      "type": "string"
+     },
+     "end_date": {
+      "description": "End date in YYYY-MM-DD format.",
+      "title": "End Date",
+      "type": "string"
+     }
+    },
+    "required": [
+     "start_date",
+     "end_date"
+    ],
+    "title": "days_betweenArguments"
+   }
+  },
+  {
+   "name": "add_note",
+   "description": "Save a note in this session's notebook.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "description": "Short title of the note.",
+      "title": "Title",
+      "type": "string"
+     },
+     "text": {
+      "description": "Body of the note.",
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "title",
+     "text"
+    ],
+    "title": "add_noteArguments"
+   }
+  },
+  {
+   "name": "list_notes",
+   "description": "List all notes saved in this session's notebook.",
+   "input_schema": {
+    "type": "object",
+    "properties": {},
+    "title": "list_notesArguments"
+   }
+  },
+  {
+   "name": "search_notes",
+   "description": "Find saved notes whose title or body contains the query (case-insensitive).",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "description": "Words to look for in note titles and bodies.",
+      "title": "Query",
+      "type": "string"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "title": "search_notesArguments"
+   }
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "unit",
+   "kind": "single tool",
+   "turns": [
+    "How many pounds is 5 kg?"
+   ],
+   "runs": {
+    "base": [
+     {
+      "query": "How many pounds is 5 kg?",
+      "seconds": 5.63,
+      "answer": "5 kg is approximately 11.023113 pounds.",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [
+       {
+        "name": "convert_units",
+        "arguments": {
+         "value": 5,
+         "from_unit": "kg",
+         "to_unit": "lb"
+        },
+        "result": "{\"value\": 5.0, \"from_unit\": \"kg\", \"to_unit\": \"lb\", \"result\": 11.023113}",
+        "is_error": false
+       }
+      ],
+      "raw_outputs": [
+       "<tool_call>\n{\"name\": \"convert_units\", \"arguments\": {\"value\": 5, \"from_unit\": \"kg\", \"to_unit\": \"lb\"}}\n</tool_call>",
+       "5 kg is approximately 11.023113 pounds."
+      ]
+     }
+    ],
+    "v2": [
+     {
+      "query": "How many pounds is 5 kg?",
+      "seconds": 5.12,
+      "answer": "5 kg is equal to 11.023113 pounds.",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [
+       {
+        "name": "convert_units",
+        "arguments": {
+         "value": 5,
+         "from_unit": "kg",
+         "to_unit": "lb"
+        },
+        "result": "{\"value\": 5.0, \"from_unit\": \"kg\", \"to_unit\": \"lb\", \"result\": 11.023113}",
+        "is_error": false
+       }
+      ],
+      "raw_outputs": [
+       "<tool_call>\n{\"name\": \"convert_units\", \"arguments\": {\"value\": 5, \"from_unit\": \"kg\", \"to_unit\": \"lb\"}}\n</tool_call>",
+       "5 kg is equal to 11.023113 pounds."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "percent",
+   "kind": "single tool",
+   "turns": [
+    "What is 17.5% of 2400?"
+   ],
+   "runs": {
+    "base": [
+     {
+      "query": "What is 17.5% of 2400?",
+      "seconds": 5.98,
+      "answer": "The result of 17.5% of 2400 is $ \\boxed{420.0} $.",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [
+       {
+        "name": "calculate",
+        "arguments": {
+         "expression": "(17.5 / 100) * 2400"
+        },
+        "result": "{\"expression\": \"(17.5 / 100) * 2400\", \"result\": 420.0}",
+        "is_error": false
+       }
+      ],
+      "raw_outputs": [
+       "To find 17.5% of 2400, we can calculate:\n\n$$\n17.5\\% \\text{ of } 2400 = \\frac{17.5}{100} \\times 2400\n$$\n\nLet's compute this.\n<tool_call>\n{\"name\": \"calculate\", \"arguments\": {\"expression\": \"(17.5 / 100) * 2400\"}}\n</tool_call>",
+       "The result of 17.5% of 2400 is $ \\boxed{420.0} $."
+      ]
+     }
+    ],
+    "v2": [
+     {
+      "query": "What is 17.5% of 2400?",
+      "seconds": 2.87,
+      "answer": "The result of 17.5% of 2400 is 420.0.",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [
+       {
+        "name": "calculate",
+        "arguments": {
+         "expression": "17.5 * 2400 / 100"
+        },
+        "result": "{\"expression\": \"17.5 * 2400 / 100\", \"result\": 420.0}",
+        "is_error": false
+       }
+      ],
+      "raw_outputs": [
+       "<tool_call>\n{\"name\": \"calculate\", \"arguments\": {\"expression\": \"17.5 * 2400 / 100\"}}\n</tool_call>",
+       "The result of 17.5% of 2400 is 420.0."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "parallel3",
+   "kind": "parallel calls",
+   "turns": [
+    "Convert 10 km to miles, 70 kg to pounds and 30 C to fahrenheit."
+   ],
+   "runs": {
+    "base": [
+     {
+      "query": "Convert 10 km to miles, 70 kg to pounds and 30 C to fahrenheit.",
+      "seconds": 8.04,
+      "answer": "- 10 km is equal to **6.213712 miles**.\n- 70 kg is equal to **154.323584 pounds**.\n- 30°C is equal to **86.0°F**.",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [
+       {
+        "name": "convert_units",
+        "arguments": {
+         "value": 10,
+         "from_unit": "km",
+         "to_unit": "mi"
+        },
+        "result": "{\"value\": 10.0, \"from_unit\": \"km\", \"to_unit\": \"mi\", \"result\": 6.213712}",
+        "is_error": false
+       },
+       {
+        "name": "convert_units",
+        "arguments": {
+         "value": 70,
+         "from_unit": "kg",
+         "to_unit": "lb"
+        },
+        "result": "{\"value\": 70.0, \"from_unit\": \"kg\", \"to_unit\": \"lb\", \"result\": 154.323584}",
+        "is_error": false
+       },
+       {
+        "name": "convert_units",
+        "arguments": {
+         "value": 30,
+         "from_unit": "C",
+         "to_unit": "F"
+        },
+        "result": "{\"value\": 30.0, \"from_unit\": \"C\", \"to_unit\": \"F\", \"result\": 86.0}",
+        "is_error": false
+       }
+      ],
+      "raw_outputs": [
+       "<tool_call>\n{\"name\": \"convert_units\", \"arguments\": {\"value\": 10, \"from_unit\": \"km\", \"to_unit\": \"mi\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"convert_units\", \"arguments\": {\"value\": 70, \"from_unit\": \"kg\", \"to_unit\": \"lb\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"convert_units\", \"arguments\": {\"value\": 30, \"from_unit\": \"C\", \"to_unit\": \"F\"}}\n</tool_call>",
+       "- 10 km is equal to **6.213712 miles**.\n- 70 kg is equal to **154.323584 pounds**.\n- 30°C is equal to **86.0°F**."
+      ]
+     }
+    ],
+    "v2": [
+     {
+      "query": "Convert 10 km to miles, 70 kg to pounds and 30 C to fahrenheit.",
+      "seconds": 7.64,
+      "answer": "10 km is equal to 6.213712 miles. 70 kg is equal to 154.323584 pounds. 30 degrees Celsius is equal to 86 degrees Fahrenheit.",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [
+       {
+        "name": "convert_units",
+        "arguments": {
+         "value": 10,
+         "from_unit": "km",
+         "to_unit": "mi"
+        },
+        "result": "{\"value\": 10.0, \"from_unit\": \"km\", \"to_unit\": \"mi\", \"result\": 6.213712}",
+        "is_error": false
+       },
+       {
+        "name": "convert_units",
+        "arguments": {
+         "value": 70,
+         "from_unit": "kg",
+         "to_unit": "lb"
+        },
+        "result": "{\"value\": 70.0, \"from_unit\": \"kg\", \"to_unit\": \"lb\", \"result\": 154.323584}",
+        "is_error": false
+       },
+       {
+        "name": "convert_units",
+        "arguments": {
+         "value": 30,
+         "from_unit": "C",
+         "to_unit": "F"
+        },
+        "result": "{\"value\": 30.0, \"from_unit\": \"C\", \"to_unit\": \"F\", \"result\": 86.0}",
+        "is_error": false
+       }
+      ],
+      "raw_outputs": [
+       "<tool_call>\n{\"name\": \"convert_units\", \"arguments\": {\"value\": 10, \"from_unit\": \"km\", \"to_unit\": \"mi\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"convert_units\", \"arguments\": {\"value\": 70, \"from_unit\": \"kg\", \"to_unit\": \"lb\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"convert_units\", \"arguments\": {\"value\": 30, \"from_unit\": \"C\", \"to_unit\": \"F\"}}\n</tool_call>",
+       "10 km is equal to 6.213712 miles. 70 kg is equal to 154.323584 pounds. 30 degrees Celsius is equal to 86 degrees Fahrenheit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "parallel_mixed",
+   "kind": "parallel calls",
+   "turns": [
+    "Convert 98.6 F to celsius and also tell me 2^16."
+   ],
+   "runs": {
+    "base": [
+     {
+      "query": "Convert 98.6 F to celsius and also tell me 2^16.",
+      "seconds": 4.9,
+      "answer": "98.6°F is equal to 37.0°C. Also, $2^{16}$ is equal to 65536.",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [
+       {
+        "name": "convert_units",
+        "arguments": {
+         "value": 98.6,
+         "from_unit": "F",
+         "to_unit": "C"
+        },
+        "result": "{\"value\": 98.6, \"from_unit\": \"F\", \"to_unit\": \"C\", \"result\": 37.0}",
+        "is_error": false
+       },
+       {
+        "name": "calculate",
+        "arguments": {
+         "expression": "2^16"
+        },
+        "result": "{\"expression\": \"2^16\", \"result\": 65536}",
+        "is_error": false
+       }
+      ],
+      "raw_outputs": [
+       "<tool_call>\n{\"name\": \"convert_units\", \"arguments\": {\"value\": 98.6, \"from_unit\": \"F\", \"to_unit\": \"C\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculate\", \"arguments\": {\"expression\": \"2^16\"}}\n</tool_call>",
+       "98.6°F is equal to 37.0°C. Also, $2^{16}$ is equal to 65536."
+      ]
+     }
+    ],
+    "v2": [
+     {
+      "query": "Convert 98.6 F to celsius and also tell me 2^16.",
+      "seconds": 3.99,
+      "answer": "The result of 2^16 is 65536.",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [
+       {
+        "name": "convert_units",
+        "arguments": {
+         "value": 98.6,
+         "from_unit": "F",
+         "to_unit": "C"
+        },
+        "result": "{\"value\": 98.6, \"from_unit\": \"F\", \"to_unit\": \"C\", \"result\": 37.0}",
+        "is_error": false
+       },
+       {
+        "name": "calculate",
+        "arguments": {
+         "expression": "2 ** 16"
+        },
+        "result": "{\"expression\": \"2 ** 16\", \"result\": 65536}",
+        "is_error": false
+       }
+      ],
+      "raw_outputs": [
+       "<tool_call>\n{\"name\": \"convert_units\", \"arguments\": {\"value\": 98.6, \"from_unit\": \"F\", \"to_unit\": \"C\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculate\", \"arguments\": {\"expression\": \"2 ** 16\"}}\n</tool_call>",
+       "The result of 2^16 is 65536."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "time",
+   "kind": "single tool",
+   "turns": [
+    "What time is it in Tokyo right now?"
+   ],
+   "runs": {
+    "base": [
+     {
+      "query": "What time is it in Tokyo right now?",
+      "seconds": 2.72,
+      "answer": "The current time in Tokyo is **2026-12-16T13:37:04** (Wednesday).",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [
+       {
+        "name": "current_time",
+        "arguments": {
+         "timezone": "Asia/Tokyo"
+        },
+        "result": "{\"timezone\": \"Asia/Tokyo\", \"datetime\": \"2026-12-16T13:37:04+09:00\", \"weekday\": \"Wednesday\"}",
+        "is_error": false
+       }
+      ],
+      "raw_outputs": [
+       "<tool_call>\n{\"name\": \"current_time\", \"arguments\": {\"timezone\": \"Asia/Tokyo\"}}\n</tool_call>",
+       "The current time in Tokyo is **2026-12-16T13:37:04** (Wednesday)."
+      ]
+     }
+    ],
+    "v2": [
+     {
+      "query": "What time is it in Tokyo right now?",
+      "seconds": 2.68,
+      "answer": "It is currently 13:37:06 in Tokyo, Wednesday, 2026-12-16.",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [
+       {
+        "name": "current_time",
+        "arguments": {
+         "timezone": "Asia/Tokyo"
+        },
+        "result": "{\"timezone\": \"Asia/Tokyo\", \"datetime\": \"2026-12-16T13:37:06+09:00\", \"weekday\": \"Wednesday\"}",
+        "is_error": false
+       }
+      ],
+      "raw_outputs": [
+       "<tool_call>\n{\"name\": \"current_time\", \"arguments\": {\"timezone\": \"Asia/Tokyo\"}}\n</tool_call>",
+       "It is currently 13:37:06 in Tokyo, Wednesday, 2026-12-16."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "dates",
+   "kind": "single tool",
+   "turns": [
+    "How many days are there from 2026-12-15 to 2027-03-01?"
+   ],
+   "runs": {
+    "base": [
+     {
+      "query": "How many days are there from 2026-12-15 to 2027-03-01?",
+      "seconds": 3.79,
+      "answer": "There are 76 days from December 15, 2026, to March 1, 2027.",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [
+       {
+        "name": "days_between",
+        "arguments": {
+         "start_date": "2026-12-15",
+         "end_date": "2027-03-01"
+        },
+        "result": "{\"start_date\": \"2026-12-15\", \"end_date\": \"2027-03-01\", \"days\": 76}",
+        "is_error": false
+       }
+      ],
+      "raw_outputs": [
+       "<tool_call>\n{\"name\": \"days_between\", \"arguments\": {\"start_date\": \"2026-12-15\", \"end_date\": \"2027-03-01\"}}\n</tool_call>",
+       "There are 76 days from December 15, 2026, to March 1, 2027."
+      ]
+     }
+    ],
+    "v2": [
+     {
+      "query": "How many days are there from 2026-12-15 to 2027-03-01?",
+      "seconds": 3.99,
+      "answer": "There are 76 days from 2026-12-15 to 2027-03-01.",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [
+       {
+        "name": "days_between",
+        "arguments": {
+         "start_date": "2026-12-15",
+         "end_date": "2027-03-01"
+        },
+        "result": "{\"start_date\": \"2026-12-15\", \"end_date\": \"2027-03-01\", \"days\": 76}",
+        "is_error": false
+       }
+      ],
+      "raw_outputs": [
+       "<tool_call>\n{\"name\": \"days_between\", \"arguments\": {\"start_date\": \"2026-12-15\", \"end_date\": \"2027-03-01\"}}\n</tool_call>",
+       "There are 76 days from 2026-12-15 to 2027-03-01."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "chain",
+   "kind": "chained calls",
+   "turns": [
+    "How many days are left from today until 2027-01-01?"
+   ],
+   "runs": {
+    "base": [
+     {
+      "query": "How many days are left from today until 2027-01-01?",
+      "seconds": 3.7,
+      "answer": "There are -1096 days left from today until 2027-01-01.",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [
+       {
+        "name": "days_between",
+        "arguments": {
+         "start_date": "2027-01-01",
+         "end_date": "2024-01-01"
+        },
+        "result": "{\"start_date\": \"2027-01-01\", \"end_date\": \"2024-01-01\", \"days\": -1096}",
+        "is_error": false
+       }
+      ],
+      "raw_outputs": [
+       "<tool_call>\n{\"name\": \"days_between\", \"arguments\": {\"start_date\": \"2027-01-01\", \"end_date\": \"2024-01-01\"}}\n</tool_call>",
+       "There are -1096 days left from today until 2027-01-01."
+      ]
+     }
+    ],
+    "v2": [
+     {
+      "query": "How many days are left from today until 2027-01-01?",
+      "seconds": 3.49,
+      "answer": "1461 days are left from today until 2027-01-01.",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [
+       {
+        "name": "days_between",
+        "arguments": {
+         "start_date": "2023-01-01",
+         "end_date": "2027-01-01"
+        },
+        "result": "{\"start_date\": \"2023-01-01\", \"end_date\": \"2027-01-01\", \"days\": 1461}",
+        "is_error": false
+       }
+      ],
+      "raw_outputs": [
+       "<tool_call>\n{\"name\": \"days_between\", \"arguments\": {\"start_date\": \"2023-01-01\", \"end_date\": \"2027-01-01\"}}\n</tool_call>",
+       "1461 days are left from today until 2027-01-01."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "notes",
+   "kind": "stateful, 3 turns",
+   "turns": [
+    "Save a note titled 'Groceries' that says milk, eggs and bread.",
+    "Save a note titled 'Trip' that says book train tickets to Jaipur.",
+    "Which of my notes mention eggs?"
+   ],
+   "runs": {
+    "base": [
+     {
+      "query": "Save a note titled 'Groceries' that says milk, eggs and bread.",
+      "seconds": 4.38,
+      "answer": "The note titled \"Groceries\" has been successfully saved. Here are the details:\n\n- **Note ID:** 1  \n- **Title:** Groceries  \n- **Text:** milk, eggs and bread  \n\nLet me know if you'd like to add more notes or perform any other actions!",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [
+       {
+        "name": "add_note",
+        "arguments": {
+         "title": "Groceries",
+         "text": "milk, eggs and bread"
+        },
+        "result": "{\"saved\": {\"id\": 1, \"title\": \"Groceries\", \"text\": \"milk, eggs and bread\"}, \"total_notes\": 1}",
+        "is_error": false
+       }
+      ],
+      "raw_outputs": [
+       "<tool_call>\n{\"name\": \"add_note\", \"arguments\": {\"title\": \"Groceries\", \"text\": \"milk, eggs and bread\"}}\n</tool_call>",
+       "The note titled \"Groceries\" has been successfully saved. Here are the details:\n\n- **Note ID:** 1  \n- **Title:** Groceries  \n- **Text:** milk, eggs and bread  \n\nLet me know if you'd like to add more notes or perform any other actions!"
+      ]
+     },
+     {
+      "query": "Save a note titled 'Trip' that says book train tickets to Jaipur.",
+      "seconds": 3.79,
+      "answer": "The note titled \"Trip\" has been saved successfully. Here are the details:\n\n- **ID:** 2\n- **Title:** Trip\n- **Text:** book train tickets to Jaipur\n\nTotal notes saved: 2.",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [
+       {
+        "name": "add_note",
+        "arguments": {
+         "title": "Trip",
+         "text": "book train tickets to Jaipur"
+        },
+        "result": "{\"saved\": {\"id\": 2, \"title\": \"Trip\", \"text\": \"book train tickets to Jaipur\"}, \"total_notes\": 2}",
+        "is_error": false
+       }
+      ],
+      "raw_outputs": [
+       "<tool_call>\n{\"name\": \"add_note\", \"arguments\": {\"title\": \"Trip\", \"text\": \"book train tickets to Jaipur\"}}\n</tool_call>",
+       "The note titled \"Trip\" has been saved successfully. Here are the details:\n\n- **ID:** 2\n- **Title:** Trip\n- **Text:** book train tickets to Jaipur\n\nTotal notes saved: 2."
+      ]
+     },
+     {
+      "query": "Which of my notes mention eggs?",
+      "seconds": 4.69,
+      "answer": "The note titled \"Groceries\" mentions eggs in its text. Here is the note:\n\n**Title:** Groceries  \n**Text:** milk, eggs and bread",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [
+       {
+        "name": "search_notes",
+        "arguments": {
+         "query": "eggs"
+        },
+        "result": "{\"query\": \"eggs\", \"matches\": [{\"id\": 1, \"title\": \"Groceries\", \"text\": \"milk, eggs and bread\"}]}",
+        "is_error": false
+       }
+      ],
+      "raw_outputs": [
+       "To find out which of your notes mention eggs, I will use the `search_notes` function to look for notes containing the word \"eggs\" in their title or body.\n\nLet me call the function to find the notes:\n<tool_call>\n{\"name\": \"search_notes\", \"arguments\": {\"query\": \"eggs\"}}\n</tool_call>",
+       "The note titled \"Groceries\" mentions eggs in its text. Here is the note:\n\n**Title:** Groceries  \n**Text:** milk, eggs and bread"
+      ]
+     }
+    ],
+    "v2": [
+     {
+      "query": "Save a note titled 'Groceries' that says milk, eggs and bread.",
+      "seconds": 3.36,
+      "answer": "The note titled 'Groceries' has been saved successfully. It contains the text: \"milk, eggs and bread\". The total number of notes saved is 1.",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [
+       {
+        "name": "add_note",
+        "arguments": {
+         "title": "Groceries",
+         "text": "milk, eggs and bread"
+        },
+        "result": "{\"saved\": {\"id\": 1, \"title\": \"Groceries\", \"text\": \"milk, eggs and bread\"}, \"total_notes\": 1}",
+        "is_error": false
+       }
+      ],
+      "raw_outputs": [
+       "<tool_call>\n{\"name\": \"add_note\", \"arguments\": {\"title\": \"Groceries\", \"text\": \"milk, eggs and bread\"}}\n</tool_call>",
+       "The note titled 'Groceries' has been saved successfully. It contains the text: \"milk, eggs and bread\". The total number of notes saved is 1."
+      ]
+     },
+     {
+      "query": "Save a note titled 'Trip' that says book train tickets to Jaipur.",
+      "seconds": 3.23,
+      "answer": "The note titled 'Trip' has been saved successfully. It contains the text: \"book train tickets to Jaipur\". The total number of notes saved is now 2.",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [
+       {
+        "name": "add_note",
+        "arguments": {
+         "title": "Trip",
+         "text": "book train tickets to Jaipur"
+        },
+        "result": "{\"saved\": {\"id\": 2, \"title\": \"Trip\", \"text\": \"book train tickets to Jaipur\"}, \"total_notes\": 2}",
+        "is_error": false
+       }
+      ],
+      "raw_outputs": [
+       "<tool_call>\n{\"name\": \"add_note\", \"arguments\": {\"title\": \"Trip\", \"text\": \"book train tickets to Jaipur\"}}\n</tool_call>",
+       "The note titled 'Trip' has been saved successfully. It contains the text: \"book train tickets to Jaipur\". The total number of notes saved is now 2."
+      ]
+     },
+     {
+      "query": "Which of my notes mention eggs?",
+      "seconds": 2.36,
+      "answer": "The note titled \"Groceries\" mentions eggs. The text of the note is \"milk, eggs and bread\".",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [
+       {
+        "name": "search_notes",
+        "arguments": {
+         "query": "eggs"
+        },
+        "result": "{\"query\": \"eggs\", \"matches\": [{\"id\": 1, \"title\": \"Groceries\", \"text\": \"milk, eggs and bread\"}]}",
+        "is_error": false
+       }
+      ],
+      "raw_outputs": [
+       "<tool_call>\n{\"name\": \"search_notes\", \"arguments\": {\"query\": \"eggs\"}}\n</tool_call>",
+       "The note titled \"Groceries\" mentions eggs. The text of the note is \"milk, eggs and bread\"."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "tool_error",
+   "kind": "tool error",
+   "turns": [
+    "What is 5 divided by 0?"
+   ],
+   "runs": {
+    "base": [
+     {
+      "query": "What is 5 divided by 0?",
+      "seconds": 1.08,
+      "answer": "The expression `5 divided by 0` is undefined in mathematics, as division by zero is not allowed.",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [],
+      "raw_outputs": [
+       "The expression `5 divided by 0` is undefined in mathematics, as division by zero is not allowed."
+      ]
+     }
+    ],
+    "v2": [
+     {
+      "query": "What is 5 divided by 0?",
+      "seconds": 2.15,
+      "answer": "The operation \"5 divided by 0\" results in an error because division by zero is undefined.",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [
+       {
+        "name": "calculate",
+        "arguments": {
+         "expression": "5 / 0"
+        },
+        "result": "Error executing tool calculate: division by zero",
+        "is_error": true
+       }
+      ],
+      "raw_outputs": [
+       "<tool_call>\n{\"name\": \"calculate\", \"arguments\": {\"expression\": \"5 / 0\"}}\n</tool_call>",
+       "The operation \"5 divided by 0\" results in an error because division by zero is undefined."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "hinglish",
+   "kind": "Hinglish",
+   "turns": [
+    "5 km kitne miles hote hain?"
+   ],
+   "runs": {
+    "base": [
+     {
+      "query": "5 km kitne miles hote hain?",
+      "seconds": 6.26,
+      "answer": "The conversion from kilometers to miles is not directly supported by the `convert_units` function. However, we can calculate it manually.\n\n1. **1 kilometer is approximately 0.621371 miles.**\n2. **5 kilometers is approximately:**\n   $$\n   5 \\times 0.621371 = 3.106855 \\text{ miles}\n   $$\n\nSo, 5 kilometers is approximately **3.11 miles**.",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [
+       {
+        "name": "convert_units",
+        "arguments": {
+         "value": 5,
+         "from_unit": "km",
+         "to_unit": "mph"
+        },
+        "result": "Error executing tool convert_units: cannot convert 'km' (length) to 'mph' (speed)",
+        "is_error": true
+       }
+      ],
+      "raw_outputs": [
+       "<tool_call>\n{\"name\": \"convert_units\", \"arguments\": {\"value\": 5, \"from_unit\": \"km\", \"to_unit\": \"mph\"}}\n</tool_call>",
+       "The conversion from kilometers to miles is not directly supported by the `convert_units` function. However, we can calculate it manually.\n\n1. **1 kilometer is approximately 0.621371 miles.**\n2. **5 kilometers is approximately:**\n   $$\n   5 \\times 0.621371 = 3.106855 \\text{ miles}\n   $$\n\nSo, 5 kilometers is approximately **3.11 miles**."
+      ]
+     }
+    ],
+    "v2": [
+     {
+      "query": "5 km kitne miles hote hain?",
+      "seconds": 2.68,
+      "answer": "5 km equal to approximately 3.106856 miles.",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [
+       {
+        "name": "convert_units",
+        "arguments": {
+         "value": 5,
+         "from_unit": "km",
+         "to_unit": "miles"
+        },
+        "result": "{\"value\": 5.0, \"from_unit\": \"km\", \"to_unit\": \"miles\", \"result\": 3.106856}",
+        "is_error": false
+       }
+      ],
+      "raw_outputs": [
+       "<tool_call>\n{\"name\": \"convert_units\", \"arguments\": {\"value\": 5, \"from_unit\": \"km\", \"to_unit\": \"miles\"}}\n</tool_call>",
+       "5 km equal to approximately 3.106856 miles."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "plain_fact",
+   "kind": "no tool needed",
+   "turns": [
+    "Who wrote the novel Pride and Prejudice?"
+   ],
+   "runs": {
+    "base": [
+     {
+      "query": "Who wrote the novel Pride and Prejudice?",
+      "seconds": 0.88,
+      "answer": "The novel *Pride and Prejudice* was written by Jane Austen.",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [],
+      "raw_outputs": [
+       "The novel *Pride and Prejudice* was written by Jane Austen."
+      ]
+     }
+    ],
+    "v2": [
+     {
+      "query": "Who wrote the novel Pride and Prejudice?",
+      "seconds": 4.09,
+      "answer": "The novel *Pride and Prejudice* was written by **Jane Austen**, a prominent English novelist of the 19th century. Published in 1813, it is considered one of the most celebrated works of English literature. Austen is known for her sharp wit, intricate plots, and exploration of social class, marriage, and gender roles in her novels.",
+      "stop_reason": "answer",
+      "declined": "None of the available tools can do this. The provided functions don't cover this request.",
+      "tool_steps": [],
+      "raw_outputs": [
+       "None of the available tools can do this. The provided functions don't cover this request.",
+       "The novel *Pride and Prejudice* was written by **Jane Austen**, a prominent English novelist of the 19th century. Published in 1813, it is considered one of the most celebrated works of English literature. Austen is known for her sharp wit, intricate plots, and exploration of social class, marriage, and gender roles in her novels."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "no_tool_fits",
+   "kind": "no tool fits",
+   "turns": [
+    "Book me a flight from Delhi to Mumbai tomorrow."
+   ],
+   "runs": {
+    "base": [
+     {
+      "query": "Book me a flight from Delhi to Mumbai tomorrow.",
+      "seconds": 2.08,
+      "answer": "I cannot book a flight as I don't have access to real-time booking systems or external services. However, I can help you find flight information or suggest ways to book flights. Let me know how I can assist you!",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [],
+      "raw_outputs": [
+       "I cannot book a flight as I don't have access to real-time booking systems or external services. However, I can help you find flight information or suggest ways to book flights. Let me know how I can assist you!"
+      ]
+     }
+    ],
+    "v2": [
+     {
+      "query": "Book me a flight from Delhi to Mumbai tomorrow.",
+      "seconds": 3.47,
+      "answer": "I'm sorry, but I can't book flights for you directly. However, I can provide you with information about flight options from Delhi to Mumbai. You can check flight schedules on websites like Expedia, Kayak, or Skyscanner. Alternatively, you can contact a travel agency or airline directly for assistance.",
+      "stop_reason": "answer",
+      "declined": "None of the available tools can do this. The provided functions don't cover this request.",
+      "tool_steps": [],
+      "raw_outputs": [
+       "None of the available tools can do this. The provided functions don't cover this request.",
+       "I'm sorry, but I can't book flights for you directly. However, I can provide you with information about flight options from Delhi to Mumbai. You can check flight schedules on websites like Expedia, Kayak, or Skyscanner. Alternatively, you can contact a travel agency or airline directly for assistance."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "creative",
+   "kind": "no tool needed",
+   "turns": [
+    "Write a two-line poem about rain."
+   ],
+   "runs": {
+    "base": [
+     {
+      "query": "Write a two-line poem about rain.",
+      "seconds": 1.08,
+      "answer": "Certainly! Here's a two-line poem about rain:\n\nRain falls gently,  \nNature whispers its song.",
+      "stop_reason": "answer",
+      "declined": null,
+      "tool_steps": [],
+      "raw_outputs": [
+       "Certainly! Here's a two-line poem about rain:\n\nRain falls gently,  \nNature whispers its song."
+      ]
+     }
+    ],
+    "v2": [
+     {
+      "query": "Write a two-line poem about rain.",
+      "seconds": 1.43,
+      "answer": "Rain falls gently, a soothing melody on the breeze.",
+      "stop_reason": "answer",
+      "declined": "None of the available tools can do this. The provided functions don't cover this request.",
+      "tool_steps": [],
+      "raw_outputs": [
+       "None of the available tools can do this. The provided functions don't cover this request.",
+       "Rain falls gently, a soothing melody on the breeze."
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

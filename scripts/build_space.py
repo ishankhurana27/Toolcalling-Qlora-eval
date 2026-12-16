@@ -2,7 +2,8 @@
 
     python scripts/build_space.py                      # -> build/space-bundle (run it locally from there)
     python scripts/build_space.py --push-models --yes  # upload artifacts/gguf/gguf/*Q4_K_M* + card (private)
-    python scripts/build_space.py --push-space --yes   # create/update the private Space
+    python scripts/build_space.py --push-space --yes   # live Docker Space (needs HF PRO since 2026-12)
+    python scripts/build_space.py --push-static --yes  # free static Space: space_static/ (recorded runs)
 
 Uploads use HF_WRITE_TOKEN; the Space gets the read-only HF_TOKEN as a secret so it can fetch
 the private model repo. Repos are created private; making them public is done by hand on the Hub.
@@ -20,6 +21,8 @@ BUNDLE = ROOT / "build" / "space-bundle"
 # The demo needs only these modules (no torch, BFCL or pandas).
 TLE_FILES = ["__init__.py", "data/__init__.py", "data/chat_format.py", "data/normalize.py",
              "mcp_demo/__init__.py", "mcp_demo/agent.py", "mcp_demo/backends.py", "mcp_demo/server.py"]
+STATIC_DIR = ROOT / "space_static"
+STATIC_FILES = ["README.md", "index.html", "traces.json", "observations.json", "scenarios.json"]
 GGUF_DIR = ROOT / "artifacts" / "gguf" / "gguf"
 GGUF_FILES = ["qwen3-1.7b-tle-v2-Q4_K_M.gguf", "qwen3-1.7b-base-Q4_K_M.gguf",
               "qwen3-1.7b-tle-v2.manifest.json", "qwen3-1.7b-base.manifest.json"]
@@ -44,12 +47,13 @@ def main() -> None:
     ap.add_argument("--space", default="toolcall-mcp-demo")
     ap.add_argument("--push-models", action="store_true")
     ap.add_argument("--push-space", action="store_true")
+    ap.add_argument("--push-static", action="store_true")
     ap.add_argument("--yes", action="store_true", help="confirm uploads")
     a = ap.parse_args()
 
     bundle = build()
     print(f"bundle: {bundle}")
-    if not (a.push_models or a.push_space):
+    if not (a.push_models or a.push_space or a.push_static):
         return
     if not a.yes:
         raise SystemExit("uploads are outward-facing: re-run with --yes")
@@ -73,6 +77,11 @@ def main() -> None:
         api.add_space_secret(space_id, "HF_TOKEN", os.environ["HF_TOKEN"])  # read-only token
         api.upload_folder(folder_path=str(bundle), repo_id=space_id, repo_type="space",
                           commit_message="Deploy demo bundle")
+        print(f"https://huggingface.co/spaces/{space_id}")
+    if a.push_static:
+        api.create_repo(space_id, repo_type="space", space_sdk="static", private=True, exist_ok=True)
+        api.upload_folder(folder_path=str(STATIC_DIR), repo_id=space_id, repo_type="space",
+                          allow_patterns=STATIC_FILES, commit_message="Deploy recorded demo")
         print(f"https://huggingface.co/spaces/{space_id}")
 
 
