@@ -7,7 +7,7 @@ sdk: static
 app_file: index.html
 pinned: false
 license: apache-2.0
-short_description: Recorded runs of a 1.7B tool-calling fine-tune driving MCP tools
+short_description: Recorded runs of a tool-calling LoRA driving MCP tools
 ---
 
 # Tool-calling LoRA + MCP demo (recorded)
