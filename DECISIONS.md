@@ -4,6 +4,12 @@ Newest first. Each entry: date, what, why.
 
 ## 2026-12-15: MCP demo
 
+38. **The GGUF repo and the static demo Space are public (2026-12-18), at the developer's request.**
+    Before switching, I checked that the model card's licenses and attribution are in place and
+    that the GitHub link it uses resolves. Afterwards, both repos read as public without a token,
+    and the Space serves `index.html` and `traces.json` without one. Since the GGUF repo is now
+    public, the live Docker app (`space/`) no longer needs `HF_TOKEN` to download the models.
+
 37. **The public demo is a free static Space with recorded runs (2026-12-16).** Creating the
     Docker Space failed with `402 Payment Required`: Hugging Face now needs PRO for Docker and
     Gradio Spaces, even on free CPU. Only static Spaces are free. The developer chose the static
