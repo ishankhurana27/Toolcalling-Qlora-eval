@@ -13,6 +13,18 @@ compares against the API model, but the API run comes last in this project, so t
 applied the switch before any full run. All reported `base` and `tuned` numbers are Qwen3-1.7B.
 See [DECISIONS.md](DECISIONS.md), entry 24.
 
+## Demo
+
+- **[Recorded demo (Hugging Face Space)](https://huggingface.co/spaces/ishannnnn/toolcall-mcp-demo):**
+  base and fine-tuned (`tuned_v2`) side by side, both driving our own MCP server
+  ([`src/tle/mcp_demo`](src/tle/mcp_demo)). The 13 scenarios were fixed before recording, and
+  every run is shown, failures included. This page is a demo, not a benchmark.
+- **[4-bit GGUF files](https://huggingface.co/ishannnnn/qwen3-1.7b-toolcall-gguf)** for both
+  models, for llama.cpp on CPU.
+- **Run it live on your own machine:** the Docker app is in [`space/`](space). Or run
+  `python -m tle mcp-ask "How many pounds is 5 kg?" --base-url http://127.0.0.1:8081/v1`
+  against a running `llama-server`.
+
 ## Headline
 
 <!-- HEADLINE:START -->

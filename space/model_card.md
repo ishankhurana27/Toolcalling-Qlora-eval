@@ -12,6 +12,9 @@ datasets: [Salesforce/xlam-function-calling-60k, Team-ACE/ToolACE]
 fine-tunes Qwen3-1.7B with QLoRA for function calling and measures it on BFCL against the base
 model. Results, confidence intervals and the full recipe are in the repo.
 
+**Demo:** [recorded side-by-side runs](https://huggingface.co/spaces/ishannnnn/toolcall-mcp-demo)
+of both files driving an MCP server.
+
 | File | What it is |
 | --- | --- |
 | `qwen3-1.7b-tle-v2-Q4_K_M.gguf` | Fine-tuned model (tuned_v2): LoRA merged into fp16, then quantized |
