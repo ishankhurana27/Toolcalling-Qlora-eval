@@ -48,11 +48,33 @@ def decontam() -> None:
     pool = read_jsonl(repo_path(cfg["paths"]["interim"]) / "pool.jsonl")
     index = build_bfcl_index(B.bfcl_data_dir())
     kept, summary = decontaminate(pool, index, cfg["decontamination"], seed=cfg["seed"])
+    mt_cfg = cfg["decontamination"].get("mcp_transfer")
+    if mt_cfg:  # v3: keep the MCP transfer test out of training (DECISIONS.md 41)
+        from tle.data.decontaminate import remove_transfer_overlap
+        from tle.mcp_demo.transfer import load_tasks
+
+        _, tasks = load_tasks(repo_path(mt_cfg["tasks_file"]))
+        kept, mt = remove_transfer_overlap(kept, [q for t in tasks for q in t.turns],
+                                           float(mt_cfg["token_sort_ratio_threshold"]))
+        summary["mcp_transfer"] = mt
+        summary["removed_by_rule"]["mcp_transfer"] = mt["removed"]
+        summary["rows_kept"] = len(kept)
     summary["bfcl_eval_version"] = B.bfcl_version()
     write_report(summary, repo_path(cfg["paths"]["report"]), B.bfcl_version())
     manifest = finalize(kept, summary)
     typer.echo(json.dumps({"removed": summary["removed_by_rule"], "train": manifest["row_counts"]["train"],
                            "val": manifest["row_counts"]["val"]}, indent=2))
+
+
+@app.command("distill-plain")
+def distill_plain_cmd(
+    limit: int | None = typer.Option(None, help="Only the first N prompts (smoke test)"),
+    concurrency: int = typer.Option(16, help="Parallel requests to vLLM"),
+) -> None:
+    """GPU: answer oasst1 prompts with the base model -> plain_answers.jsonl (tuned_v3 data)."""
+    from tle.data.distill import distill_plain
+
+    typer.echo(json.dumps(distill_plain(limit=limit, concurrency=concurrency), indent=2))
 
 
 # ---------------- train ----------------

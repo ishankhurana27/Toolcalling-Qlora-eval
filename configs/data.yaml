@@ -23,15 +23,25 @@ sources:
     gated: false
     file: data.json
     enabled: true
+  oasst:                   # added for tuned_v3: prompts for the plain_answers slice (DECISIONS.md 41)
+    repo_id: OpenAssistant/oasst1
+    revision: fdf72ae0827c1cda404aff25b6603abec9e3399b   # HF main as of 2026-12-18
+    license: apache-2.0
+    gated: false
+    file: 2023-04-12_oasst_ready.messages.jsonl.gz
+    enabled: true
 
-# tuned_v2 mix (DECISIONS.md 31). v1 (tuned) used xlam_calls 20000, negatives 3000, no hard
-# negatives and no ToolACE; its manifest is data/manifest.json at commit 6ab6a55.
+# tuned_v3 mix (DECISIONS.md 41) = tuned_v2 mix + plain_answers 2000 + toolace_multi 640 -> 720.
+# tuned_v2 (DECISIONS.md 31): its manifest is data/manifest.json at commit 013133c.
+# v1 (tuned) used xlam_calls 20000, negatives 3000, no hard negatives and no ToolACE; its
+# manifest is data/manifest.json at commit 6ab6a55.
 mix:
   xlam_calls: 14000
   negatives: 1500
   hard_negatives: 2500
   toolace_single: 6000      # ToolACE rows with one assistant turn (call or text)
-  toolace_multi: 640        # ToolACE conversations; each assistant turn becomes one training row
+  toolace_multi: 720        # ToolACE conversations; each assistant turn becomes one training row (v2: 640)
+  plain_answers: 2000       # v3: plain questions answered directly while unrelated tools are listed
   multi_turn: 2000          # ignored while apigen_mt.enabled is false
   val: 1000                 # held out proportionally from the slices above; never BFCL
   # Stratify xLAM by number of calls in the answer (1, 2, 3+). Shares are targets; if a
@@ -48,6 +58,15 @@ negatives:
     - "None of the available tools can do this. I can't complete this request with the functions provided."
     - "None of the available tools can do this. None of the given functions are relevant to what you asked."
 
+plain_answers:
+  # First-turn English prompts from oasst1, answered by the base model itself (no tools in its
+  # prompt), then paired with 2-4 unrelated xLAM tools like the easy negatives. Teaches "answer
+  # directly when no tool is needed" instead of the decline template (MCP transfer test,
+  # DECISIONS.md 40). Generated on Kaggle by `python -m tle distill-plain`.
+  prompt_filter: {lang: en, min_chars: 15, max_chars: 400, max_toxicity: 0.3, no_code_fence: true}
+  generator: {model_key: base, temperature: 0.0, max_tokens: 1024}
+  file: data/raw/plain_answers/plain_answers.jsonl
+
 hard_negatives:
   # Skip the row if a kept tool looks like a variant of a removed one (rapidfuzz, 0-100;
   # descriptions compared without BFCL's Python hint). Reply templates come from `negatives`.
@@ -62,6 +81,10 @@ decontamination:
     jaccard_threshold: 0.6
   same_task:
     token_set_ratio_threshold: 70
+  # v3: also drop rows whose user text is close to an MCP transfer test task (DECISIONS.md 41).
+  mcp_transfer:
+    tasks_file: configs/mcp_transfer/tasks.yaml
+    token_sort_ratio_threshold: 80
   report_examples: 10
 
 paths:

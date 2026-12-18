@@ -23,14 +23,15 @@ log = logging.getLogger(__name__)
 
 def vllm_serve_cmd(
     model: str, *, dtype: str, max_model_len: int, port: int, gpu_memory_utilization: float,
-    num_gpus: int,
+    num_gpus: int, revision: str | None = None,
 ) -> list[str]:
     # Same flags as BFCL's base_oss_handler.spin_up_local_server, plus --max-model-len, plus
     # --disable-log-requests (logging only: per-request prompt logs made vllm.log 20 MB on the
     # 576-case dev run, which a full run would push past GitHub's 100 MB file limit).
     # The served model name defaults to `model`, which is exactly what BFCL's handler sends.
+    pin = ["--revision", revision, "--tokenizer-revision", revision] if revision else []
     return [
-        "vllm", "serve", model,
+        "vllm", "serve", model, *pin,
         "--port", str(port),
         "--dtype", dtype,
         "--max-model-len", str(max_model_len),
@@ -61,10 +62,11 @@ def wait_ready(host: str, port: int, timeout_s: float, proc: subprocess.Popen | 
 def vllm_server(
     model: str, *, dtype: str, max_model_len: int, host: str, port: int,
     gpu_memory_utilization: float, num_gpus: int, log_path: Path, timeout_s: float,
+    revision: str | None = None,
 ) -> Iterator[dict]:
     cmd = vllm_serve_cmd(
         model, dtype=dtype, max_model_len=max_model_len, port=port,
-        gpu_memory_utilization=gpu_memory_utilization, num_gpus=num_gpus,
+        gpu_memory_utilization=gpu_memory_utilization, num_gpus=num_gpus, revision=revision,
     )
     log_path.parent.mkdir(parents=True, exist_ok=True)
     log.info("Starting: %s", " ".join(cmd))

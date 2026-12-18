@@ -77,3 +77,6 @@ report:
     tuned_v2:
       label: Qwen3-1.7B + LoRA v2 (tuned_v2)
       color: "#9467bd"
+    tuned_v3:
+      label: Qwen3-1.7B + LoRA v3 (tuned_v3)
+      color: "#17becf"

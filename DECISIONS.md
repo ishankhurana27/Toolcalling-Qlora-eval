@@ -4,6 +4,36 @@ Newest first. Each entry: date, what, why.
 
 ## 2026-12-15: MCP demo
 
+41. **Follow-up run `tuned_v3`: the data mix changes again, nothing else (planned 2026-12-18).**
+    The developer approved a v3 aimed at the failures found by the MCP transfer test (entry 40).
+    LoRA settings, learning rate, epochs and seed stay as in `configs/train.yaml`.
+    - **New slice `plain_answers` (2,000 train rows):**
+      - **Prompts:** first-turn English prompts from `OpenAssistant/oasst1` (Apache-2.0, pinned
+        revision). Filters: 15-400 characters, no code fences, toxicity at most 0.3,
+        deduplicated. 3,376 qualify.
+      - **Replies:** the base model's own answers, generated on a Kaggle T4 by
+        `python -m tle distill-plain`. vLLM at the pinned base revision, no tools in the prompt,
+        thinking off, greedy, max 1,024 tokens. Replies that hit the limit or contain tool or
+        think tags are dropped.
+      - **Training rows:** each prompt gets 2-4 unrelated xLAM tools, chosen like the easy
+        negatives. The model learns to answer directly when the listed tools don't apply.
+      - **Why self-distillation:** the targets keep the base model's own style and knowledge,
+        so v3 isn't taught a teacher model's answers. No API cost.
+    - **Decline replies are unchanged.** The 4,000 xLAM negatives keep the "None of the
+      available tools can do this." templates, where declining is correct. Changing that wording
+      would also slip past the transfer test's decline check, so it stays.
+    - **`toolace_multi` goes from 640 to 720 conversations**, close to all 775 that parse.
+      ToolACE has only 323 steps where a call follows a tool result, so this adds little chaining.
+    - **Not done: synthetic chained-call data.** No licensed source has enough dependent-call
+      examples. Writing templated chains after seeing the transfer test's chained failures
+      would teach to that test, so chaining is expected to stay weak in v3.
+    - **New decontamination rule `mcp_transfer`:** drop a training row if its user text has
+      `token_sort_ratio` ≥ 80 with any transfer-test query. It runs after the BFCL rules. The v2
+      training set already had 0 such rows, so v2 and v3 are on an equal footing for that test.
+    - **Evaluation is the same as v2:** full BFCL plus the multi-turn repeat and latency on
+      Kaggle, a Q4_K_M GGUF, then the unchanged MCP transfer test with base, v2 and v3. Every
+      result is reported, whichever way it goes.
+
 40. **The MCP transfer run is valid and reported as is (2026-12-18, `20261218_mcp_transfer_b944b02`).**
     It completed all 100 tasks on both models, and the numbers in the README come from its
     `summary.json` through `make report`. I read every failed trace for tool, chained, notes and

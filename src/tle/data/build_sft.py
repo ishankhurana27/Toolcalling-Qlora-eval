@@ -114,6 +114,62 @@ def stratified_sample(
     return picked, take
 
 
+def sample_unrelated_tools(
+    query: str, tool_pool: list[dict[str, Any]], lo: int, hi: int, min_len: int, rng: random.Random,
+    stats: Counter, exclude_names: set[str], exclude_row: str | None, stat_prefix: str,
+) -> list[dict[str, Any]] | None:
+    """2-4 tools from other xLAM rows that share no keyword with the query (None if not found)."""
+    q_kw = keywords(query, min_len)
+    k = rng.randint(lo, hi)
+    chosen: list[dict[str, Any]] = []
+    names: set[str] = set()
+    for _ in range(k * 25):
+        if len(chosen) == k:
+            break
+        src = tool_pool[rng.randrange(len(tool_pool))]
+        if src["id"] == exclude_row:
+            continue
+        tool = src["tools"][rng.randrange(len(src["tools"]))]
+        fn = tool["function"]
+        if fn["name"] in names or fn["name"] in exclude_names:
+            continue
+        t_kw = keywords(fn["name"], min_len) | keywords(fn["description"], min_len)
+        if q_kw & t_kw:
+            stats[f"{stat_prefix}_tool_rejected_keyword_overlap"] += 1
+            continue
+        chosen.append(tool)
+        names.add(fn["name"])
+    if len(chosen) < k:
+        stats[f"{stat_prefix}_query_skipped_no_clean_tools"] += 1
+        return None
+    return chosen
+
+
+def build_plain_answers(
+    answers: list[dict[str, Any]], tool_pool: list[dict[str, Any]], n: int, cfg: dict[str, Any],
+    rng: random.Random, stats: Counter,
+) -> list[dict[str, Any]]:
+    """oasst1 prompt + the base model's own answer, with 2-4 unrelated xLAM tools listed (v3)."""
+    lo, hi = cfg["tools_per_example"]
+    min_len = int(cfg["min_keyword_len"])
+    out: list[dict[str, Any]] = []
+    for a in answers:
+        if len(out) >= n:
+            break
+        chosen = sample_unrelated_tools(a["prompt"], tool_pool, lo, hi, min_len, rng, stats, set(), None, "plain")
+        if chosen is None:
+            continue
+        out.append({
+            "id": f"plain-{a['id']}",
+            "source": "oasst1-prompt+base-answer",
+            "slice": "plain_answers",
+            "messages": [{"role": "user", "content": a["prompt"]}, assistant_text_message(a["reply"])],
+            "tools": chosen,
+            "meta": {"n_calls": 0, "prompt_from": a["id"]},
+        })
+    return out
+
+
 def build_negatives(
     candidates: list[dict[str, Any]], tool_pool: list[dict[str, Any]], n: int, cfg: dict[str, Any],
     rng: random.Random, stats: Counter,
@@ -130,29 +186,9 @@ def build_negatives(
         if len(out) >= n:
             break
         query = row["messages"][0]["content"]
-        q_kw = keywords(query, min_len)
         own = {t["function"]["name"] for t in row["tools"]}
-        k = rng.randint(lo, hi)
-        chosen: list[dict[str, Any]] = []
-        names: set[str] = set()
-        for _ in range(k * 25):
-            if len(chosen) == k:
-                break
-            src = tool_pool[rng.randrange(len(tool_pool))]
-            if src["id"] == row["id"]:
-                continue
-            tool = src["tools"][rng.randrange(len(src["tools"]))]
-            fn = tool["function"]
-            if fn["name"] in names or fn["name"] in own:
-                continue
-            t_kw = keywords(fn["name"], min_len) | keywords(fn["description"], min_len)
-            if q_kw & t_kw:
-                stats["neg_tool_rejected_keyword_overlap"] += 1
-                continue
-            chosen.append(tool)
-            names.add(fn["name"])
-        if len(chosen) < k:
-            stats["neg_query_skipped_no_clean_tools"] += 1
+        chosen = sample_unrelated_tools(query, tool_pool, lo, hi, min_len, rng, stats, own, row["id"], "neg")
+        if chosen is None:
             continue
         out.append(
             {
@@ -230,6 +266,8 @@ def slice_targets(cfg: dict[str, Any]) -> dict[str, int]:
     if cfg["sources"].get("toolace", {}).get("enabled"):
         targets["toolace_single"] = int(mix["toolace_single"])
         targets["toolace_multi"] = int(mix["toolace_multi"])
+    if int(mix.get("plain_answers", 0)):
+        targets["plain_answers"] = int(mix["plain_answers"])
     if cfg["sources"]["apigen_mt"].get("enabled"):
         targets["multi_turn"] = int(mix["multi_turn"])
     return targets
@@ -284,6 +322,13 @@ def build_pool() -> dict[str, Any]:
             part = [r for r in trows if r["slice"] == s]
             rng.shuffle(part)
             pool += part[: math.ceil((targets[s] + vals[s]) * over)]
+    if "plain_answers" in targets:
+        pa_path = repo_path(cfg["plain_answers"]["file"])
+        answers = read_jsonl(pa_path)
+        stats["plain_answers_available"] = len(answers)
+        stats["plain_answers_sha256"] = sha256_file(pa_path)  # type: ignore[assignment]
+        n_pa = math.ceil((targets["plain_answers"] + vals["plain_answers"]) * over)
+        pool += build_plain_answers(answers, xrows, n_pa, cfg["negatives"], rng, stats)
     mt_rows: list[dict[str, Any]] = []
     if "multi_turn" in targets:
         msrc = cfg["sources"]["apigen_mt"]

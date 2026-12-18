@@ -207,6 +207,33 @@ def decontaminate(
     return kept, summary
 
 
+def remove_transfer_overlap(
+    rows: list[dict[str, Any]], task_queries: list[str], threshold: float,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Drop rows whose user text is the same as or close to an MCP transfer test query (v3).
+
+    token_sort_ratio compares whole strings (word order ignored), so "convert 5 kg to pounds"
+    style paraphrases go, but rows that merely share a few words stay.
+    """
+    from rapidfuzz import fuzz, process
+
+    targets = [normalize_text(q) for q in task_queries]
+    kept, removed = [], []
+    for row in rows:
+        hit = None
+        for q in user_queries(row):
+            best = process.extractOne(normalize_text(q), targets, scorer=fuzz.token_sort_ratio, score_cutoff=threshold)
+            if best:
+                hit = (q, task_queries[best[2]], best[1])
+                break
+        if hit:
+            removed.append({"train_id": row["id"], "train_query": hit[0], "task_query": hit[1],
+                            "score": round(hit[2] / 100.0, 3)})
+        else:
+            kept.append(row)
+    return kept, {"removed": len(removed), "threshold": threshold, "examples": removed[:20]}
+
+
 def write_report(summary: dict[str, Any], path: Path, bfcl_version: str) -> None:
     c = summary["removed_by_rule"]
     t = summary["thresholds"]
@@ -226,6 +253,12 @@ def write_report(summary: dict[str, Any], path: Path, bfcl_version: str) -> None
         f"| exact | {t['exact']} | {c['exact']} |",
         f"| near_dup | MinHash Jaccard >= {t['jaccard_threshold']} ({t['shingle_words']}-word shingles, {t['minhash_num_perm']} perms) | {c['near_dup']} |",
         f"| same_task | function-name match and token_set_ratio >= {t['same_task_token_set_ratio']:g} | {c['same_task']} |",
+    ]
+    mt = summary.get("mcp_transfer")
+    if mt:
+        lines.append(f"| mcp_transfer | token_sort_ratio >= {mt['threshold']:g} against an MCP transfer test query "
+                     f"(applied after the BFCL rules) | {mt['removed']} |")
+    lines += [
         "",
         f"## {len(summary['removed_examples'])} random removed examples (seed 42)",
         "",
@@ -238,6 +271,10 @@ def write_report(summary: dict[str, Any], path: Path, bfcl_version: str) -> None
             f"- BFCL: {ex['bfcl_question']!r}",
             "",
         ]
+    if mt and mt["examples"]:
+        lines += ["## Rows removed for the MCP transfer test", ""]
+        lines += [f"- {ex['score']}: train {ex['train_query']!r} vs task {ex['task_query']!r}" for ex in mt["examples"]]
+        lines += [""]
     lines += ["## BFCL files scanned", ""] + [f"- `{f}`" for f in summary["bfcl_files_scanned"]] + [""]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines), encoding="utf-8")
