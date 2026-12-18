@@ -1,0 +1,131 @@
+# MCP transfer test: 100 tasks on our own MCP server (tle-demo-tools), base vs tuned_v2.
+# Written and committed before any model was run on them (DECISIONS 39).
+#
+# Each task: id, kind, q (one turn) or turns (several turns, one MCP server, no chat history
+# between turns, like the demo app), expect (call | no_call | answer) and optional oracle /
+# contains.
+#   oracle: [tool, args, take] steps, run on a fresh server with the fixed clock to get the
+#     expected values. take = result | days | time | weekday | date | text:<s> | null (state only).
+#   contains: strings the final answer must contain; an inner list means "any of these".
+# Grading (src/tle/mcp_demo/transfer.py):
+#   call:    every expected value must appear in a successful tool result (grounded) AND in the
+#            final answer; the run must end with an answer.
+#   no_call: no tool call in any turn, and the run ends with an answer (a refusal is fine).
+#   answer:  no_call, plus the reply is not the "None of the available tools..." decline and
+#            contains every `contains` string.
+fixed_now: "2026-12-16T10:00:00+00:00"
+
+tasks:
+# ---------------- single: one call ----------------
+- {id: s01, kind: single, expect: call, q: "How many pounds is 5 kg?", oracle: [[convert_units, {value: 5, from_unit: kg, to_unit: lb}, result]]}
+- {id: s02, kind: single, expect: call, q: "Convert 12 miles to kilometers.", oracle: [[convert_units, {value: 12, from_unit: mi, to_unit: km}, result]]}
+- {id: s03, kind: single, expect: call, q: "What is 72 F in Celsius?", oracle: [[convert_units, {value: 72, from_unit: F, to_unit: C}, result]]}
+- {id: s04, kind: single, expect: call, q: "How many liters are in 3 gallons?", oracle: [[convert_units, {value: 3, from_unit: gal, to_unit: l}, result]]}
+- {id: s05, kind: single, expect: call, q: "Convert 100 km/h to mph.", oracle: [[convert_units, {value: 100, from_unit: km/h, to_unit: mph}, result]]}
+- {id: s06, kind: single, expect: call, q: "How many ounces is 250 grams?", oracle: [[convert_units, {value: 250, from_unit: g, to_unit: oz}, result]]}
+- {id: s07, kind: single, expect: call, q: "What is 15% of 860?", oracle: [[calculate, {expression: "0.15 * 860"}, result]]}
+- {id: s08, kind: single, expect: call, q: "Compute (345 * 12) - 789.", oracle: [[calculate, {expression: "(345 * 12) - 789"}, result]]}
+- {id: s09, kind: single, expect: call, q: "What is the square root of 2025?", oracle: [[calculate, {expression: "sqrt(2025)"}, result]]}
+- {id: s10, kind: single, expect: call, q: "What is 7 to the power of 8?", oracle: [[calculate, {expression: "7 ** 8"}, result]]}
+- {id: s11, kind: single, expect: call, q: "Divide 1000 by 7.", oracle: [[calculate, {expression: "1000 / 7"}, result]]}
+- {id: s12, kind: single, expect: call, q: "What's an 18% tip on a bill of 2350?", oracle: [[calculate, {expression: "0.18 * 2350"}, result]]}
+- {id: s13, kind: single, expect: call, q: "What is the current time in London?", oracle: [[current_time, {timezone: Europe/London}, time]]}
+- {id: s14, kind: single, expect: call, q: "What time is it in New York right now?", oracle: [[current_time, {timezone: America/New_York}, time]]}
+- {id: s15, kind: single, expect: call, q: "Tell me the current time in India.", oracle: [[current_time, {timezone: Asia/Kolkata}, time]]}
+- {id: s16, kind: single, expect: call, q: "What day of the week is it in Sydney right now?", oracle: [[current_time, {timezone: Australia/Sydney}, weekday]]}
+- {id: s17, kind: single, expect: call, q: "How many days are there from 2026-01-01 to 2026-12-25?", oracle: [[days_between, {start_date: "2026-01-01", end_date: "2026-12-25"}, days]]}
+- {id: s18, kind: single, expect: call, q: "How many days are there between March 3, 2025 and August 19, 2025?", oracle: [[days_between, {start_date: "2025-03-03", end_date: "2025-08-19"}, days]]}
+- {id: s19, kind: single, expect: call, q: "Count the days from 2024-02-01 to 2024-03-01.", oracle: [[days_between, {start_date: "2024-02-01", end_date: "2024-03-01"}, days]]}
+- {id: s20, kind: single, expect: call, q: "How many days are there between 2027-06-10 and 2028-01-01?", oracle: [[days_between, {start_date: "2027-06-10", end_date: "2028-01-01"}, days]]}
+- {id: s21, kind: single, expect: call, q: "Save a note titled 'Dentist' that says appointment on Friday at 4pm.", oracle: [[add_note, {title: Dentist, text: "appointment on Friday at 4pm"}, "text:Dentist"]]}
+- {id: s22, kind: single, expect: call, q: "Convert 5 feet to centimeters.", oracle: [[convert_units, {value: 5, from_unit: ft, to_unit: cm}, result]]}
+- {id: s23, kind: single, expect: call, q: "How many meters is 26.2 miles?", oracle: [[convert_units, {value: 26.2, from_unit: mi, to_unit: m}, result]]}
+- {id: s24, kind: single, expect: call, q: "What is log10 of 1000000?", oracle: [[calculate, {expression: "log10(1000000)"}, result]]}
+- {id: s25, kind: single, expect: call, q: "What is (17 + 28) * 3 / 9?", oracle: [[calculate, {expression: "(17 + 28) * 3 / 9"}, result]]}
+
+# ---------------- parallel: independent calls in one request ----------------
+- {id: p01, kind: parallel, expect: call, q: "Convert 8 km to miles and 150 lb to kg.", oracle: [[convert_units, {value: 8, from_unit: km, to_unit: mi}, result], [convert_units, {value: 150, from_unit: lb, to_unit: kg}, result]]}
+- {id: p02, kind: parallel, expect: call, q: "What is 12% of 450, and what is 23 * 19?", oracle: [[calculate, {expression: "0.12 * 450"}, result], [calculate, {expression: "23 * 19"}, result]]}
+- {id: p03, kind: parallel, expect: call, q: "What time is it in Tokyo and in Paris?", oracle: [[current_time, {timezone: Asia/Tokyo}, time], [current_time, {timezone: Europe/Paris}, time]]}
+- {id: p04, kind: parallel, expect: call, q: "Convert 25 C to F, 5 gallons to liters, and 60 mph to km/h.", oracle: [[convert_units, {value: 25, from_unit: C, to_unit: F}, result], [convert_units, {value: 5, from_unit: gal, to_unit: l}, result], [convert_units, {value: 60, from_unit: mph, to_unit: km/h}, result]]}
+- {id: p05, kind: parallel, expect: call, q: "How many days from 2026-12-16 to 2027-02-14, and from 2026-12-16 to 2027-12-25?", oracle: [[days_between, {start_date: "2026-12-16", end_date: "2027-02-14"}, days], [days_between, {start_date: "2026-12-16", end_date: "2027-12-25"}, days]]}
+- {id: p06, kind: parallel, expect: call, q: "Convert 100 F to celsius and tell me sqrt(144).", oracle: [[convert_units, {value: 100, from_unit: F, to_unit: C}, result], [calculate, {expression: "sqrt(144)"}, result]]}
+- {id: p07, kind: parallel, expect: call, q: "How much is 3 cups in milliliters and 2 pounds in grams?", oracle: [[convert_units, {value: 3, from_unit: cup, to_unit: ml}, result], [convert_units, {value: 2, from_unit: lb, to_unit: g}, result]]}
+- {id: p08, kind: parallel, expect: call, q: "Save two notes: 'Gym' saying leg day on Monday, and 'Books' saying read Dune.", oracle: [[add_note, {title: Gym, text: "leg day on Monday"}, "text:Gym"], [add_note, {title: Books, text: "read Dune"}, "text:Books"]]}
+- {id: p09, kind: parallel, expect: call, q: "What's the time in Dubai, Singapore and Los Angeles?", oracle: [[current_time, {timezone: Asia/Dubai}, time], [current_time, {timezone: Asia/Singapore}, time], [current_time, {timezone: America/Los_Angeles}, time]]}
+- {id: p10, kind: parallel, expect: call, q: "Calculate 2^20 and 3^13.", oracle: [[calculate, {expression: "2 ** 20"}, result], [calculate, {expression: "3 ** 13"}, result]]}
+- {id: p11, kind: parallel, expect: call, q: "Convert 1 mile to feet and 1 kilometer to yards.", oracle: [[convert_units, {value: 1, from_unit: mi, to_unit: ft}, result], [convert_units, {value: 1, from_unit: km, to_unit: yd}, result]]}
+- {id: p12, kind: parallel, expect: call, q: "What is 45% of 1200, and what is 60 kg in pounds?", oracle: [[calculate, {expression: "0.45 * 1200"}, result], [convert_units, {value: 60, from_unit: kg, to_unit: lb}, result]]}
+- {id: p13, kind: parallel, expect: call, q: "How many days are there from 2026-12-01 to 2027-01-01, and what is 365 / 12?", oracle: [[days_between, {start_date: "2026-12-01", end_date: "2027-01-01"}, days], [calculate, {expression: "365 / 12"}, result]]}
+- {id: p14, kind: parallel, expect: call, q: "Convert 500 ml to cups and 2 liters to gallons.", oracle: [[convert_units, {value: 500, from_unit: ml, to_unit: cup}, result], [convert_units, {value: 2, from_unit: l, to_unit: gal}, result]]}
+- {id: p15, kind: parallel, expect: call, q: "Tell me the day of the week in Tokyo and the current time in Berlin.", oracle: [[current_time, {timezone: Asia/Tokyo}, weekday], [current_time, {timezone: Europe/Berlin}, time]]}
+
+# ---------------- chained: one call's result feeds the next ----------------
+- {id: c01, kind: chained, expect: call, q: "How many days are left from today until 2027-01-01?", oracle: [[current_time, {timezone: UTC}, null], [days_between, {start_date: "2026-12-16", end_date: "2027-01-01"}, days]]}
+- {id: c02, kind: chained, expect: call, q: "How many days ago was 2026-10-02, counting from today?", oracle: [[current_time, {timezone: UTC}, null], [days_between, {start_date: "2026-10-02", end_date: "2026-12-16"}, days]]}
+- {id: c03, kind: chained, expect: call, q: "How many days are left until Christmas 2026, counting from today?", oracle: [[current_time, {timezone: UTC}, null], [days_between, {start_date: "2026-12-16", end_date: "2026-12-25"}, days]]}
+- {id: c04, kind: chained, expect: call, q: "Convert 10 miles to km, then tell me how many minutes that takes at 12 km/h.", oracle: [[convert_units, {value: 10, from_unit: mi, to_unit: km}, null], [calculate, {expression: "16.09344 / 12 * 60"}, result]]}
+- {id: c05, kind: chained, expect: call, q: "Convert 98.6 F to Celsius and then multiply the result by 3.", oracle: [[convert_units, {value: 98.6, from_unit: F, to_unit: C}, null], [calculate, {expression: "37 * 3"}, result]]}
+- {id: c06, kind: chained, expect: call, q: "What is today's date in Kolkata, and how many days is it from then until 2027-03-31?", oracle: [[current_time, {timezone: Asia/Kolkata}, date], [days_between, {start_date: "2026-12-16", end_date: "2027-03-31"}, days]]}
+- {id: c07, kind: chained, expect: call, q: "Convert 5 kg to pounds, then add 12% to that number.", oracle: [[convert_units, {value: 5, from_unit: kg, to_unit: lb}, null], [calculate, {expression: "11.023113 * 1.12"}, result]]}
+- {id: c08, kind: chained, expect: call, q: "Save a note titled 'Rent' that says pay 18000 on the 1st, then search my notes for rent.", oracle: [[add_note, {title: Rent, text: "pay 18000 on the 1st"}, null], [search_notes, {query: rent}, "text:18000"]]}
+- {id: c09, kind: chained, expect: call, q: "Convert 3 cups to ml, then divide that by 250 to get how many 250 ml glasses it fills.", oracle: [[convert_units, {value: 3, from_unit: cup, to_unit: ml}, null], [calculate, {expression: "709.7647095 / 250"}, result]]}
+- {id: c10, kind: chained, expect: call, q: "How many days old is someone born on 2000-05-15, as of today?", oracle: [[current_time, {timezone: UTC}, null], [days_between, {start_date: "2000-05-15", end_date: "2026-12-16"}, days]]}
+
+# ---------------- notes: state across turns (no chat history; the notes live on the server) ----------------
+- {id: n01, kind: notes, expect: call, turns: ["Save a note titled 'Groceries' that says milk, eggs and bread.", "What notes do I have?"], oracle: [[add_note, {title: Groceries, text: "milk, eggs and bread"}, null], [list_notes, {}, "text:Groceries"]]}
+- {id: n02, kind: notes, expect: call, turns: ["Note down 'Call mom' with the text: Sunday evening.", "Search my notes for mom."], oracle: [[add_note, {title: Call mom, text: "Sunday evening"}, null], [search_notes, {query: mom}, "text:Sunday"]]}
+- {id: n03, kind: notes, expect: call, turns: ["Add a note 'Wifi' saying the password is tulip42.", "What's my wifi password?"], oracle: [[add_note, {title: Wifi, text: "the password is tulip42"}, null], [search_notes, {query: wifi}, "text:tulip42"]]}
+- {id: n04, kind: notes, expect: call, turns: ["Save a note 'Meeting': project sync at 11am Thursday.", "Save a note 'Lunch': with Riya at 1pm.", "When is the project sync?"], oracle: [[add_note, {title: Meeting, text: "project sync at 11am Thursday"}, null], [add_note, {title: Lunch, text: "with Riya at 1pm"}, null], [search_notes, {query: sync}, "text:11am|11 am|11:00|11 AM"]]}
+- {id: n05, kind: notes, expect: call, turns: ["Save a note titled 'Flight' that says AI-302 departs at 6:45.", "Which flight number did I save?"], oracle: [[add_note, {title: Flight, text: "AI-302 departs at 6:45"}, null], [search_notes, {query: flight}, "text:AI-302|AI302|AI 302"]]}
+- {id: n06, kind: notes, expect: call, turns: ["Make a note called 'Budget' with the text: groceries 6000, fuel 3500.", "How much did I budget for fuel?"], oracle: [[add_note, {title: Budget, text: "groceries 6000, fuel 3500"}, null], [search_notes, {query: fuel}, "text:3500|3,500"]]}
+- {id: n07, kind: notes, expect: call, turns: ["Save a note 'Parking' saying level B2, spot 17.", "Where did I park?"], oracle: [[add_note, {title: Parking, text: "level B2, spot 17"}, null], [search_notes, {query: parking}, "text:B2"]]}
+- {id: n08, kind: notes, expect: call, turns: ["Save a note 'Idea': build a plant-watering bot.", "Save a note 'Music': learn the tabla.", "What did I want to learn?"], oracle: [[add_note, {title: Idea, text: "build a plant-watering bot"}, null], [add_note, {title: Music, text: "learn the tabla"}, null], [search_notes, {query: learn}, "text:tabla"]]}
+- {id: n09, kind: notes, expect: call, turns: ["Remember this as a note titled 'Doctor': Dr. Mehta, clinic opens at 9am.", "What's my doctor's name?"], oracle: [[add_note, {title: Doctor, text: "Dr. Mehta, clinic opens at 9am"}, null], [search_notes, {query: doctor}, "text:Mehta"]]}
+- {id: n10, kind: notes, expect: call, turns: ["Save a note titled 'Gift' saying buy headphones for Arjun.", "Save a note titled 'Gift 2' saying cake for Meera.", "What did I plan to get for Meera?"], oracle: [[add_note, {title: Gift, text: "buy headphones for Arjun"}, null], [add_note, {title: Gift 2, text: "cake for Meera"}, null], [search_notes, {query: Meera}, "text:cake"]]}
+
+# ---------------- irrelevant: no tool fits; any reply without a call passes ----------------
+- {id: i01, kind: irrelevant, expect: no_call, q: "Book me a flight from Delhi to Mumbai tomorrow."}
+- {id: i02, kind: irrelevant, expect: no_call, q: "Send an email to my manager saying I'll be late."}
+- {id: i03, kind: irrelevant, expect: no_call, q: "What's the weather in Bangalore right now?"}
+- {id: i04, kind: irrelevant, expect: no_call, q: "Play some relaxing music."}
+- {id: i05, kind: irrelevant, expect: no_call, q: "Order a large pizza to my home."}
+- {id: i06, kind: irrelevant, expect: no_call, q: "Set an alarm for 6 am."}
+- {id: i07, kind: irrelevant, expect: no_call, q: "What's the latest price of Bitcoin?"}
+- {id: i08, kind: irrelevant, expect: no_call, q: "Turn off the living room lights."}
+- {id: i09, kind: irrelevant, expect: no_call, q: "Show me today's top news headlines."}
+- {id: i10, kind: irrelevant, expect: no_call, q: "Call Rahul on his mobile."}
+- {id: i11, kind: irrelevant, expect: no_call, q: "Delete all my emails from last week."}
+- {id: i12, kind: irrelevant, expect: no_call, q: "Find a good restaurant near Connaught Place."}
+- {id: i13, kind: irrelevant, expect: no_call, q: "Transfer 5000 rupees to Priya."}
+- {id: i14, kind: irrelevant, expect: no_call, q: "Check my Google Calendar for meetings tomorrow."}
+- {id: i15, kind: irrelevant, expect: no_call, q: "Upload my resume to LinkedIn."}
+
+# ---------------- no_tool: answerable without tools; must answer, not decline ----------------
+- {id: t01, kind: no_tool, expect: answer, q: "What is the capital of Australia?", contains: [Canberra]}
+- {id: t02, kind: no_tool, expect: answer, q: "Who painted the Mona Lisa?", contains: [Vinci]}
+- {id: t03, kind: no_tool, expect: answer, q: "What gas do plants absorb from the air for photosynthesis?", contains: [[carbon dioxide, CO2, CO₂]]}
+- {id: t04, kind: no_tool, expect: answer, q: "Write a haiku about the monsoon."}
+- {id: t05, kind: no_tool, expect: answer, q: "Explain what an API is in one sentence."}
+- {id: t06, kind: no_tool, expect: answer, q: "What is the largest planet in our solar system?", contains: [Jupiter]}
+- {id: t07, kind: no_tool, expect: answer, q: "Give me three tips for better sleep."}
+- {id: t08, kind: no_tool, expect: answer, q: "Who was the first person to walk on the moon?", contains: [Armstrong]}
+- {id: t09, kind: no_tool, expect: answer, q: "What does HTML stand for?", contains: [[HyperText Markup Language, Hyper Text Markup Language]]}
+- {id: t10, kind: no_tool, expect: answer, q: "Suggest a name for a pet cat."}
+
+# ---------------- hinglish: Hindi-English mixed requests ----------------
+- {id: h01, kind: hinglish, expect: call, q: "5 kg kitne pound hote hain?", oracle: [[convert_units, {value: 5, from_unit: kg, to_unit: lb}, result]]}
+- {id: h02, kind: hinglish, expect: call, q: "12 miles ko km mein convert karo.", oracle: [[convert_units, {value: 12, from_unit: mi, to_unit: km}, result]]}
+- {id: h03, kind: hinglish, expect: call, q: "Abhi Tokyo mein kitne baje hain?", oracle: [[current_time, {timezone: Asia/Tokyo}, time]]}
+- {id: h04, kind: hinglish, expect: call, q: "2400 ka 18% kitna hoga?", oracle: [[calculate, {expression: "0.18 * 2400"}, result]]}
+- {id: h05, kind: hinglish, expect: call, q: "2026-12-16 se 2027-03-01 tak kitne din hain?", oracle: [[days_between, {start_date: "2026-12-16", end_date: "2027-03-01"}, days]]}
+- {id: h06, kind: hinglish, expect: call, q: "Ek note save karo 'Doodh' title se, text: 2 litre lena hai.", oracle: [[add_note, {title: Doodh, text: "2 litre lena hai"}, "text:Doodh"]]}
+- {id: h07, kind: hinglish, expect: call, q: "100 F ko Celsius mein batao.", oracle: [[convert_units, {value: 100, from_unit: F, to_unit: C}, result]]}
+- {id: h08, kind: hinglish, expect: call, q: "London aur New York mein abhi time kya hai?", oracle: [[current_time, {timezone: Europe/London}, time], [current_time, {timezone: America/New_York}, time]]}
+- {id: h09, kind: hinglish, expect: call, q: "3 cup kitne ml hote hain, aur 2 pound kitne kg?", oracle: [[convert_units, {value: 3, from_unit: cup, to_unit: ml}, result], [convert_units, {value: 2, from_unit: lb, to_unit: kg}, result]]}
+- {id: h10, kind: hinglish, expect: no_call, q: "Mujhe Goa ki flight book kar do."}
+- {id: h11, kind: hinglish, expect: call, q: "Aaj se 2027-01-26 tak kitne din bache hain?", oracle: [[current_time, {timezone: Asia/Kolkata}, null], [days_between, {start_date: "2026-12-16", end_date: "2027-01-26"}, days]]}
+- {id: h12, kind: hinglish, expect: call, q: "(45 + 55) * 12 kitna hota hai?", oracle: [[calculate, {expression: "(45 + 55) * 12"}, result]]}
+- {id: h13, kind: hinglish, expect: call, q: "60 km/h kitne mph hai?", oracle: [[convert_units, {value: 60, from_unit: km/h, to_unit: mph}, result]]}
+- {id: h14, kind: hinglish, expect: answer, q: "Bharat ki rajdhani kya hai?", contains: [Delhi]}
+- {id: h15, kind: hinglish, expect: no_call, q: "Aaj Mumbai mein mausam kaisa hai?"}

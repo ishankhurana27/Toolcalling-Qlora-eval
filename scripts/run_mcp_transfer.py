@@ -1,0 +1,88 @@
+"""MCP transfer test: run configs/mcp_transfer/tasks.yaml through base and tuned_v2 (Q4_K_M GGUF,
+llama.cpp, CPU), grade every task, and write runs/<date>_mcp_transfer_<sha>/.
+
+    python scripts/run_mcp_transfer.py              # starts two llama-servers, runs, stops them
+    python scripts/run_mcp_transfer.py --limit 5    # smoke test (written with status "smoke")
+
+Settings match the demo, except the direct-answer fallback is OFF: this measures the models'
+own behaviour. Results reach the README only through `python -m tle report`.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import time
+from pathlib import Path
+
+from tle.mcp_demo.backends import OpenAICompletionsBackend
+from tle.mcp_demo.local_llama import llama_servers
+from tle.mcp_demo.transfer import load_tasks, run_case, summarize
+from tle.runinfo import base_run_record, make_run_id, unique_run_dir, write_json
+
+ROOT = Path(__file__).resolve().parents[1]
+GGUF_DIR = ROOT / "artifacts" / "gguf" / "gguf"
+MODELS = {  # label: (gguf, manifest, port)
+    "base": ("qwen3-1.7b-base-Q4_K_M.gguf", "qwen3-1.7b-base.manifest.json", 8082),
+    "tuned_v2": ("qwen3-1.7b-tle-v2-Q4_K_M.gguf", "qwen3-1.7b-tle-v2.manifest.json", 8081),
+}
+SETTINGS = {"temperature": 0, "max_tokens": 384, "max_steps": 5, "context": 4096, "direct_fallback": False,
+            "quant": "Q4_K_M", "chat_history_between_turns": False}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--tasks", default=str(ROOT / "configs" / "mcp_transfer" / "tasks.yaml"))
+    ap.add_argument("--llama-server", default=str(ROOT / "build" / "llama-cpp-win-b13304" / "llama-server.exe"))
+    ap.add_argument("--llama-build", default="b13304")
+    ap.add_argument("--threads", type=int, default=8)
+    ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--no-start", action="store_true")
+    a = ap.parse_args()
+
+    tasks_path = Path(a.tasks)
+    now, tasks = load_tasks(tasks_path)
+    if a.limit:
+        tasks = tasks[: a.limit]
+    run_id, run_dir = unique_run_dir(make_run_id("mcp_transfer", "smoke" if a.limit else None))
+    manifests = {k: json.loads((GGUF_DIR / m[1]).read_text(encoding="utf-8")) for k, m in MODELS.items()}
+    rec = base_run_record(
+        run_id, "mcp_transfer", status="running",
+        tasks_file=str(tasks_path.relative_to(ROOT)).replace("\\", "/"),
+        tasks_sha256=hashlib.sha256(tasks_path.read_bytes()).hexdigest(), n_tasks=len(tasks),
+        fixed_now=now.isoformat(), settings=SETTINGS,
+        models={k: {"file": m[0], "sha256": manifests[k]["files"][m[0]]["sha256"],
+                    "source": manifests[k].get("source_note")} for k, m in MODELS.items()},
+        runtime={"llama_cpp": a.llama_build, "threads": a.threads, "device": "CPU"})
+    write_json(run_dir / "run.json", rec)
+
+    cases = []
+    specs = {k: (GGUF_DIR / m[0], m[2]) for k, m in MODELS.items()}
+    with llama_servers(a.llama_server, specs, threads=a.threads, ctx=SETTINGS["context"],
+                       log_dir=run_dir / "logs", start=not a.no_start) as urls:
+        backends = {k: OpenAICompletionsBackend(u, "local", max_tokens=SETTINGS["max_tokens"], timeout=300)
+                    for k, u in urls.items()}
+        with open(run_dir / "cases.jsonl", "w", encoding="utf-8", newline="\n") as f:
+            for i, task in enumerate(tasks, 1):
+                for k in MODELS:
+                    t0 = time.perf_counter()
+                    case = run_case(task, backends[k], now, max_steps=SETTINGS["max_steps"])
+                    case = {"model": k, **case, "seconds": round(time.perf_counter() - t0, 2)}
+                    cases.append(case)
+                    f.write(json.dumps(case, ensure_ascii=False) + "\n")
+                    f.flush()
+                    print(f"[{i}/{len(tasks)}] {task.id} {k}: {'PASS' if case['passed'] else 'fail'} "
+                          f"({case['n_calls']} call(s), {case['stop_reason']}, {case['seconds']}s)", flush=True)
+
+    summary = summarize(cases)
+    write_json(run_dir / "summary.json", summary)
+    rec.update(status="smoke" if a.limit else "done")
+    write_json(run_dir / "run.json", rec)
+    for m, s in summary["per_model"].items():
+        print(f"{m}: {s['overall']['passed']}/{s['overall']['n']}")
+    print(run_dir)
+
+
+if __name__ == "__main__":
+    main()

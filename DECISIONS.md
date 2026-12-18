@@ -4,6 +4,31 @@ Newest first. Each entry: date, what, why.
 
 ## 2026-12-15: MCP demo
 
+39. **MCP transfer test: design, fixed before any model ran on it (2026-12-18).** This test
+    checks whether the BFCL gains carry over to a real MCP server whose tool schemas the model
+    never saw in training.
+    - **Tasks:** 100 hand-written tasks in `configs/mcp_transfer/tasks.yaml`, all against our
+      `tle-demo-tools` server. 25 single, 15 parallel, 10 chained, 10 notes (state across turns),
+      15 irrelevant, 10 no-tool and 15 Hinglish. They were committed before either model ran on
+      them, and none comes from the 13 demo scenarios.
+    - **Expected values:** taken from each task's oracle calls, run on a fresh server with a fixed
+      clock (`2026-12-16T10:00Z`). Nothing is computed by hand. A test fails if an expected number
+      already appears in the user's words.
+    - **Pass rule, tool tasks:** every expected value must appear both in a successful tool result
+      (grounded) and in the final answer. Numbers may be off by up to 1% (rounding). Strings use
+      digit boundaries, so "2:00" does not match inside "02:00".
+    - **Pass rule, irrelevant tasks:** no tool call.
+    - **Pass rule, no-tool tasks:** no tool call, not the "None of the available tools..." decline,
+      and the answer contains the key fact where one is listed.
+    - **Run setup:** both Q4_K_M GGUFs (llama.cpp `b13304`, CPU), temperature 0, max_steps 5,
+      direct-answer fallback **off** (the models' own behaviour), and no chat history between
+      turns (state lives on the MCP server, as in the demo).
+    - **Statistics:** pass rate with bootstrap 95% CIs, and exact McNemar of tuned_v2 against base,
+      overall and per kind. 100 tasks give wide CIs, so per-kind differences are descriptive.
+    - **Limits:** a single run; the 4-bit files, not the fp16 models scored on BFCL; one MCP server
+      that we wrote. The task author knew both models' demo behaviour, which is why the tasks were
+      fixed and committed before any run.
+
 38. **The GGUF repo and the static demo Space are public (2026-12-18), at the developer's request.**
     Before switching, I checked that the model card's licenses and attribution are in place and
     that the GitHub link it uses resolves. Afterwards, both repos read as public without a token,

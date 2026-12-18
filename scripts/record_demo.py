@@ -17,7 +17,6 @@ import json
 import subprocess
 import sys
 import time
-import urllib.request
 from dataclasses import asdict
 from pathlib import Path
 
@@ -26,6 +25,7 @@ from mcp import Client
 
 from tle.mcp_demo.agent import ask
 from tle.mcp_demo.backends import OpenAICompletionsBackend
+from tle.mcp_demo.local_llama import llama_servers
 from tle.mcp_demo.server import build_server
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,16 +46,6 @@ def _git() -> dict:
     return {"commit": head.strip(), "dirty": bool(dirty.strip())}
 
 
-def _wait(url: str, secs: int = 180) -> None:
-    for _ in range(secs):
-        try:
-            with urllib.request.urlopen(url.removesuffix("/v1") + "/health", timeout=2):
-                return
-        except Exception:
-            time.sleep(1)
-    raise SystemExit(f"llama-server at {url} did not become healthy")
-
-
 def _tools() -> list[dict]:
     async def go():
         async with Client(build_server()) as c:
@@ -73,18 +63,9 @@ def main() -> None:
     ap.add_argument("--no-start", action="store_true")
     a = ap.parse_args()
 
-    urls = {k: f"http://127.0.0.1:{m[3]}/v1" for k, m in MODELS.items()}
-    procs = []
-    if not a.no_start:
-        for k, (_, gguf, _, port) in MODELS.items():
-            log = open(ROOT / "build" / f"llama-{k}.log", "w")  # noqa: SIM115 (lives as long as the server)
-            procs.append(subprocess.Popen(
-                [a.llama_server, "-m", str(GGUF_DIR / gguf), "--host", "127.0.0.1", "--port", str(port),
-                 "-c", str(SETTINGS["context"]), "-t", str(a.threads), "--parallel", "1"],
-                stdout=log, stderr=subprocess.STDOUT))
-    try:
-        for u in urls.values():
-            _wait(u)
+    specs = {k: (GGUF_DIR / m[1], m[3]) for k, m in MODELS.items()}
+    with llama_servers(a.llama_server, specs, threads=a.threads, ctx=SETTINGS["context"],
+                       log_dir=ROOT / "build", start=not a.no_start) as urls:
         backends = {k: OpenAICompletionsBackend(u, "local", max_tokens=SETTINGS["max_tokens"], timeout=300)
                     for k, u in urls.items()}
         scenarios = json.loads(Path(a.scenarios).read_text(encoding="utf-8"))["scenarios"]
@@ -105,11 +86,6 @@ def main() -> None:
                     print(f"[{sc['id']}] {k}: {len(res.tool_steps)} call(s), {res.stop_reason}", flush=True)
                 runs[k] = turns
             out_scen.append({**sc, "runs": runs})
-    finally:
-        for p in procs:
-            p.terminate()
-        for p in procs:
-            p.wait(timeout=30)
 
     manifests = {k: json.loads((GGUF_DIR / m[2]).read_text(encoding="utf-8")) for k, m in MODELS.items()}
     meta = {
