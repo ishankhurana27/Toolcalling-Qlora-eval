@@ -1,7 +1,7 @@
 """`make report`: reports/results.md, failure_samples.md, figures, and the README results block.
 
-Only text between `<!-- RESULTS:START -->` and `<!-- RESULTS:END -->` (and the headline markers)
-in README.md is replaced. Nothing in those blocks is typed by hand.
+Only text between the `<!-- NAME:START -->` / `<!-- NAME:END -->` markers (HEADLINE, RESULTS,
+MCP_TRANSFER, LIMITATIONS, APPENDIX) in README.md is replaced. Nothing in those blocks is typed by hand.
 """
 
 from __future__ import annotations
@@ -122,10 +122,20 @@ def replace_block(text: str, name: str, body: str) -> str:
     return pat.sub(lambda m: f"{m.group(1)}\n{body}\n{m.group(3)}", text)
 
 
+def latest_mcp_transfer() -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
+    done = [(d, r) for d, r in iter_runs() if r.get("kind") == "mcp_transfer" and r.get("status") == "done"]
+    if not done:
+        return None, None
+    d, r = max(done, key=lambda x: x[1].get("created_utc", ""))
+    return r, json.loads((d / "summary.json").read_text(encoding="utf-8"))
+
+
 def build_report(readme: Path | None = None) -> dict[str, Any]:
     an = load_analysis()
+    mcp = T.mcp_transfer_block(*latest_mcp_transfer())
     figs = plots.all_figures(an, FIGURES_DIR)
     results = "\n".join(["# Results", "", T.headline_text(an), "", results_block(an), "",
+                         "## MCP transfer test", "", mcp, "",
                          "## Limitations", "", limitations_block(an), "",
                          "## Appendix", "", appendix_block(an), ""])
     (REPORTS_DIR / "results.md").write_text(results.replace("reports/figures/", "figures/")
@@ -136,6 +146,7 @@ def build_report(readme: Path | None = None) -> dict[str, Any]:
     text = readme.read_text(encoding="utf-8")
     text = replace_block(text, "HEADLINE", T.headline_text(an))
     text = replace_block(text, "RESULTS", results_block(an))
+    text = replace_block(text, "MCP_TRANSFER", mcp)
     text = replace_block(text, "LIMITATIONS", limitations_block(an))
     text = replace_block(text, "APPENDIX", appendix_block(an))
     readme.write_text(text, encoding="utf-8")

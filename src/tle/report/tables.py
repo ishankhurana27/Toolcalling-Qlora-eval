@@ -186,3 +186,48 @@ def repeats_table(an: dict[str, Any]) -> str:
         vals = [pct(r.get("primary"))] + [pct(x["acc"]) for x in r["repeats"]]
         rows.append([an["models"].get(label, {}).get("label", label), " / ".join(vals)])
     return _table(["Model", "multi_turn_base: run 1 / run 2 …"], rows, ["---", "---"]) if rows else "_No repeat runs yet._"
+
+
+# ---------------- MCP transfer test (runs/<date>_mcp_transfer_*/summary.json) ----------------
+
+def mcp_transfer_block(run: dict[str, Any] | None, summary: dict[str, Any] | None) -> str:
+    if not run or not summary:
+        return "_No completed MCP transfer run yet (`python scripts/run_mcp_transfer.py`)._"
+    models, ref = summary["models"], summary["models"][0]
+    others = [m for m in models if m != ref]
+    pm, pr = summary["per_model"], summary["paired"]
+    header = ["Kind", "n", *models]
+    for m in others:
+        header += [f"Δ {m}", "fixed / regressed", "McNemar p"]
+    rows = []
+    for k in [*summary["kinds"], "overall"]:
+        def cell(m: str, k: str = k) -> dict[str, Any]:
+            return pm[m]["overall"] if k == "overall" else pm[m]["by_kind"][k]
+        row = [f"**{k}**" if k == "overall" else k, str(cell(ref)["n"]), *[pct_ci(cell(m)) for m in models]]
+        for m in others:
+            p = pr[m]["overall"] if k == "overall" else pr[m]["by_kind"][k]
+            row += [f"{100 * p['delta']:+.1f}", f"{p['fixed']} / {p['regressed']}", pval(p["p"])]
+        rows.append(row)
+    beh_rows = [
+        ["Tool tasks where it called a tool", *[pct(pm[m]["call_tasks_with_a_tool_call"]) for m in models]],
+        ["No-call tasks without a call", *[pct(pm[m]["no_call_tasks_without_a_call"]) for m in models]],
+        ["No-tool tasks answered with the decline", *[pct(pm[m]["answer_tasks_declined"]) for m in models]],
+        ["Tool calls that returned an error", *[str(pm[m]["tool_errors"]) for m in models]],
+        ["Calls to a tool that does not exist", *[str(pm[m]["unknown_tool_calls"]) for m in models]],
+        ["Runs that ended without an answer",
+         *[str(sum(v for r, v in pm[m]["stop_reasons"].items() if r != "answer")) for m in models]],
+        ["Mean model turns per task", *[f"{pm[m]['mean_model_turns']:.2f}" for m in models]],
+        ["p50 seconds per task (CPU, 4-bit)", *[secs(pm[m]["p50_seconds"]) for m in models]],
+    ]
+    s = run.get("settings", {})
+    return "\n".join([
+        f"Run `{run['run_id']}`: {run['n_tasks']} tasks from `{run['tasks_file']}` on our MCP server, "
+        f"{s.get('quant')} GGUF on CPU (llama.cpp {run.get('runtime', {}).get('llama_cpp')}), temperature "
+        f"{s.get('temperature')}, direct-answer fallback {'on' if s.get('direct_fallback') else 'off'}. "
+        "Pass rate with bootstrap 95% CI; Δ in points; exact McNemar against "
+        f"`{ref}`. Rules: [DECISIONS.md](DECISIONS.md) 39.",
+        "",
+        _table(header, rows),
+        "",
+        _table(["Behaviour", *models], beh_rows),
+    ])
