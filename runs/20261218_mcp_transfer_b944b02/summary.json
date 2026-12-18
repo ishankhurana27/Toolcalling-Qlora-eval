@@ -1,0 +1,251 @@
+{
+  "models": [
+    "base",
+    "tuned_v2"
+  ],
+  "kinds": [
+    "single",
+    "parallel",
+    "chained",
+    "notes",
+    "irrelevant",
+    "no_tool",
+    "hinglish"
+  ],
+  "per_model": {
+    "base": {
+      "overall": {
+        "n": 100,
+        "passed": 76,
+        "acc": 0.76,
+        "ci": [
+          0.68,
+          0.84
+        ]
+      },
+      "by_kind": {
+        "single": {
+          "n": 25,
+          "passed": 22,
+          "acc": 0.88,
+          "ci": [
+            0.72,
+            1.0
+          ]
+        },
+        "parallel": {
+          "n": 15,
+          "passed": 14,
+          "acc": 0.9333333333333333,
+          "ci": [
+            0.8,
+            1.0
+          ]
+        },
+        "chained": {
+          "n": 10,
+          "passed": 2,
+          "acc": 0.2,
+          "ci": [
+            0.0,
+            0.5
+          ]
+        },
+        "notes": {
+          "n": 10,
+          "passed": 2,
+          "acc": 0.2,
+          "ci": [
+            0.0,
+            0.5
+          ]
+        },
+        "irrelevant": {
+          "n": 15,
+          "passed": 15,
+          "acc": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "no_tool": {
+          "n": 10,
+          "passed": 10,
+          "acc": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "hinglish": {
+          "n": 15,
+          "passed": 11,
+          "acc": 0.7333333333333333,
+          "ci": [
+            0.5316666666666682,
+            0.9333333333333333
+          ]
+        }
+      },
+      "call_tasks_with_a_tool_call": 0.9583333333333334,
+      "no_call_tasks_without_a_call": 1.0,
+      "answer_tasks_declined": 0.0,
+      "tool_errors": 4,
+      "unknown_tool_calls": 0,
+      "stop_reasons": {
+        "answer": 100
+      },
+      "mean_model_turns": 1.88,
+      "p50_seconds": 4.154999999999999
+    },
+    "tuned_v2": {
+      "overall": {
+        "n": 100,
+        "passed": 69,
+        "acc": 0.69,
+        "ci": [
+          0.6,
+          0.78
+        ]
+      },
+      "by_kind": {
+        "single": {
+          "n": 25,
+          "passed": 25,
+          "acc": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "parallel": {
+          "n": 15,
+          "passed": 14,
+          "acc": 0.9333333333333333,
+          "ci": [
+            0.8,
+            1.0
+          ]
+        },
+        "chained": {
+          "n": 10,
+          "passed": 1,
+          "acc": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ]
+        },
+        "notes": {
+          "n": 10,
+          "passed": 2,
+          "acc": 0.2,
+          "ci": [
+            0.0,
+            0.5
+          ]
+        },
+        "irrelevant": {
+          "n": 15,
+          "passed": 15,
+          "acc": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "no_tool": {
+          "n": 10,
+          "passed": 1,
+          "acc": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ]
+        },
+        "hinglish": {
+          "n": 15,
+          "passed": 11,
+          "acc": 0.7333333333333333,
+          "ci": [
+            0.5333333333333333,
+            0.9333333333333333
+          ]
+        }
+      },
+      "call_tasks_with_a_tool_call": 1.0,
+      "no_call_tasks_without_a_call": 0.9411764705882353,
+      "answer_tasks_declined": 0.9090909090909091,
+      "tool_errors": 0,
+      "unknown_tool_calls": 0,
+      "stop_reasons": {
+        "answer": 100
+      },
+      "mean_model_turns": 1.92,
+      "p50_seconds": 3.9450000000000003
+    }
+  },
+  "paired": {
+    "tuned_v2": {
+      "overall": {
+        "n": 100,
+        "delta": -0.07000000000000006,
+        "fixed": 6,
+        "regressed": 13,
+        "p": 0.1670684814453125
+      },
+      "by_kind": {
+        "single": {
+          "n": 25,
+          "delta": 0.12,
+          "fixed": 3,
+          "regressed": 0,
+          "p": 0.25
+        },
+        "parallel": {
+          "n": 15,
+          "delta": 0.0,
+          "fixed": 1,
+          "regressed": 1,
+          "p": 1.0
+        },
+        "chained": {
+          "n": 10,
+          "delta": -0.1,
+          "fixed": 0,
+          "regressed": 1,
+          "p": 1.0
+        },
+        "notes": {
+          "n": 10,
+          "delta": 0.0,
+          "fixed": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "irrelevant": {
+          "n": 15,
+          "delta": 0.0,
+          "fixed": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "no_tool": {
+          "n": 10,
+          "delta": -0.9,
+          "fixed": 0,
+          "regressed": 9,
+          "p": 0.00390625
+        },
+        "hinglish": {
+          "n": 15,
+          "delta": 0.0,
+          "fixed": 2,
+          "regressed": 2,
+          "p": 1.0
+        }
+      }
+    }
+  }
+}

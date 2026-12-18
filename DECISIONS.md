@@ -4,6 +4,22 @@ Newest first. Each entry: date, what, why.
 
 ## 2026-12-15: MCP demo
 
+40. **The MCP transfer run is valid and reported as is (2026-12-18, `20261218_mcp_transfer_b944b02`).**
+    It completed all 100 tasks on both models, and the numbers in the README come from its
+    `summary.json` through `make report`. I read every failed trace for tool, chained, notes and
+    Hinglish tasks before accepting the run. Each one was a model error, not a grading error.
+    No grading rule or task was changed after the run.
+    - **v2 does better:** on single-tool tasks it always calls the tool. Base sometimes does the
+      maths itself or sends `km` for `km/h`, which gives tool errors.
+    - **v2 does worse:** it answers plain questions with the training decline template. This is
+      the behaviour from entry 35, now measured. It is the one significant difference.
+    - **Both fail:** chained tasks (neither gets today's date before counting days, and both
+      reuse the wrong numbers in the second call), and recalling notes in a later turn. Without
+      chat history, neither model thinks to search the notes unless the user mentions notes.
+    - **Next data fix:** varied no-call replies, including answering plain questions directly,
+      and multi-step examples where one tool's output feeds the next. That would be a v3 and
+      needs a GPU run, so it is the developer's call.
+
 39. **MCP transfer test: design, fixed before any model ran on it (2026-12-18).** This test
     checks whether the BFCL gains carry over to a real MCP server whose tool schemas the model
     never saw in training.
