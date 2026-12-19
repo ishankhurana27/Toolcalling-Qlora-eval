@@ -4,6 +4,26 @@ Newest first. Each entry: date, what, why.
 
 ## 2026-12-15: MCP demo
 
+43. **The system prompt alone does not fix v2 and makes both models decline a little more
+    (2026-12-19, run `20261219_mcp_transfer_abb016b`).** Same 100 tasks and settings as entry 40,
+    four conditions. `base` and `tuned_v2` reproduced entry 40 exactly (76 and 69), so the
+    setup is deterministic.
+    - **`tuned_v2+sys` still gives the decline on 10 of 11 plain-question tasks**, the same as
+      without the prompt. It also declined three tool tasks it passed without the prompt
+      (s05, s12, h03).
+    - **`base+sys` loses 4 tasks and gains none** (p = 0.125). It declined "Who painted the Mona
+      Lisa?" (t02) and a Hinglish percentage question (h04), and it chained worse (c05, c08).
+    - **Reading:** a prompt that mentions declining nudges both models toward declining. v2's
+      habit comes from training, and the prompt does not override it. So the fix has to come
+      from the v3 data. The prompt stays in v3 training as planned (entry 42): there it is paired
+      with correct labels, and `tuned_v3+sys` will show whether trained-with-prompt behaves better.
+      The prompt text is not changed after seeing these results, since that would tune it on
+      the test.
+    - **Measurement gap, left as is:** the "answered with the decline" behaviour metric matches
+      only v2's exact template, so base's own wording ("None of the available tools can answer
+      this question...") is not counted there. Pass/fail is unaffected, because the expected
+      answer is missing either way.
+
 42. **A system prompt that says when to use a tool, in v3 training and in the MCP agent (2026-12-19).**
     The developer asked for a system prompt that makes the model check whether a tool is needed
     and answer simple questions itself when no tool fits.
