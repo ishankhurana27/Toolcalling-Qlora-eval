@@ -67,6 +67,24 @@ plain_answers:
   generator: {model_key: base, temperature: 0.0, max_tokens: 1024}
   file: data/raw/plain_answers/plain_answers.jsonl
 
+system_prompt:
+  # v3 (DECISIONS.md 42): this text goes in front of the tool list (BFCL's QwenFC layout puts a
+  # system message before "# Tools") in a random `share` of train and val rows, chosen
+  # independently of the slice so its presence says nothing about the right answer. The other
+  # rows keep BFCL's layout (BFCL sends no system prompt). The MCP agent can send the same text
+  # (`run_agent(system_prompt=...)`, `--system-prompt`). Written once before any v3 result;
+  # not tuned on the transfer test. Calculations are left out of "your own knowledge" on purpose:
+  # xLAM negatives decline computational requests when no tool fits.
+  share: 0.5
+  text: >-
+    Decide first whether the request needs a tool.
+    If one of the tools fits, call it with the right arguments, then answer from the tool results.
+    If no tool fits but you can answer from your own knowledge (a fact, an explanation, advice or
+    a piece of writing), answer directly without calling a tool.
+    If the request needs an action or live or personal data that none of the tools provide
+    (for example booking, sending a message, today's weather or the user's account), say that
+    none of the available tools can do this.
+
 hard_negatives:
   # Skip the row if a kept tool looks like a variant of a removed one (rapidfuzz, 0-100;
   # descriptions compared without BFCL's Python hint). Reply templates come from `negatives`.

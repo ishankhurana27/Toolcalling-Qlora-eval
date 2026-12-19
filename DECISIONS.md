@@ -4,6 +4,31 @@ Newest first. Each entry: date, what, why.
 
 ## 2026-12-15: MCP demo
 
+42. **A system prompt that says when to use a tool, in v3 training and in the MCP agent (2026-12-19).**
+    The developer asked for a system prompt that makes the model check whether a tool is needed
+    and answer simple questions itself when no tool fits.
+    - **The text** is `system_prompt.text` in `configs/data.yaml`. It has three rules:
+      call a fitting tool; answer from your own knowledge when no tool fits; decline with
+      "none of the available tools can do this" when the request needs an action or live data
+      that no tool provides. It was written once, before any v3 result, and is not tuned on the
+      transfer test.
+    - **Calculations are left out of "your own knowledge".** The xLAM negatives decline some
+      computational requests when no tool fits, and the prompt should not contradict those labels.
+    - **Training: half the rows, from every slice.** A seeded random 50% of train and val rows
+      get the prompt as a system message before the tool list. That is where BFCL's QwenFC
+      layout puts a system message. The choice ignores the slice, so the prompt's presence says
+      nothing about the right answer. The other half keep BFCL's layout without a system prompt,
+      which is what BFCL sends, so BFCL results stay comparable. Rows that already start with a
+      system message are skipped. The manifest records the share, the text's sha256 and the
+      counts per slice.
+    - **Agent and test:** `run_agent(system_prompt=...)`, `python -m tle mcp-ask --system-prompt`.
+      The MCP transfer test now runs conditions: each model with and without the prompt
+      (`base+sys`, `tuned_v2+sys`, later `tuned_v3+sys`). This separates what the prompt alone
+      does from what the v3 data does.
+    - **v3 now changes two things,** the data mix (entry 41) and the system prompt. The
+      `tuned_v2+sys` condition measures how much the prompt fixes without retraining. A v3 gain
+      beyond that comes from training.
+
 41. **Follow-up run `tuned_v3`: the data mix changes again, nothing else (planned 2026-12-18).**
     The developer approved a v3 aimed at the failures found by the MCP transfer test (entry 40).
     LoRA settings, learning rate, epochs and seed stay as in `configs/train.yaml`.

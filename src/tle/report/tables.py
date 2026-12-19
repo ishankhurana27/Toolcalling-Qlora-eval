@@ -225,7 +225,10 @@ def mcp_transfer_block(run: dict[str, Any] | None, summary: dict[str, Any] | Non
         f"{s.get('quant')} GGUF on CPU (llama.cpp {run.get('runtime', {}).get('llama_cpp')}), temperature "
         f"{s.get('temperature')}, direct-answer fallback {'on' if s.get('direct_fallback') else 'off'}. "
         "Pass rate with bootstrap 95% CI; Δ in points; exact McNemar against "
-        f"`{ref}`. Rules: [DECISIONS.md](DECISIONS.md) 39.",
+        f"`{ref}`. Rules: [DECISIONS.md](DECISIONS.md) 39."
+        + (" `+sys` = the same model with the system prompt from `configs/data.yaml`, which tells it to "
+           "answer plain questions itself when no tool fits (DECISIONS.md 42)."
+           if any(c.get("system_prompt") for c in run.get("conditions", {}).values()) else ""),
         "",
         _table(header, rows),
         "",

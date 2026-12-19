@@ -32,6 +32,12 @@ StopReason = Literal["answer", "max_steps", "repeated_call", "invalid_tool_call"
 DECLINE_PREFIX = "None of the available tools can do this."
 
 
+def default_system_prompt() -> str:
+    """The system prompt from configs/data.yaml (`system_prompt.text`), the one v3 trained with."""
+    from tle.config import load_config
+    return load_config("data")["system_prompt"]["text"]
+
+
 # ---------------- MCP tool schema -> training/eval tool format ----------------
 
 def clean_schema(schema: Any) -> Any:
@@ -130,15 +136,22 @@ async def list_prompt_tools(client: Client) -> tuple[list[dict[str, Any]], set[s
 
 
 async def run_agent(client: Client, backend: Backend, query: str, *, max_steps: int = 6,
-                    history: list[dict[str, Any]] | None = None, direct_fallback: bool = False) -> AgentResult:
+                    history: list[dict[str, Any]] | None = None, direct_fallback: bool = False,
+                    system_prompt: str | None = None) -> AgentResult:
     """Answer `query` using the tools of the connected MCP server. One step = one model turn.
 
     direct_fallback: when the model declines because no tool fits (DECLINE_PREFIX), ask it once
     more with no tools in the prompt, so a plain question still gets an answer. The decline is
     kept in `AgentResult.declined`. Off by default, so the loop shows the model's real behaviour.
+    system_prompt: sent as the first message (before the tool list), unless `history` already
+    starts with a system message. v3 saw this layout in half its training rows; see
+    `default_system_prompt()`.
     """
     tools, names = await list_prompt_tools(client)
-    messages = [*(history or []), {"role": "user", "content": query}]
+    history = list(history or [])
+    if system_prompt and not (history and history[0]["role"] == "system"):
+        history.insert(0, {"role": "system", "content": system_prompt})
+    messages = [*history, {"role": "user", "content": query}]
     res = AgentResult(answer=None, stop_reason="max_steps", messages=messages)
     prev_calls: list[dict[str, Any]] | None = None
 

@@ -163,12 +163,13 @@ def grade(task: Task, checks: list[Check], results: list[AgentResult]) -> dict[s
 
 # ---------------- running ----------------
 
-async def run_task(task: Task, backend: Backend, now: dt.datetime, *, max_steps: int = 5) -> list[AgentResult]:
+async def run_task(task: Task, backend: Backend, now: dt.datetime, *, max_steps: int = 5,
+                   system_prompt: str | None = None) -> list[AgentResult]:
     """All turns of one task on one fresh server; no chat history between turns (like the demo)."""
     results = []
     async with Client(make_server(now)) as client:
         for q in task.turns:
-            results.append(await run_agent(client, backend, q, max_steps=max_steps))
+            results.append(await run_agent(client, backend, q, max_steps=max_steps, system_prompt=system_prompt))
     return results
 
 
@@ -185,10 +186,11 @@ def task_echo_problems(task: Task, checks: list[Check]) -> list[str]:
             if c.number is not None and has_value(words, c)]
 
 
-def run_case(task: Task, backend: Backend, now: dt.datetime, *, max_steps: int = 5) -> dict[str, Any]:
+def run_case(task: Task, backend: Backend, now: dt.datetime, *, max_steps: int = 5,
+             system_prompt: str | None = None) -> dict[str, Any]:
     async def go():
         checks = await expected_checks(task, now)
-        results = await run_task(task, backend, now, max_steps=max_steps)
+        results = await run_task(task, backend, now, max_steps=max_steps, system_prompt=system_prompt)
         return checks, results
     checks, results = anyio.run(go)
     out = {"id": task.id, "kind": task.kind, "expect": task.expect, **grade(task, checks, results)}

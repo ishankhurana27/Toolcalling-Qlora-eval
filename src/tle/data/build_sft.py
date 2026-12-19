@@ -354,6 +354,18 @@ def build_pool() -> dict[str, Any]:
     return info
 
 
+def add_system_prompt(rows: list[dict[str, Any]], text: str, share: float, rng: random.Random) -> int:
+    """Prepend `text` as a system message to a random `share` of rows; rows that already start
+    with a system message are left alone. Returns the number of rows changed."""
+    n = 0
+    for r in rows:
+        if rng.random() >= share or (r["messages"] and r["messages"][0]["role"] == "system"):
+            continue
+        r["messages"] = [{"role": "system", "content": text}, *r["messages"]]
+        n += 1
+    return n
+
+
 def finalize(kept: list[dict[str, Any]], decontam_summary: dict[str, Any]) -> dict[str, Any]:
     """Split val, trim to targets, write train/val and the manifest."""
     cfg = load_config("data")
@@ -380,6 +392,12 @@ def finalize(kept: list[dict[str, Any]], decontam_summary: dict[str, Any]) -> di
         train += t
     rng.shuffle(train)
     rng.shuffle(val)
+    sp = cfg.get("system_prompt") or {}
+    sys_rows = {"train": 0, "val": 0}
+    if sp.get("text") and sp.get("share", 0) > 0:
+        sp_rng = random.Random(f"{cfg['seed']}-system-prompt")  # own stream: the split above is unchanged
+        sys_rows = {"train": add_system_prompt(train, sp["text"], float(sp["share"]), sp_rng),
+                    "val": add_system_prompt(val, sp["text"], float(sp["share"]), sp_rng)}
     out = repo_path(cfg["paths"]["processed"])
     write_jsonl(out / "train.jsonl", train)
     write_jsonl(out / "val.jsonl", val)
@@ -406,6 +424,13 @@ def finalize(kept: list[dict[str, Any]], decontam_summary: dict[str, Any]) -> di
         "no_call_share_train": round(
             sum(not r["messages"][-1].get("tool_calls") for r in train) / max(len(train), 1), 4),
         "shortfalls": shortfalls,
+        "system_prompt": {
+            "share": sp.get("share"),
+            "sha256": hashlib.sha256(sp["text"].encode("utf-8")).hexdigest() if sp.get("text") else None,
+            "rows": sys_rows,
+            "rows_by_slice_train": dict(Counter(
+                r["slice"] for r in train if r["messages"][0]["role"] == "system")),
+        },
         "files": {
             "train.jsonl": {"rows": len(train), "sha256": sha256_file(out / "train.jsonl")},
             "val.jsonl": {"rows": len(val), "sha256": sha256_file(out / "val.jsonl")},

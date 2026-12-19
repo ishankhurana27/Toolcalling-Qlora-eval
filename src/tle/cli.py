@@ -271,6 +271,8 @@ def mcp_ask(
     max_steps: int = typer.Option(6),
     direct_fallback: bool = typer.Option(
         False, help="If the model declines because no tool fits, ask it again without tools"),
+    system_prompt: bool = typer.Option(
+        False, help="Send the system prompt from configs/data.yaml (the one tuned_v3 trained with)"),
 ) -> None:
     """Let the model answer QUERY using an MCP server's tools; prints every tool call and result."""
     import shlex
@@ -278,7 +280,7 @@ def mcp_ask(
 
     from mcp import StdioServerParameters
 
-    from tle.mcp_demo.agent import ask
+    from tle.mcp_demo.agent import ask, default_system_prompt
     from tle.mcp_demo.backends import LlamaCppBackend, OpenAICompletionsBackend
 
     if (gguf is None) == (base_url is None):
@@ -289,7 +291,8 @@ def mcp_ask(
         server = StdioServerParameters(command=cmd[0], args=cmd[1:])
     else:
         server = StdioServerParameters(command=sys.executable, args=["-m", "tle.mcp_demo.server"])
-    res = ask(server, backend, query, max_steps=max_steps, direct_fallback=direct_fallback)
+    res = ask(server, backend, query, max_steps=max_steps, direct_fallback=direct_fallback,
+              system_prompt=default_system_prompt() if system_prompt else None)
     for s in res.tool_steps:
         typer.echo(f"→ {s.name}({json.dumps(s.arguments, ensure_ascii=False)})")
         typer.echo(f"  {'ERROR ' if s.is_error else ''}{s.result}")

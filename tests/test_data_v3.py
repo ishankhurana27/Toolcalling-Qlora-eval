@@ -84,3 +84,50 @@ def test_vllm_revision_pin():
     assert cmd[3:7] == ["--revision", "abc", "--tokenizer-revision", "abc"]
     assert "--revision" not in vllm_serve_cmd("m", dtype="float16", max_model_len=1, port=1,
                                               gpu_memory_utilization=0.9, num_gpus=1)
+
+
+# ---------------- system prompt (DECISIONS.md 42) ----------------
+
+def test_add_system_prompt_share_and_skip():
+    from tle.data.build_sft import add_system_prompt
+
+    rows = [{"slice": "x", "messages": [{"role": "user", "content": f"q{i}"}]} for i in range(2000)]
+    rows.append({"slice": "x", "messages": [{"role": "system", "content": "own"}, {"role": "user", "content": "q"}]})
+    n = add_system_prompt(rows, "SYS", 0.5, random.Random(0))
+    with_sys = [r for r in rows if r["messages"][0]["content"] == "SYS"]
+    assert n == len(with_sys) and 900 < n < 1100
+    assert all(len(r["messages"]) == 2 for r in with_sys)
+    assert rows[-1]["messages"][0]["content"] == "own"  # existing system message left alone
+    assert add_system_prompt([{"messages": [{"role": "user", "content": "q"}]}], "SYS", 0.0, random.Random(0)) == 0
+
+
+def test_system_prompt_config_and_render():
+    from tle.config import load_config
+    from tle.data.chat_format import TOOLS_HEADER, render_prompt
+
+    sp = load_config("data")["system_prompt"]
+    assert 0 < sp["share"] < 1 and "none of the available tools can do this" in sp["text"]
+    tool = {"name": "f", "description": "d", "parameters": {"type": "dict", "properties": {}}}
+    p = render_prompt([{"role": "system", "content": sp["text"]}, {"role": "user", "content": "hi"}], [tool])
+    assert p.startswith("<|im_start|>system\n" + sp["text"] + "\n\n" + TOOLS_HEADER)
+
+
+def test_agent_sends_system_prompt_once():
+    import anyio
+    from mcp import Client
+
+    from tle.mcp_demo.agent import run_agent
+    from tle.mcp_demo.backends import ScriptedBackend
+    from tle.mcp_demo.server import build_server
+
+    async def go():
+        backend = ScriptedBackend(["Canberra.", "Rome."])
+        async with Client(build_server()) as client:
+            r1 = await run_agent(client, backend, "Capital of Australia?", system_prompt="SYS")
+            await run_agent(client, backend, "And Italy?", history=r1.messages, system_prompt="SYS")
+            no_sys = await run_agent(client, ScriptedBackend(["x"]), "q")
+        return backend.prompts, no_sys
+    prompts, no_sys = anyio.run(go)
+    assert all(p.startswith("<|im_start|>system\nSYS\n\n# Tools") for p in prompts)
+    assert prompts[1].count("SYS") == 1
+    assert no_sys.messages[0]["role"] == "user"
